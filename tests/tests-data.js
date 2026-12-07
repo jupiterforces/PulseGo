@@ -103,14 +103,23 @@ window.testGroups = [
     ],
   },
   {
-    id: "anatomy1",
+    id: "nmd",
     title: "Anatomiya",
-    subtitle: "Mavzular bo'yicha testlar",
-    totalQuestions: "Tez orada",
+    subtitle: "Tets by Nosirkhon MD",
+    totalQuestions: "",
     icon: "bi-heart-pulse",
     color: "danger",
     course: 1,
-    tests: [],
+    tests: [
+      {
+        id: "anatomy-nmd",
+        title: "Anatomy by NMD",
+        count: "",
+        url: "/anatomy/nmd/",
+        img: "./assets/a",
+        tags: ["all", "topics", "mavzu"],
+      },
+    ],
   },
   {
     id: "anatomy2",
