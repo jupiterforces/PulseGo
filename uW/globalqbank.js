@@ -13,6 +13,8 @@
        photo?: "img.png", img?: "exp.png", explanation?: "..." }
 ============================================================================ */
 
+// const { title } = require("node:process");
+
 // const { count } = require("node:console");
 
 /* ============================ 1) DATABASE ================================= */
@@ -20,6 +22,14 @@ window.GLOBAL_QBANK = {
   anatomy: {
     title: "Anatomy",
     icon: "bi-person-standing",
+    topics: {
+      rheumatology_orthopedics_sports: {
+        title: "Rheumatology / Orthopedics / Sports",
+        source:
+          "/anatomyuw/rheumatology_orthopedics_sports/rheumatology_orthopedics_sports.js",
+        count: null,
+      },
+    },
   },
   behavioral: {
     title: "Behavioral Science",
@@ -56,7 +66,7 @@ window.GLOBAL_QBANK = {
       },
       EMBRYOLOGY_FEMALE: {
         title: "Female Reproductive System",
-        source: "/embriology/embryology_fEMALE/embryology_fEMALE.js",
+        source: "/embriology/embryology_female/embryology_female.js",
         count: null,
       },
       EMBRYOLOGY_MALE: {
@@ -113,11 +123,107 @@ window.GLOBAL_QBANK = {
           "/genetics/genetics_general_principles/genetics_general_principles.js",
         count: null,
       },
+      biostatistics_epidemiology: {
+        title: "Biostatistics / Epidemiology",
+        source:
+          "/genetics/biostatistics_epidemiology/biostatistics_epidemiology.js",
+        count: null,
+      },
+      cardiovascular_system: {
+        title: "Cardiovascular System",
+        source: "/genetics/cardiovascular_system/cardiovascular_system.js",
+        count: null,
+      },
+      dermatology: {
+        title: "Dermatology",
+        source: "/genetics/dermatology/dermatology.js",
+        count: null,
+      },
+      ear_nose_throat_ent: {
+        title: "Ear, Nose, and Throat / Ent",
+        source: "/genetics/ear_nose_throat_ent/ear_nose_throat_ent.js",
+        count: null,
+      },
+      endocrine_diabetes_metabolism: {
+        title: "Endocrine / Diabetes / Metabolism",
+        source:
+          "/genetics/endocrine_diabetes_metabolism/endocrine_diabetes_metabolism.js",
+        count: null,
+      },
+      female_reproductive_system_breast: {
+        title: "Female Reproductive System / Breast",
+        source:
+          "/genetics/female_reproductive_system_breast/female_reproductive_system_breast.js",
+        count: null,
+      },
+      gastrointestinal_nutrition: {
+        title: "Gastrointestinal / Nutrition",
+        source:
+          "/genetics/gastrointestinal_nutrition/gastrointestinal_nutrition.js",
+        count: null,
+      },
+      hematology_oncology: {
+        title: "Hematology / Oncology",
+        source: "/genetics/hematology_oncology/hematology_oncology.js",
+        count: null,
+      },
+      infectious_diseases: {
+        title: "Infectious Diseases",
+        source: "/genetics/infectious_diseases/infectious_diseases.js",
+        count: null,
+      },
+      male_reproductive_system: {
+        title: "Male Reproductive System",
+        source:
+          "/genetics/male_reproductive_system/male_reproductive_system.js",
+        count: null,
+      },
+      miscellaneous_multisystem: {
+        title: "Miscellaneous / Multisystem",
+        source:
+          "/genetics/miscellaneous_multisystem/miscellaneous_multisystem.js",
+        count: null,
+      },
+      nervous_system: {
+        title: "Nervous System",
+        source: "/genetics/nervous_system/nervous_system.js",
+        count: null,
+      },
+      pregnancy_childbirth_puerperium: {
+        title: "Pregnancy / Childbirth / Puerperium",
+        source:
+          "/genetics/pregnancy_childbirth_puerperium/pregnancy_childbirth_puerperium.js",
+        count: null,
+      },
+      pulmonary_critical_care: {
+        title: "Pulmonary / Critical Care",
+        source: "/genetics/pulmonary_critical_care/pulmonary_critical_care.js",
+        count: null,
+      },
+      renal_urinary_system_electrolytes: {
+        title: "Renal / Urinary System / Electrolytes",
+        source:
+          "/genetics/renal_urinary_system_electrolytes/renal_urinary_system_electrolytes.js",
+        count: null,
+      },
+      rheumatology_orthopedics_sports: {
+        title: "Rheumatology / Orthopedics / Sports",
+        source:
+          "/genetics/rheumatology_orthopedics_sports/rheumatology_orthopedics_sports.js",
+        count: null,
+      },
     },
   },
-  physiology: {
+  physeology: {
     title: "Physiology",
     icon: "bi-activity",
+    topics: {
+      cardiovascular_system: {
+        title: "Cardiovascular System",
+        source: "/physeouw/cardiovascular_system/cardiovascular_system.js",
+        count: null,
+      },
+    },
   },
   biology: {
     title: "Biology",
