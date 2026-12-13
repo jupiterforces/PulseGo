@@ -197,7 +197,7 @@
             font-weight: 600;
         }
 
-        /* ===== Cards (from first page) ===== */
+        /* ===== Cards ===== */
         .tests-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -250,10 +250,48 @@
         .tcard {
             flex-direction: column;
             border-radius: 14px;
-            padding: 16px 16px 14px;
+            padding: 14px 14px 12px;
             min-height: 152px;
             width: 100%;
             text-align: left;
+        }
+
+        /* Image */
+        .tc-img-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 130px;
+            /* phone uchun cheklov */
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f1f5f9;
+            margin-bottom: 10px;
+            flex-shrink: 0;
+        }
+
+        .tc-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+
+        .tcard:hover .tc-img-wrap img {
+            transform: scale(1.03);
+        }
+
+        @media (min-width: 576px) {
+            .tc-img-wrap {
+                max-height: 160px;
+                aspect-ratio: 16 / 10;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .tc-img-wrap {
+                max-height: 180px;
+            }
         }
 
         .tc-top {
@@ -600,7 +638,7 @@
         const LS_PROGRESS = "pulsego_test_progress_v1";
         const GOOD_AT = 80, MID_AT = 56;
 
-        let currentView = 'list'; // default = card style from your first page
+        let currentView = 'card';
 
         function openSidebar() {
             document.getElementById("sidebar")?.classList.add("open");
@@ -623,47 +661,48 @@
             });
         }
 
+        // ====== FAQAT SHU YERGA RASM LINKINI QO'YING ======
         const PAGE_CARDS = [
-            { testName: "img23", title: "23-rasm" },
-            { testName: "img24", title: "24-rasm" },
-            { testName: "img25", title: "25-rasm" },
-            { testName: "img26", title: "26-rasm" },
-            { testName: "img27", title: "27-rasm" },
-            { testName: "img28", title: "28-rasm" },
-            { testName: "img29", title: "29-rasm" },
-            { testName: "img30", title: "30-rasm" },
-            { testName: "img31", title: "31-rasm" },
-            { testName: "img32", title: "32-rasm" },
-            { testName: "img33", title: "33-rasm" },
-            { testName: "img34", title: "34-rasm" },
-            { testName: "img35", title: "35-rasm" },
-            { testName: "img36", title: "36-rasm" },
-            { testName: "img37", title: "37-rasm" },
-            { testName: "img38", title: "38-rasm" },
-            { testName: "img39", title: "39-rasm" },
-            { testName: "img40", title: "40-rasm" },
-            { testName: "img41", title: "41-rasm" },
-            { testName: "img42", title: "42-rasm" },
-            { testName: "img43", title: "43-rasm" },
-            { testName: "img44", title: "44-rasm" },
-            { testName: "img45", title: "45-rasm" },
-            { testName: "img46", title: "46-rasm" },
-            { testName: "img47", title: "47-rasm" },
-            { testName: "img48", title: "48-rasm" },
-            { testName: "img49", title: "49-rasm" },
-            { testName: "img50", title: "50-rasm" },
-            { testName: "img51", title: "51-rasm" },
-            { testName: "img52", title: "52-rasm" },
-            { testName: "img53", title: "53-rasm" },
-            { testName: "img54", title: "54-rasm" },
-            { testName: "img55", title: "55-rasm" },
-            { testName: "img56", title: "56-rasm" },
-            { testName: "img57", title: "57-rasm" },
-            { testName: "img58", title: "58-rasm" },
-            { testName: "img59", title: "59-rasm" },
-            { testName: "img60", title: "60-rasm" },
-            { testName: "img61", title: "61-rasm" },
-            { testName: "img62", title: "62-rasm" },
+            { testName: "img23", title: "23-rasm", img: "./assets/image23.png" },
+            { testName: "img24", title: "24-rasm", img: "./assets/image24.png" },
+            { testName: "img25", title: "25-rasm", img: "./assets/image25.png" },
+            { testName: "img26", title: "26-rasm", img: "./assets/image26.png" },
+            { testName: "img27", title: "27-rasm", img: "./assets/image27.png" },
+            { testName: "img28", title: "28-rasm", img: "./assets/image28.png" },
+            { testName: "img29", title: "29-rasm", img: "./assets/image29.png" },
+            { testName: "img30", title: "30-rasm", img: "./assets/image30.png" },
+            { testName: "img31", title: "31-rasm", img: "./assets/image31.png" },
+            { testName: "img32", title: "32-rasm", img: "./assets/image32.png" },
+            { testName: "img33", title: "33-rasm", img: "./assets/image33.png" },
+            { testName: "img34", title: "34-rasm", img: "./assets/image34.png" },
+            { testName: "img35", title: "35-rasm", img: "./assets/image35.png" },
+            { testName: "img36", title: "36-rasm", img: "./assets/image36.png" },
+            { testName: "img37", title: "37-rasm", img: "./assets/image37.png" },
+            { testName: "img38", title: "38-rasm", img: "./assets/image38.png" },
+            { testName: "img39", title: "39-rasm", img: "./assets/image39.png" },
+            { testName: "img40", title: "40-rasm", img: "./assets/image40.png" },
+            { testName: "img41", title: "41-rasm", img: "./assets/image41.png" },
+            { testName: "img42", title: "42-rasm", img: "./assets/image42.png" },
+            { testName: "img43", title: "43-rasm", img: "./assets/image43.png" },
+            { testName: "img44", title: "44-rasm", img: "./assets/image44.png" },
+            { testName: "img45", title: "45-rasm", img: "./assets/image45.png" },
+            { testName: "img46", title: "46-rasm", img: "./assets/image46.png" },
+            { testName: "img47", title: "47-rasm", img: "./assets/image47.png" },
+            { testName: "img48", title: "48-rasm", img: "./assets/image48.png" },
+            { testName: "img49", title: "49-rasm", img: "./assets/image49.png" },
+            { testName: "img50", title: "50-rasm", img: "./assets/image50.png" },
+            { testName: "img51", title: "51-rasm", img: "./assets/image51.png" },
+            { testName: "img52", title: "52-rasm", img: "./assets/image52.png" },
+            { testName: "img53", title: "53-rasm", img: "./assets/image53.png" },
+            { testName: "img54", title: "54-rasm", img: "./assets/image54.png" },
+            { testName: "img55", title: "55-rasm", img: "./assets/image55.png" },
+            { testName: "img56", title: "56-rasm", img: "./assets/image56.png" },
+            { testName: "img57", title: "57-rasm", img: "./assets/image57.png" },
+            { testName: "img58", title: "58-rasm", img: "./assets/image58.png" },
+            { testName: "img59", title: "59-rasm", img: "./assets/image59.png" },
+            { testName: "img60", title: "60-rasm", img: "./assets/image60.png" },
+            { testName: "img61", title: "61-rasm", img: "./assets/image61.png" },
+            { testName: "img62", title: "62-rasm", img: "./assets/image62.png" },
         ];
 
         function getPageCards() {
@@ -1001,6 +1040,12 @@
                     <button type="button" class="tcard ${toneClass}"
                         data-test-name="${c.testName}"
                         data-title="${String(c.title).replace(/"/g, "&quot;")}">
+                        
+                        ${c.img ? `
+                        <div class="tc-img-wrap">
+                            <img src="${c.img}" alt="${c.title}" loading="lazy">
+                        </div>` : ''}
+
                         <div class="tc-top">
                             <span class="tc-sub">Anatomy · YN</span>
                             ${pctHtml}
@@ -1079,7 +1124,6 @@
             document.getElementById("btnCardView")?.addEventListener("click", () => setView("card"));
             document.getElementById("btnListView")?.addEventListener("click", () => setView("list"));
 
-            // apply initial active state
             document.getElementById("btnCardView")?.classList.toggle("active", currentView === "card");
             document.getElementById("btnListView")?.classList.toggle("active", currentView === "list");
 
