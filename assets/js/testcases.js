@@ -133,6 +133,7 @@ function resolveMistakeByQuestion(qText) {
 }
 
 // ================== GLOBAL FLAGS / NOTES (hash-based, shared by all tests) ==================
+// ================== GLOBAL FLAGS / NOTES (per-test, hash-based) ==================
 const GLOBAL_FLAGS_KEY = "pulsego_flagged_v1";
 const GLOBAL_NOTES_KEY = "pulsego_notes_v1";
 
@@ -151,27 +152,54 @@ function writeJsonKey(k, o) {
     console.error("writeJsonKey failed", k, e);
   }
 }
-function setGlobalFlag(hash, on) {
-  const o = readJsonKey(GLOBAL_FLAGS_KEY);
-  if (on) o[hash] = Date.now();
-  else delete o[hash];
+
+/** Migrate old flat structure { hash: ... } → { testName: { hash: ... } } once */
+function ensureScopedStore(store) {
+  if (!store || typeof store !== "object") return {};
+  // Already scoped if first value is an object
+  const first = Object.values(store)[0];
+  if (first && typeof first === "object" && !Array.isArray(first)) {
+    return store;
+  }
+  // Old format → put everything under "_legacy" (won't match real tests)
+  return { _legacy: store };
+}
+
+function setGlobalFlag(testName, hash, on) {
+  if (!hash) return;
+  const key = normalizeTestKey(testName || currentTestName || "unknown");
+  const o = ensureScopedStore(readJsonKey(GLOBAL_FLAGS_KEY));
+  if (!o[key]) o[key] = {};
+  if (on) o[key][hash] = Date.now();
+  else delete o[key][hash];
   writeJsonKey(GLOBAL_FLAGS_KEY, o);
 }
-function setGlobalNote(hash, text) {
-  const o = readJsonKey(GLOBAL_NOTES_KEY);
+
+function setGlobalNote(testName, hash, text) {
+  if (!hash) return;
+  const key = normalizeTestKey(testName || currentTestName || "unknown");
+  const o = ensureScopedStore(readJsonKey(GLOBAL_NOTES_KEY));
+  if (!o[key]) o[key] = {};
   const t = String(text || "").trim();
-  if (t) o[hash] = t;
-  else delete o[hash];
+  if (t) o[key][hash] = t;
+  else delete o[key][hash];
   writeJsonKey(GLOBAL_NOTES_KEY, o);
 }
-/** Re-apply saved flags/notes to the questions of the test that is starting */
+
+/** Re-apply saved flags/notes ONLY for the current test */
 function hydrateGlobalMarks() {
-  const flags = readJsonKey(GLOBAL_FLAGS_KEY);
-  const notes = readJsonKey(GLOBAL_NOTES_KEY);
+  const flagsRoot = ensureScopedStore(readJsonKey(GLOBAL_FLAGS_KEY));
+  const notesRoot = ensureScopedStore(readJsonKey(GLOBAL_NOTES_KEY));
+  const key = normalizeTestKey(currentTestName || "");
+  const flags = flagsRoot[key] || {};
+  const notes = notesRoot[key] || {};
+
   (currentTest || []).forEach((q, i) => {
     const h = pulseQHash(q?.q);
     if (flags[h]) examFlaggedQuestions.add(i);
-    if (notes[h] && !String(examNotes[i] || "").trim()) examNotes[i] = notes[h];
+    if (notes[h] && !String(examNotes[i] || "").trim()) {
+      examNotes[i] = notes[h];
+    }
   });
 }
 
@@ -3106,7 +3134,7 @@ function toggleExamFlag() {
     examFlaggedQuestions.add(currentIndex);
     on = true;
   }
-  if (q) setGlobalFlag(pulseQHash(q.q), on);
+  if (q) setGlobalFlag(currentTestName, pulseQHash(q.q), on);
   updateExamBottomBar();
   updateExamFlagBadge();
   saveTestProgress(); // mirrors into the session ledger
@@ -3323,7 +3351,7 @@ function openExamNotes() {
       const val = document.getElementById("examNotesInput")?.value || "";
       examNotes[currentIndex] = val;
       const cq = currentTest[currentIndex];
-      if (cq) setGlobalNote(pulseQHash(cq.q), val);
+      if (cq) setGlobalNote(currentTestName, pulseQHash(cq.q), val);
       bootstrap.Modal.getInstance(modal)?.hide();
       updateExamBottomBar();
       updateExamNoteDisplay();
@@ -5783,12 +5811,31 @@ async function startTest(testName) {
         resolvedTestName,
         currentTest.length,
       );
+
       console.log("👤 Modal result - action:", modalResult.action);
+
+      // User closed the modal → do nothing
+      if (modalResult.action === "cancel") {
+        return;
+      }
+
       shouldContinue = modalResult.action === "continue";
     } else {
       // No previous progress, just show info modal
       console.log("ℹ️  No progress found, showing start modal");
-      await showTestStartModal(resolvedTestName, currentTest.length);
+
+      const modalResult = await showTestStartModal(
+        resolvedTestName,
+        currentTest.length,
+      );
+
+      console.log("👤 Modal result - action:", modalResult.action);
+
+      // User closed the modal → do nothing
+      if (modalResult.action === "cancel") {
+        return;
+      }
+
       shouldContinue = false;
     }
   } else {
@@ -6154,6 +6201,32 @@ function reviewMistakes() {
 // ============================================================
 // COMMON MODALS
 // ============================================================
+
+function getTestShareUrl(testName) {
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.searchParams.set("test", testName);
+  url.hash = "";
+  return url.toString();
+}
+
+async function shareTestLink(testName = currentTestName) {
+  const link = getTestShareUrl(testName);
+
+  try {
+    await navigator.clipboard.writeText(link);
+    showToast("Test link copied!");
+  } catch (error) {
+    // Fallback for browsers that block clipboard access
+    const input = document.createElement("textarea");
+    input.value = link;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    input.remove();
+    showToast("Test link copied!");
+  }
+}
 
 fetch("/assets/modals/casesmodal.html")
   .then((r) => r.text())
