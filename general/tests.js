@@ -178,6 +178,146 @@ window.TEST_QUESTIONS = {
       photo: "./assets/potential.png",
     },
   ],
+  sorting: [
+    {
+      q: "Osteogenesis imperfecta qaysi kollagen tipidagi defekt sababli kelib chiqadi?",
+      a: ["1-tip", "2-tip", "3-tip", "4-tip", "5-tip"],
+      correct: 0,
+    },
+    {
+      q: "Suyak rezorbsiyasi buzilishi hisobiga suyakning abnormal zich bo’lib qolishi nima deb ataladi?",
+      a: [
+        "Osteoporoz",
+        "Osteopenia",
+        "Osteopetroz",
+        "Osteomalatsiya",
+        "Osteoartrit",
+      ],
+      correct: 2,
+    },
+    {
+      q: "Elastaza fermenti faolligini cheklovchi oqsilni ko’rsating.",
+      a: [
+        "Tripsin",
+        "Pepsin",
+        "Alfa1-antitripsin",
+        "Lizil oksidaza",
+        "Lizin gidroksilaza",
+      ],
+      correct: 2,
+    },
+    {
+      q: "5-3×2=?",
+      a: ["4", "0", "-1", "6", "5"],
+      correct: 2,
+    },
+    {
+      q: "Which number does not belong? 2, 3, 5, 7, 9, 11",
+      a: ["3", "5", "7", "9", "11"],
+      correct: 3,
+    },
+    {
+      q: "Germaniya davlatining poytaxti qaysi shahar?",
+      a: ["Myunxen", "Berlin", "Gamburg", "Frankfurt", "London"],
+      correct: 1,
+    },
+    {
+      q: "Misr hududidan qaysi mashhur daryo oqib o'tadi?",
+      a: ["Amazonka", "Dunay", "Nil", "Volga", "Gang"],
+      correct: 2,
+    },
+    {
+      q: "Agar 5 ta mashina 5 daqiqada 5 ta mahsulot ishlab chiqarsa, 100 ta mashina 100 ta mahsulotni necha daqiqada ishlab chiqaradi?",
+      a: ["1", "5", "10", "20", "100"],
+      correct: 1,
+    },
+    {
+      q: "“Xamsa” asarining muallifi kim?",
+      a: [
+        "Zahiriddin Muhammad Bobur",
+        "Alisher Navoiy",
+        "Ahmad Yassaviy",
+        "Firdavsiy",
+        "Sa'diy",
+      ],
+      correct: 1,
+    },
+    {
+      q: "Faqat RNKda bo’ladigan azot asosi qaysi?",
+      a: ["Uratsil", "Timin", "Sitozin", "Guanin", "Adenozin"],
+      correct: 0,
+    },
+    {
+      q: "A 1-year-old girl is brought to the clinic for a routine checkup. The child appears normal except for a dimpling of the skin in the midline of the lumbar region with a tuft of hair growing over the dimple. What is this relatively common condition that results from incomplete embryologic development?",
+      a: [
+        "Meningomyelocele",
+        "Meningocele",
+        "Spina bifida occulta",
+        "Spina bifida cystica",
+        "Rachischisis",
+      ],
+      correct: 2,
+      explanation:
+        "Spina bifida is a developmental condition resulting from incomplete fusion of the vertebral arches within the lumbar region. Spina bifida occulta commonly presents asymptomatically with midline, lumbar, cutaneous stigmata such as a tuft of hair and a small dimple.\n\nMore severe forms (spina bifida cystica) are categorized into three types: Spina bifida cystica with meningocele presents with protrusion of the meninges through the unfused vertebral arches; spina bifida with myelomeningocele is characterized by protrusion both of the meninges and central nervous system (CNS) tissues and is often associated with neurologic deficits; and rachischisis, also known as spina bifida cystica with myeloschisis, results from a failure of neural folds to fuse and is characterized by protrusion of the spinal cord or spinal nerves and meninges.",
+    },
+    {
+      q: "Donador endoplazmatik to’r donadorligini nima ta’minlaydi?",
+      a: ["Mitoxondriya", "Golji apparati", "Ribosoma", "Lizosoma", "Vakuola"],
+      correct: 2,
+    },
+    {
+      q: "Kollagen sintezi uchun zarur vitaminni ko’rsating.",
+      a: ["Vitamin D", "Vitamin A", "Vitamin C", "Vitamin B6", "Vitamin B1"],
+      correct: 2,
+    },
+    {
+      q: "Transport RNK akseptor qismi qaysi triplet bilan tugaydi?",
+      a: ["GAA", "AAA", "UAG", "GAG", "CCA"],
+      correct: 4,
+    },
+    {
+      q: "Huntington kasalligida qaysi jarayon tufayli kasallik avlodlarda ertaroq yoshda namoyon bo’ladi?",
+      a: [
+        "Kodominantlik",
+        "Ekspressivlik",
+        "Penetrantlik",
+        "Pleyotropiya",
+        "Anticipation",
+      ],
+      correct: 4,
+    },
+    {
+      q: "Serebrospinal suyuqlikni olish uchun amalga oshiriladigan punksiyada ignani qaysi umurtqalar orasidan kiritish kerak?",
+      a: ["L4-L5", "S1-S2", "Th12-L1", "L1-L2", "C1-C2"],
+      correct: 0,
+    },
+    {
+      q: "Glucose, galactose, and fructose are:",
+      a: [
+        "Disaccharides",
+        "Polysaccharides",
+        "Monosaccharides",
+        "Oligosaccharides",
+        "Glycoproteins",
+      ],
+      correct: 2,
+    },
+    {
+      q: "Which G protein activates protein kinase A (PKA)?",
+      a: ["Gi", "Gq", "Gs", "Gt", "Go"],
+      correct: 2,
+    },
+    {
+      q: "Huntington disease results from expansion of which trinucleotide repeat?",
+      a: ["CGG", "CTG", "CAG", "GAA", "GCG"],
+      correct: 2,
+    },
+    {
+      q: "DNA replication occurs during:",
+      a: ["G₁ phase", "S phase", "G₂ phase", "Prophase", "Metaphase"],
+      correct: 1,
+    },
+  ],
 };
 
 if (window.QBank && window.TEST_QUESTIONS) {
