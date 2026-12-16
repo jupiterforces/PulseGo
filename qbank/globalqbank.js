@@ -36,6 +36,11 @@ window.GLOBAL_QBANK = {
         source: "/anatomy/cases/cases.js",
         count: null,
       },
+      cranial_base_and_meninges: {
+        title: "Cranial Base & Meninges",
+        source: "/anatomy/cases/cases.js",
+        count: null,
+      },
       vertebra: { title: "vertebra", source: "/1sem/tests.js", count: null },
       spinalcord: {
         title: "spinalcord",
