@@ -1698,6 +1698,257 @@ Which of the following might be affected in the newborn?`,
       },
     },
   ],
+  genitourinary: [
+    {
+      q: "A 3-day-old boy presents with a urethral meatus located on the ventral surface of his penis. A physical examination reveals ventral bowing of the penile shaft and redundant dorsal foreskin that is deficient ventrally.\n\nWhich of the following is the diagnosis for the neonate?",
+      a: [
+        "Phimosis",
+        "Hypospadias",
+        "Epispadias",
+        "Exstrophy of the bladder",
+        "Exstrophy of the cloaca",
+      ],
+      correct: 1,
+      explanation:
+        "The diagnosis is <b>hypospadias</b>, a developmental anomaly in which the urethral meatus is located on the ventral surface of the penis. It is often associated with ventral curvature of the penis, called <b>chordee</b>.\n\n- <b>Phimosis:</b> The contracted foreskin cannot be retracted over the glans.\n- <b>Epispadias:</b> The urethral meatus is located on the dorsal side of the penis.\n- <b>Bladder exstrophy:</b> A ventral defect exposes the posterior wall of the bladder, and urine trickles from the upper lateral corners of the mass.\n- <b>Cloacal exstrophy:</b> A more severe defect involving omphalocele, bladder exstrophy, and imperforate anus. Both urine and fecal matter may be discharged through the protruding mass.",
+    },
+    {
+      q: "A 3-day-old boy presents with a urethral meatus located on the ventral surface of his penis. A physical examination reveals ventral bowing of the penile shaft and redundant dorsal foreskin that is deficient ventrally.\n\nWhich of the following might be the underlying defect in the neonate?",
+      a: [
+        "Failure of obliteration of the allantois",
+        "Failure of formation of the ventral wall of the urogenital sinus",
+        "Failure of fusion of the cloacal folds",
+        "Failure of fusion of the genital swellings",
+        "Failure of fusion of the ventral body wall",
+      ],
+      correct: 2,
+      explanation:
+        "By the end of the 6th week, the urorectal septum separates the hindgut and urogenital sinus portions of the cloaca. The cloacal folds then divide into anterior urethral folds and posterior anal folds.\n\nThe urethral folds normally fuse along the ventral surface of the penis. <b>Incomplete fusion of the urethral folds results in hypospadias.</b>\n\n- <b>Failure of allantois obliteration:</b> Results in a patent urachus, allowing urine to drain through the umbilicus.\n- <b>Failure of formation of the ventral wall of the urogenital sinus</b> together with failure of ventral body wall fusion can lead to bladder exstrophy.\n- <b>Failure of genital swelling fusion:</b> Interferes with scrotal formation. The genital swellings normally fuse to form the scrotum, and their fusion line forms the scrotal raphe.",
+    },
+    {
+      q: "A 3-day-old boy presents with a urethral meatus located on the ventral surface of his penis. A physical examination reveals ventral bowing of the penile shaft and redundant dorsal foreskin that is deficient ventrally.\n\nWhich of the following might be an associated finding in the neonate?",
+      a: [
+        "Discharge of fecal matter through the umbilicus",
+        "Discharge of urine through the umbilicus",
+        "Rectourethral fistula",
+        "Cryptorchidism",
+        "Penile enlargement",
+      ],
+      correct: 3,
+      explanation:
+        "<b>Cryptorchidism</b> (undescended testis) is a common association with hypospadias.\n\nUrethral development is influenced by <b>dihydrotestosterone (DHT)</b>, which is converted from testosterone by 5-α-reductase. Hypospadias may be associated with reduced 5-α-reductase activity, decreased testosterone production, or impaired androgen receptor function.\n\n- <b>Discharge of fecal matter through the umbilicus:</b> May result from persistence of the vitelline duct.\n- <b>Discharge of urine through the umbilicus:</b> Results from failure of urachus (allantois) obliteration.\n- <b>Rectourethral fistula:</b> May result from defective formation of the urorectal septum.\n- <b>Penile enlargement:</b> May be associated with androgen excess.",
+    },
+    {
+      q: "A 16-year-old girl presents with primary amenorrhea. Her physical examination reveals normal blood pressure, normal female external genitalia with almost absent pubic hair, and age-appropriate breast development. Laboratory exams reveal normal serum electrolytes, cortisol, and aldosterone levels. A transabdominal ultrasound failed to locate the cervix, the uterus, or the ovaries. Instead, a pair of undescended but normally developed testes was found. Epididymis, vas deferens, and seminal vesicles could not be located.\n\nWhich of the following is the possible diagnosis for the patient?",
+      a: [
+        "Congenital adrenal hyperplasia",
+        "Turner’s syndrome",
+        "Androgen insensitivity syndrome",
+        "Klinefelter’s syndrome",
+        "Müllerian agenesis",
+      ],
+      correct: 2,
+      explanation:
+        "The patient has <b>complete androgen insensitivity syndrome (CAIS)</b>, caused by mutations in the androgen receptor (AR) gene. Target cells cannot respond to testosterone (T) or dihydrotestosterone (DHT).\n\nKey findings:\n- <b>46,XY karyotype:</b> Testes develop due to the SRY gene.\n- <b>Absent or hypoplastic Wolffian ducts:</b> These structures require testosterone action.\n- <b>Female-appearing external genitalia:</b> The tissues cannot respond to androgens.\n- <b>Absent Müllerian derivatives:</b> Sertoli cells produce anti-Müllerian hormone (AMH), causing regression of the Müllerian ducts.\n- <b>Normal breast development:</b> Testosterone is aromatized into estrogen.\n- <b>Sparse or absent pubic and axillary hair:</b> Hair development is androgen-dependent.\n\nCongenital adrenal hyperplasia is unlikely because cortisol, aldosterone, and electrolyte levels are normal. 17-α-hydroxylase deficiency can produce a similar presentation but is typically associated with hypertension and hypokalemia.\n\nTurner’s syndrome does not explain the presence of testes. Klinefelter’s syndrome does not explain the absence of Wolffian duct structures. Müllerian agenesis does not explain the presence of testes.",
+    },
+    {
+      q: "A 16-year-old girl presents with primary amenorrhea. Her physical examination reveals normal blood pressure, normal female external genitalia with almost absent pubic hair, and age-appropriate breast development. Laboratory exams reveal normal serum electrolytes, cortisol, and aldosterone levels. A transabdominal ultrasound failed to locate the cervix, the uterus, or the ovaries. Instead, a pair of undescended but normally developed testes was found. Epididymis, vas deferens, and seminal vesicles could not be located.\n\nWhich of the following might be responsible for the primary amenorrhea in the patient?",
+      a: [
+        "17-α hydroxylase deficiency",
+        "5-α reductase deficiency",
+        "Monosomy of the X chromosome",
+        "An extra X chromosome",
+        "Mutation in the androgen receptor gene",
+      ],
+      correct: 4,
+      explanation:
+        "<b>Mutation in the androgen receptor gene</b> causes complete androgen insensitivity syndrome (CAIS). The mutation abolishes target cells' responses to testosterone and dihydrotestosterone.\n\nIn 46,XY individuals with CAIS, testes develop and produce testosterone and anti-Müllerian hormone. However, target tissues cannot respond to androgens. Consequently, Wolffian duct structures are absent or hypoplastic, external genitalia appear female, and Müllerian structures regress due to AMH.\n\n- <b>17-α-hydroxylase deficiency:</b> Impairs cortisol and sex steroid synthesis and can cause hypertension and hypokalemia.\n- <b>5-α-reductase deficiency:</b> Impairs conversion of testosterone to DHT. Testosterone-dependent Wolffian structures generally develop normally.\n- <b>Monosomy X:</b> Causes Turner’s syndrome, with streak ovaries and poorly developed secondary sexual characteristics.\n- <b>An extra X chromosome:</b> Causes Klinefelter’s syndrome, typically associated with small testes, gynecomastia, and diminished body hair.",
+    },
+    {
+      q: "A 16-year-old girl presents with primary amenorrhea. Her physical examination reveals normal blood pressure, normal female external genitalia with almost absent pubic hair, and age-appropriate breast development. Laboratory exams reveal normal serum electrolytes, cortisol, and aldosterone levels. A transabdominal ultrasound failed to locate the cervix, the uterus, or the ovaries. Instead, a pair of undescended but normally developed testes was found. Epididymis, vas deferens, and seminal vesicles could not be located.\n\nWhich of the following is the expected genotype for the patient?",
+      a: ["45, X", "47, XXY", "47, XYY", "46, XY", "46, XX"],
+      correct: 3,
+      explanation:
+        "The expected genotype in <b>androgen insensitivity syndrome is 46,XY</b>. The patient has a normal male karyotype but cannot respond to testosterone or DHT because of a defective androgen receptor.\n\n- <b>45,X:</b> Turner’s syndrome.\n- <b>47,XXY:</b> Klinefelter’s syndrome.\n- <b>47,XYY:</b> Jacob’s syndrome.\n- <b>46,XX:</b> Normal female karyotype, also typically found in Müllerian agenesis.",
+    },
+    {
+      q: "A 16-year-old girl presents with primary amenorrhea. Her physical examination reveals normal blood pressure, normal female external genitalia with almost absent pubic hair, and age-appropriate breast development. Laboratory exams reveal normal serum electrolytes, cortisol, and aldosterone levels. A transabdominal ultrasound failed to locate the cervix, the uterus, or the ovaries. Instead, a pair of undescended but normally developed testes was found. Epididymis, vas deferens, and seminal vesicles could not be located.\n\nWhich of the following might be an associated finding in the patient?",
+      a: [
+        "Reduced serum testosterone (T) levels",
+        "Reduced serum dihydrotestosterone (DHT) levels",
+        "Reduced serum estradiol levels",
+        "Increased serum luteinizing hormone (LH) levels",
+        "Increased serum follicle-stimulating hormone (FSH) levels",
+      ],
+      correct: 3,
+      explanation:
+        "At puberty, androgen resistance in patients with <b>complete androgen insensitivity syndrome</b> results in increased serum <b>luteinizing hormone (LH)</b> levels.\n\nNormally, testosterone provides negative feedback to the hypothalamus and pituitary. In CAIS, target tissues cannot respond to testosterone, reducing this feedback and increasing LH secretion. This stimulates the testes to produce more testosterone.\n\nSome testosterone is aromatized into estradiol, contributing to breast development. FSH levels are generally normal because of estrogen feedback. Conversion of testosterone to DHT is not impaired in this syndrome.",
+    },
+    {
+      q: "A 42-year-old first-time pregnant woman delivered a stillborn male baby with breech presentation. Placenta and fetal membranes were spontaneously delivered soon after without any liquid. Physical findings for the fetus were significant for a flat nose, recessed chin, prominent bilateral epicanthal folds, and low-set ears with wide pinna. Radiological findings were significant for hypoplasia of the right femur, absence of the right fibula, and hypoplastic lungs that were identified as the cause of death.\n\nWhich of the following might have been responsible for the clinical features (and death) in him?",
+      a: [
+        "Advanced maternal age",
+        "Breech presentation",
+        "Oligohydramnios",
+        "Polyhydramnios",
+        "Defective migration of neural crest cells",
+      ],
+      correct: 2,
+      explanation:
+        "The findings are characteristic of <b>Potter sequence</b>, which is associated with severe <b>oligohydramnios</b>.\n\nOligohydramnios may result from bilateral renal agenesis, polycystic kidneys, or obstructive uropathy. Reduced fetal urine production leads to decreased amniotic fluid.\n\nFetal urine is important for normal lung development. It contributes to airway expansion through hydrodynamic pressure and supplies proline, which is important for lung development. Therefore, severe oligohydramnios can cause <b>pulmonary hypoplasia</b>, which may lead to respiratory failure and death.\n\nOther characteristic findings include:\n- Flat nose and recessed chin.\n- Prominent epicanthal folds and low-set ears.\n- Limb abnormalities.\n- Breech presentation.\n\nBreech presentation is a consequence of oligohydramnios, not its cause. Advanced maternal age, polyhydramnios, and defective neural crest migration are not responsible for Potter sequence.",
+    },
+    {
+      q: "A 42-year-old first-time pregnant woman delivered a stillborn male baby with breech presentation. Placenta and fetal membranes were spontaneously delivered soon after without any liquid. Physical findings for the fetus were significant for a flat nose, recessed chin, prominent bilateral epicanthal folds, and low-set ears with wide pinna. Radiological findings were significant for hypoplasia of the right femur, absence of the right fibula, and hypoplastic lungs that were identified as the cause of death.\n\nA defect in which of the following embryonic structures might have been the underlying cause for his clinical features (and death)?",
+      a: [
+        "Allantois",
+        "Mesonephric duct",
+        "Paramesonephric duct",
+        "Urogenital sinus",
+        "Urorectal septum",
+      ],
+      correct: 1,
+      explanation:
+        "The correct answer is the <b>mesonephric duct</b>. The ureteric bud develops as a diverticulum from the mesonephric duct and induces the metanephric blastema to form the definitive kidney.\n\nFaulty interaction between the ureteric bud and metanephric blastema can result in renal agenesis. Bilateral renal agenesis causes markedly reduced fetal urine production, leading to <b>oligohydramnios</b> and Potter sequence.\n\nOther structures:\n- <b>Allantois:</b> Normally becomes the urachus, a fibrous connection between the bladder dome and umbilicus.\n- <b>Paramesonephric ducts:</b> Form the uterine tubes, uterus, and upper vagina.\n- <b>Urogenital sinus:</b> Gives rise to the urinary bladder, urethra, and paraurethral glands.\n- <b>Urorectal septum:</b> Divides the cloaca into the anterior urogenital sinus and posterior anorectal canal.",
+    },
+    {
+      q: "A male newborn presents with an infraumbilical midline mass with exposed mucous membrane. Urine was found to trickle from its upper right and left angles. A completely dorsally opened plate ran from the neck of the mass down to the open glans penis; left and right corpora cavernosa were clearly visible beneath and alongside the plate. The scrotum was normally developed, but caudally displaced; the anus was normal.\n\nWhich of the following is the diagnosis for the newborn?",
+      a: [
+        "Epispadias",
+        "Bladder exstrophy",
+        "Cloacal exstrophy",
+        "A and B",
+        "A and C",
+        "A, B, and C",
+      ],
+      correct: 3,
+      explanation:
+        "The newborn has the classic bladder exstrophy variant of the <b>exstrophy–epispadias complex (EEC)</b>.\n\n- <b>Bladder exstrophy:</b> The infraumbilical mass is an exposed, everted urinary bladder. Its mucosa is continuous with the abdominal wall, and urine trickles from the ureteric orifices at its upper lateral corners.\n- <b>Epispadias:</b> The dorsally opened plate extending from the bladder neck to the glans represents the epispadiac urethra.\n\nThe normal anus excludes <b>cloacal exstrophy</b>, in which the entire cloaca is exteriorized due to an associated defect in separation of the urogenital sinus from the anorectal canal.",
+    },
+    {
+      q: "A male newborn presents with an infraumbilical midline mass with exposed mucous membrane. Urine was found to trickle from its upper right and left angles. A completely dorsally opened plate ran from the neck of the mass down to the open glans penis; left and right corpora cavernosa were clearly visible beneath and alongside the plate. The scrotum was normally developed, but caudally displaced; the anus was normal.\n\nWhich of the following is the underlying cause for the defect?",
+      a: [
+        "Defective migration of neural crest cells",
+        "Defective midline migration of mesenchymal tissue",
+        "Defective formation of the urorectal septum",
+        "A and C",
+        "B and C",
+      ],
+      correct: 1,
+      explanation:
+        "The underlying defect in the exstrophy–epispadias complex is <b>defective midline migration of mesenchymal tissue</b>.\n\nOvergrowth of the cloacal membrane prevents medial migration of mesenchymal tissue. Consequently, midline structures below the umbilicus fail to fuse properly. Premature rupture of the cloacal membrane results in the exstrophy–epispadias spectrum.\n\n- <b>Classic bladder exstrophy:</b> Occurs when rupture happens after separation of the genitourinary and gastrointestinal tracts.\n- <b>Cloacal exstrophy:</b> Occurs when rupture happens before the urorectal septum separates the genitourinary and gastrointestinal tracts.\n\nDefective neural crest cell migration is not related to EEC.",
+    },
+    {
+      q: "A newborn presents with ambiguous external genitalia. Imaging studies show presence of abdominal testes and normally developed vas deferens. Karyotyping studies show a 46, XY pattern.\n\nWhich of the following is a probable diagnosis for the newborn?",
+      a: [
+        "17-α hydroxylase deficiency",
+        "5-α reductase deficiency",
+        "Turner’s syndrome",
+        "Klinefelter’s syndrome",
+        "Androgen insensitivity syndrome",
+      ],
+      correct: 1,
+      explanation:
+        "The patient most likely has <b>5-α-reductase deficiency</b>. This enzyme normally converts testosterone (T) into dihydrotestosterone (DHT) in androgen-sensitive tissues, including the prostate and external genitalia.\n\nIn this condition:\n- Testosterone production is generally normal, allowing testes and Wolffian duct structures to develop normally.\n- DHT production is reduced, impairing development of the external genitalia and prostate.\n- The newborn may therefore have ambiguous external genitalia despite having testes and normally developed vas deferens.\n\n17-α-hydroxylase deficiency impairs cortisol and sex steroid synthesis and may cause hypertension and hypokalemia. Androgen insensitivity syndrome causes failure of androgen action, typically resulting in female-appearing external genitalia and absent or hypoplastic Wolffian structures. Turner’s and Klinefelter’s syndromes do not fit the 46,XY presentation.",
+    },
+    {
+      q: "A newborn presents with ambiguous external genitalia. Imaging studies show presence of abdominal testes and normally developed vas deferens. Karyotyping studies show a 46, XY pattern.\n\nWhich of the following might be an associated finding in the patient?",
+      a: [
+        "Markedly increased serum testosterone levels",
+        "Markedly increased serum dihydrotestosterone levels",
+        "Increased serum testosterone-to-dihydrotestosterone ratio",
+        "Decreased serum testosterone-to-dihydrotestosterone ratio",
+        "Decreased serum testosterone levels",
+      ],
+      correct: 2,
+      explanation:
+        "<b>An increased serum testosterone-to-dihydrotestosterone (T:DHT) ratio</b> is the hallmark of 5-α-reductase deficiency.\n\nThe conversion of testosterone into DHT is impaired. Therefore, DHT levels are low or undetectable, while testosterone levels are usually normal or mildly elevated. This causes an increased T:DHT ratio.",
+    },
+    {
+      q: "A 30-year-old industrial worker presents with anxiety. She is heavily exposed to oral and inhaled arsenic at her workplace, and she just found out that she is 4 weeks pregnant. She has done some research and is concerned about the element affecting a structure termed “mesonephric duct” in the fetus.\n\nWhich of the following structures might be affected in the fetus?",
+      a: [
+        "Distal convoluted tubules",
+        "Major urinary calyces",
+        "Urinary bladder",
+        "Penile part of the urethra",
+        "Navicular fossa of the urethra",
+      ],
+      correct: 1,
+      explanation:
+        "The <b>mesonephric duct</b> gives rise to the ureteric bud, which induces the metanephric blastema to form the definitive kidney.\n\nThe ureteric bud forms the collecting system of the kidney:\n- Collecting ducts\n- Papillary ducts\n- Minor and major calyces\n- Renal pelvis\n- Ureter\n\nTherefore, the <b>major urinary calyces</b> are derived from the ureteric bud.\n\n- <b>Distal convoluted tubules:</b> Derived from the metanephric blastema.\n- <b>Urinary bladder:</b> Derived mainly from the endoderm of the urogenital sinus.\n- <b>Penile urethra:</b> Derived mainly from the urogenital sinus.\n- <b>Navicular fossa:</b> Develops from an ectodermal invagination.",
+    },
+    {
+      q: "A 30-year-old industrial worker presents with anxiety. She is heavily exposed to oral and inhaled arsenic at her workplace, and she just found out that she is 4 weeks pregnant. She has done some research and is concerned about the element affecting a structure termed “mesonephric duct” in the fetus.\n\nDuring a routine second-trimester ultrasound, she finds out that the sex of the fetus is male. Unfortunately, the sonologist also reports that the mesonephric duct has actually undergone severe developmental defects. Which of the following organs should still be normal in the newborn?",
+      a: [
+        "Epididymis",
+        "Vas deferens",
+        "Seminal vesicles",
+        "Prostate gland",
+        "Ejaculatory duct",
+      ],
+      correct: 3,
+      explanation:
+        "The <b>prostate gland</b> is derived from endodermal outgrowths of the prostatic urethra, which itself develops from the urogenital sinus.\n\nThe other listed male internal genital duct structures are derived from the <b>mesonephric (Wolffian) duct</b>:\n- Epididymis\n- Vas deferens\n- Seminal vesicles\n- Ejaculatory ducts\n\nTherefore, a severe mesonephric duct defect can affect these structures, while the prostate gland should still develop normally.",
+    },
+    {
+      q: "A 3-month-old boy presents with right-sided scrotal swelling. According to his parents, the bulge has not changed in size since birth and there has been no noticeable discomfort. Physical exam reveals a noncompressible, nonfluctuant, and nontender right scrotal mass that brilliantly transilluminates. No inguinal or abdominal masses are appreciated on palpation. An ultrasound reveals an anechoic mass along the spermatic cord, separated from the testis and the epididymis.\n\nWhich of the following is the diagnosis for the infant?",
+      a: [
+        "Inguinal hernia",
+        "Communicating hydrocele",
+        "Noncommunicating hydrocele",
+        "Varicocele",
+        "Spermatocele",
+      ],
+      correct: 2,
+      explanation:
+        "The infant has a <b>noncommunicating hydrocele (hydrocele of the cord)</b>.\n\nA hydrocele is a collection of fluid between the parietal and visceral layers of the tunica vaginalis surrounding the testicle. In a noncommunicating hydrocele of the cord, the processus vaginalis obliterates proximally and distally but remains patent in the middle, allowing fluid to accumulate in the isolated segment.\n\n- <b>Inguinal hernia and communicating hydrocele:</b> Usually increase in size with increased intra-abdominal pressure and may be compressible. An inguinal hernia typically does not transilluminate.\n- <b>Varicocele:</b> Dilatation and tortuosity of the pampiniform venous plexus and internal spermatic vein; it does not transilluminate.\n- <b>Spermatocele:</b> A retention cyst arising from the rete testis or epididymis, usually located near the superior pole of the testis or the head of the epididymis.",
+    },
+    {
+      q: "A 3-month-old boy presents with right-sided scrotal swelling. According to his parents, the bulge has not changed in size since birth and there has been no noticeable discomfort. Physical exam reveals a noncompressible, nonfluctuant, and nontender right scrotal mass that brilliantly transilluminates. No inguinal or abdominal masses are appreciated on palpation. An ultrasound reveals an anechoic mass along the spermatic cord, separated from the testis and the epididymis.\n\nWhich of the following might be the underlying defect in the infant?",
+      a: [
+        "Complete patency of the processus vaginalis",
+        "Partial patency of the processus vaginalis",
+        "Congenital dilatation of the testicular veins",
+        "Congenital obstruction of the epididymal ducts",
+        "Congenital absence of vas deferens",
+      ],
+      correct: 1,
+      explanation:
+        "A <b>noncommunicating hydrocele</b> results from partial patency of the processus vaginalis. The processus vaginalis obliterates proximally and distally but remains patent in the middle, creating an isolated fluid-filled space.\n\n- <b>Complete patency of the processus vaginalis:</b> Can result in a communicating hydrocele or an indirect inguinal hernia.\n- <b>Dilatation of testicular veins:</b> Causes a varicocele.\n- <b>Obstruction of epididymal ducts:</b> May cause a spermatocele.\n- <b>Congenital absence of the vas deferens:</b> Is not the underlying cause of a hydrocele.",
+    },
+    {
+      q: "A 16-year-old girl presents with primary amenorrhea. A physical examination reveals age appropriate growth of external genitalia, axillary and pubic hair, and breasts. A pelvic ultrasound failed to locate the uterus or the uterine tube, but could identify normally placed bilateral ovaries.\n\nWhich of the following might be responsible for the primary amenorrhea in the patient?",
+      a: [
+        "17-α hydroxylase deficiency",
+        "5-α reductase deficiency",
+        "Monosomy of X chromosome",
+        "Müllerian agenesis",
+        "Mutation in the androgen receptor gene",
+      ],
+      correct: 3,
+      explanation:
+        "The patient most likely has <b>Müllerian agenesis</b>, also known as Mayer–Rokitansky–Küster–Hauser (MRKH) syndrome.\n\nIt results from congenital absence or underdevelopment of structures derived from the paramesonephric (Müllerian) ducts, including:\n- Uterine tubes\n- Uterus and cervix\n- Upper portion of the vagina\n\nThe ovaries develop normally because they do not originate from the Müllerian ducts. Therefore, ovarian endocrine function and secondary sexual development are usually normal.\n\n- <b>17-α-hydroxylase deficiency:</b> Impairs cortisol and sex steroid synthesis and may cause hypertension and hypokalemia.\n- <b>5-α-reductase deficiency:</b> Impairs conversion of testosterone to DHT and primarily affects male external genital development.\n- <b>Monosomy X:</b> Causes Turner’s syndrome, with streak ovaries and poorly developed secondary sexual characteristics.\n- <b>Androgen receptor mutation:</b> Causes androgen insensitivity syndrome in 46,XY individuals.",
+    },
+    {
+      q: "A 16-year-old girl presents with primary amenorrhea. A physical examination reveals age appropriate growth of external genitalia, axillary and pubic hair, and breasts. A pelvic ultrasound failed to locate the uterus or the uterine tube, but could identify normally placed bilateral ovaries.\n\nWhich of the following is the expected genotype for the patient?",
+      a: ["45, X", "46, XY", "46, XX", "47, XXY", "47, XYY"],
+      correct: 2,
+      explanation:
+        "Individuals with <b>Müllerian agenesis</b> typically have a normal female karyotype: <b>46,XX</b>.\n\nThe ovaries develop normally and produce estrogen, allowing normal breast development and other secondary sexual characteristics despite the absence of Müllerian duct derivatives such as the uterus and uterine tubes.\n\n- <b>45,X:</b> Turner’s syndrome.\n- <b>46,XY:</b> Typical male karyotype; also seen in androgen insensitivity syndrome.\n- <b>47,XXY:</b> Klinefelter’s syndrome.\n- <b>47,XYY:</b> Jacob’s syndrome.",
+    },
+    {
+      q: "A 16-year-old girl presents with primary amenorrhea. A physical examination reveals age appropriate growth of external genitalia, axillary and pubic hair, and breasts. A pelvic ultrasound failed to locate the uterus or the uterine tube, but could identify normally placed bilateral ovaries.\n\nWhich of the following might be an associated finding in this patient?",
+      a: [
+        "Decreased serum follicle-stimulating hormone levels",
+        "Decreased serum luteinizing hormone levels",
+        "Decreased serum estrogen levels",
+        "Increased serum estrogen levels",
+        "Renal abnormalities",
+      ],
+      correct: 4,
+      explanation:
+        "<b>Renal abnormalities</b> are a common association with Müllerian agenesis. Approximately 50% of affected patients have associated urinary tract abnormalities.\n\nThe paramesonephric ducts and kidneys have related embryological origins involving the <b>intermediate mesoderm</b>, which helps explain their association.\n\nPatients with Müllerian agenesis generally have normal ovaries and normal ovarian function. Therefore, estrogen, FSH, and LH levels are usually normal, and secondary sexual characteristics develop normally.",
+    },
+  ],
 };
 
 if (window.QBank && window.TEST_QUESTIONS) {
