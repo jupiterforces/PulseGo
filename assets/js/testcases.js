@@ -4317,6 +4317,200 @@ function handleImageOpen(e) {
   if (modalEl) bootstrap.Modal.getOrCreateInstance(modalEl).show();
 }
 
+/* ============================================================
+   PRO IMAGE VIEWER (zoom / rotate / pen draw / share / fullscreen)
+============================================================ */
+(function initImageViewer() {
+  if (!document.getElementById("imageModal")) {
+    // modals are fetched async — retry briefly
+    const t = setInterval(() => {
+      if (document.getElementById("imageModal")) { clearInterval(t); initImageViewer(); }
+    }, 150);
+    setTimeout(() => clearInterval(t), 10000);
+    return;
+  }
+
+  const modalEl = document.getElementById("imageModal");
+  const stage   = document.getElementById("ivStage");
+  const img     = document.getElementById("modalImage");
+  const canvas  = document.getElementById("ivDrawCanvas");
+  const ctx     = canvas.getContext("2d");
+  const zoomLabel = document.getElementById("ivZoomLabel");
+  const penBtn  = document.getElementById("ivPen");
+  const colorsWrap = document.getElementById("ivColors");
+
+  const iv = { scale: 1, rot: 0, pan: { x: 0, y: 0 }, pen: false, color: "#ef4444", strokes: [], cur: null };
+  let mode = null, panStart = null;
+
+  /* ---------- rendering ---------- */
+  function applyTransform() {
+    img.style.transform =
+      `translate(${iv.pan.x}px, ${iv.pan.y}px) scale(${iv.scale}) rotate(${iv.rot}deg)`;
+    zoomLabel.textContent = Math.round(iv.scale * 100) + "%";
+  }
+
+  function render() {
+    const r = stage.getBoundingClientRect();
+    ctx.clearRect(0, 0, r.width, r.height);
+    const w = img.clientWidth, h = img.clientHeight;
+    if (!w || !h) return;
+    ctx.save();
+    ctx.translate(r.width / 2 + iv.pan.x, r.height / 2 + iv.pan.y);
+    ctx.rotate(iv.rot * Math.PI / 180);
+    ctx.scale(iv.scale, iv.scale);
+    ctx.translate(-w / 2, -h / 2);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    iv.strokes.concat(iv.cur ? [iv.cur] : []).forEach(s => {
+      if (s.pts.length < 2) return;
+      ctx.strokeStyle = s.color; ctx.lineWidth = s.width;
+      ctx.beginPath();
+      s.pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  function fitCanvas() {
+    const r = stage.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+
+  /* ---------- coordinate mapping (screen -> logical image) ---------- */
+  function toLogical(e) {
+    const r = stage.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2) - iv.pan.x;
+    const dy = e.clientY - (r.top + r.height / 2) - iv.pan.y;
+    const rad = -iv.rot * Math.PI / 180;
+    const rx = dx * Math.cos(rad) - dy * Math.sin(rad);
+    const ry = dx * Math.sin(rad) + dy * Math.cos(rad);
+    return { x: rx / iv.scale + img.clientWidth / 2, y: ry / iv.scale + img.clientHeight / 2 };
+  }
+
+  /* ---------- toolbar actions ---------- */
+  const zoom = d => { iv.scale = Math.min(5, Math.max(0.25, iv.scale * d)); applyTransform(); render(); };
+  document.getElementById("ivZoomIn").onclick  = () => zoom(1.25);
+  document.getElementById("ivZoomOut").onclick = () => zoom(1 / 1.25);
+  document.getElementById("ivRotate").onclick  = () => { iv.rot = (iv.rot + 90) % 360; render(); };
+  document.getElementById("ivReset").onclick   = () => { iv.scale = 1; iv.rot = 0; iv.pan = { x: 0, y: 0 }; applyTransform(); render(); };
+
+  penBtn.onclick = () => {
+    iv.pen = !iv.pen;
+    penBtn.classList.toggle("active", iv.pen);
+    colorsWrap.classList.toggle("show", iv.pen);
+    canvas.style.cursor = iv.pen ? "crosshair" : "grab";
+  };
+  colorsWrap.querySelectorAll("button").forEach(b => b.onclick = () => {
+    iv.color = b.dataset.c;
+    colorsWrap.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+  });
+  document.getElementById("ivUndo").onclick  = () => { iv.strokes.pop(); render(); };
+  document.getElementById("ivClear").onclick = () => { iv.strokes = []; render(); };
+
+  /* ---------- pointer: draw with pen, drag to pan when zoomed ---------- */
+  canvas.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    if (iv.pen) {
+      mode = "draw";
+      iv.cur = { color: iv.color, width: 3.5, pts: [toLogical(e)] };
+      render();
+    } else if (iv.scale > 1) {
+      mode = "pan";
+      panStart = { x: e.clientX - iv.pan.x, y: e.clientY - iv.pan.y };
+    }
+  });
+  canvas.addEventListener("pointermove", e => {
+    if (!mode) return;
+    if (mode === "draw" && iv.cur) { iv.cur.pts.push(toLogical(e)); render(); }
+    else if (mode === "pan") {
+      iv.pan.x = e.clientX - panStart.x;
+      iv.pan.y = e.clientY - panStart.y;
+      applyTransform(); render();
+    }
+  });
+  const endStroke = () => {
+    if (mode === "draw" && iv.cur) { iv.strokes.push(iv.cur); iv.cur = null; }
+    mode = null;
+  };
+  canvas.addEventListener("pointerup", endStroke);
+  canvas.addEventListener("pointercancel", endStroke);
+
+  stage.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.12 : 1 / 1.12); }, { passive: false });
+
+  /* ---------- download PNG (image + ink, honors rotation) ---------- */
+  document.getElementById("ivDownload").onclick = () => {
+    if (!img.src) return;
+    try {
+      const rot = iv.rot * Math.PI / 180;
+      const nw = img.naturalWidth, nh = img.naturalHeight;
+      const bw = Math.abs(nw * Math.cos(rot)) + Math.abs(nh * Math.sin(rot));
+      const bh = Math.abs(nw * Math.sin(rot)) + Math.abs(nh * Math.cos(rot));
+      const c = document.createElement("canvas");
+      c.width = bw; c.height = bh;
+      const x = c.getContext("2d");
+      x.translate(bw / 2, bh / 2); x.rotate(rot);
+      x.drawImage(img, -nw / 2, -nh / 2);
+      const sx = nw / img.clientWidth, sy = nh / img.clientHeight, off = [(bw - nw) / 2, (bh - nh) / 2];
+      x.lineCap = "round"; x.lineJoin = "round";
+      iv.strokes.forEach(s => {
+        x.strokeStyle = s.color; x.lineWidth = s.width * sx;
+        x.beginPath();
+        s.pts.forEach((p, i) => {
+          let px = p.x * sx, py = p.y * sy;           // logical -> natural
+          const qx = nw / 2 + (px - nw / 2) * Math.cos(rot) - (py - nh / 2) * Math.sin(rot) + off[0];
+          const qy = nh / 2 + (px - nh / 2) * Math.sin(rot) + (py - nh / 2) * Math.cos(rot) + off[1];
+          i ? x.lineTo(qx, qy) : x.moveTo(qx, qy);
+        });
+        x.stroke();
+      });
+      const a = document.createElement("a");
+      a.download = "pulsego-image.png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+    } catch (err) { console.warn("Download failed (CORS?):", err); }
+  };
+
+  /* ---------- share ---------- */
+  document.getElementById("ivShare").onclick = async () => {
+    const text = "PulseGo — savol rasmi";
+    try {
+      const blob = await (await fetch(img.src)).blob();
+      const file = new File([blob], "image.png", { type: blob.type || "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text });
+        return;
+      }
+    } catch (e) { /* fall through to link share */ }
+    window.open("https://t.me/share/url?url=" + encodeURIComponent(location.href) +
+      "&text=" + encodeURIComponent(text), "_blank");
+  };
+
+  /* ---------- fullscreen ---------- */
+  const fsBtn = document.getElementById("ivFull");
+  fsBtn.onclick = () => {
+    const shell = modalEl.querySelector(".iv-shell");
+    if (!document.fullscreenElement) (shell.requestFullscreen || shell.webkitRequestFullscreen).call(shell);
+    else document.exitFullscreen();
+  };
+  document.addEventListener("fullscreenchange", () => {
+    fsBtn.querySelector("i").className =
+      document.fullscreenElement ? "bi bi-arrows-angle-collapse" : "bi bi-arrows-angle-expand";
+    setTimeout(fitCanvas, 250);
+  });
+
+  /* ---------- lifecycle ---------- */
+  img.addEventListener("load", () => { applyTransform(); render(); });
+  modalEl.addEventListener("shown.bs.modal", () => {
+    iv.scale = 1; iv.rot = 0; iv.pan = { x: 0, y: 0 };
+    iv.strokes = []; iv.cur = null;
+    fitCanvas(); applyTransform();
+  });
+  window.addEventListener("resize", fitCanvas);
+})();
+
 // function selectAnswer(selectedIndex) {
 //   if (answerChecked) return;
 
