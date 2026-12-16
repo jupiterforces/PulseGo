@@ -145,26 +145,70 @@
         <h5 class="fw-bold mb-2">Sertifikat uchun ism</h5>
         <p class="text-muted small mb-3">To'liq ism-familiyangizni kiriting</p>
         <input type="text" id="cert-name-input" class="form-control mb-3 rounded-3" placeholder="Ism Familiya">
-        <button type="button" class="btn btn-primary rounded-pill px-4" onclick="generateCertificate()">Yuklab olish</button>
+        <button type="button" class="btn btn-primary rounded-pill px-4" onclick="generateCertificate()">Yuklab
+          olish</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ========== IMAGE MODAL ========== -->
-<div class="modal fade" id="imageModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content bg-transparent border-0 shadow-none">
-      <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-3"
-        data-bs-dismiss="modal" aria-label="Close"></button>
-      <div class="modal-body text-center p-0">
-        <img id="modalImage" src="" alt="Savol rasmi" class="img-fluid rounded-4 shadow-lg"
-          style="max-height:90vh;object-fit:contain;cursor:pointer;">
+<!-- ========== IMAGE VIEWER MODAL (PRO) ========== -->
+<div class="modal fade iv-modal" id="imageModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static"
+  data-bs-keyboard="false">
+  <div class="modal-dialog iv-dialog modal-dialog-centered">
+    <div class="iv-backdrop-layer"></div>
+
+    <div class="iv-shell">
+      <div class="iv-grabber"></div>
+
+      <button type="button" class="iv-close" data-bs-dismiss="modal" aria-label="Yopish">
+        <i class="bi bi-x-lg"></i>
+      </button>
+
+      <div class="iv-stage" id="ivStage">
+        <img id="modalImage" src="" alt="Savol rasmi" draggable="false">
+        <canvas id="ivDrawCanvas"></canvas>
+      </div>
+
+      <div class="iv-toolbar">
+        <button type="button" class="iv-tool" id="ivZoomOut" title="Kichraytirish"><i
+            class="bi bi-zoom-out"></i></button>
+        <span class="iv-zoom-label" id="ivZoomLabel">100%</span>
+        <button type="button" class="iv-tool" id="ivZoomIn" title="Kattalashtirish"><i
+            class="bi bi-zoom-in"></i></button>
+
+        <span class="iv-divider"></span>
+
+        <button type="button" class="iv-tool" id="ivRotate" title="Aylantirish (90°)"><i
+            class="bi bi-arrow-clockwise"></i></button>
+        <button type="button" class="iv-tool" id="ivReset" title="Asl holat"><span class="iv-11">1:1</span></button>
+
+        <span class="iv-divider"></span>
+
+        <button type="button" class="iv-tool iv-pen" id="ivPen" title="Rasmga chizish"><i
+            class="bi bi-pencil"></i></button>
+        <span class="iv-colors" id="ivColors">
+          <button type="button" data-c="#ef4444" style="--c:#ef4444" class="active"></button>
+          <button type="button" data-c="#3b82f6" style="--c:#3b82f6"></button>
+          <button type="button" data-c="#16a34a" style="--c:#16a34a"></button>
+        </span>
+        <button type="button" class="iv-tool" id="ivUndo" title="Oxirgi chiziqni o'chirish"><i
+            class="bi bi-eraser"></i></button>
+        <button type="button" class="iv-tool" id="ivClear" title="Hammasini tozalash"><i
+            class="bi bi-trash3"></i></button>
+
+        <span class="iv-divider"></span>
+
+        <button type="button" class="iv-tool" id="ivDownload" title="Yuklab olish (PNG)"><i
+            class="bi bi-download"></i></button>
+        <button type="button" class="iv-tool iv-tg" id="ivShare" title="Telegram orqali ulashish"><i
+            class="bi bi-telegram"></i></button>
+        <button type="button" class="iv-tool" id="ivFull" title="To'liq ekran"><i
+            class="bi bi-arrows-angle-expand"></i></button>
       </div>
     </div>
   </div>
 </div>
-
 <!-- ========== USER MODAL ========== -->
 <div id="userModal" class="pg-modal hidden">
   <div class="pg-card">
@@ -204,9 +248,11 @@
             <option value="no">Yo'q</option>
           </select>
           <label class="form-label fw-semibold">Afzalliklari</label>
-          <textarea id="fb-advantages" class="form-control mb-3" rows="3" placeholder="Nimalar yoqdi?" required></textarea>
+          <textarea id="fb-advantages" class="form-control mb-3" rows="3" placeholder="Nimalar yoqdi?"
+            required></textarea>
           <label class="form-label fw-semibold">Kamchiliklari</label>
-          <textarea id="fb-disadvantages" class="form-control" rows="3" placeholder="Nimalar yoqmadi?" required></textarea>
+          <textarea id="fb-disadvantages" class="form-control" rows="3" placeholder="Nimalar yoqmadi?"
+            required></textarea>
           <div id="fb-error" class="alert alert-danger d-none mt-2 py-2">
             Iltimos, barcha maydonlarni to'ldiring!
           </div>
@@ -243,16 +289,6 @@
         form.reset();
         alert("Rahmat! Fikringiz yuborildi");
       });
-    }
-    var modalImg = document.getElementById("modalImage");
-    if (modalImg) {
-      modalImg.onclick = function () {
-        var modalEl = document.getElementById("imageModal");
-        if (modalEl && window.bootstrap) {
-          var m = bootstrap.Modal.getInstance(modalEl);
-          if (m) m.hide();
-        }
-      };
     }
   })();
 </script>
