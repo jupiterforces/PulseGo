@@ -1,0 +1,32 @@
+[
+  {
+    "case": 1,
+    "pdf_page": 304,
+    "options": 5,
+    "options_in_image": "YES",
+    "correct": "C",
+    "confidence": "medium",
+    "method": "label_elimination_all",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_all->C(7)",
+    "question_images": 1,
+    "explanation_images": 1,
+    "review": "YES",
+    "flags": "Options are only in the image - assumed 5 options (A-E); verify the count"
+  },
+  {
+    "case": 2,
+    "pdf_page": 306,
+    "options": 5,
+    "options_in_image": "",
+    "correct": "D",
+    "confidence": "high",
+    "method": "educational_objective,label_elimination_all,main_explanation,text_elimination",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_all->D(7); text_elimination->D(5); main_explanation->D(3); educational_objective->D(5)",
+    "question_images": 0,
+    "explanation_images": 1,
+    "review": "",
+    "flags": ""
+  }
+]

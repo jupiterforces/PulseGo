@@ -1,0 +1,16 @@
+﻿case,pdf_page,options,options_in_image,correct,confidence,method,best_guess_if_unresolved,votes,question_images,explanation_images,review,flags
+1,318,5,,A,high,"label_elimination_all,text_elimination",,label_elimination_all->A(7); text_elimination->A(5),0,1,,
+2,319,0,,,none,,,,1,1,YES,No text answer options (options may be inside an image) | Answer not detected: <2 options
+3,322,5,,C,high,"educational_objective,label_elimination_all,main_explanation",,label_elimination_all->C(7); main_explanation->C(3); educational_objective->C(5),0,2,,
+4,325,8,,F,high,"label_elimination_all,text_elimination",,label_elimination_all->F(7); text_elimination->F(5),1,4,,
+5,331,5,,D,high,"educational_objective,label_elimination_all,main_explanation",,label_elimination_all->D(7); main_explanation->D(3); educational_objective->D(5),0,3,,
+6,333,5,YES,,none,,,,1,0,YES,Options are drawn inside the image (letters only) | No algorithm produced an answer
+7,335,5,,D,high,"main_explanation,numeric_unique_mention",,main_explanation->D(3); numeric_unique_mention->D(5),0,0,,
+8,336,6,,E,high,"educational_objective,label_elimination_all,main_explanation",,label_elimination_all->E(7); main_explanation->E(3); educational_objective->E(5),0,1,,
+9,338,6,,F,high,"educational_objective,label_elimination_all,text_elimination",,label_elimination_all->F(7); text_elimination->F(5); educational_objective->F(5),0,2,,
+10,341,5,,A,high,"educational_objective,label_elimination_all",,label_elimination_all->A(7); educational_objective->A(5),0,1,,
+11,343,5,,E,high,"educational_objective,label_elimination_all,main_explanation",,label_elimination_all->E(7); main_explanation->E(3); educational_objective->E(5),0,3,,
+12,346,5,,C,high,"educational_objective,label_elimination_all,main_explanation,text_elimination",,label_elimination_all->C(7); text_elimination->C(5); main_explanation->C(3); educational_objective->C(5),0,1,,
+13,348,5,YES,E,medium,label_elimination_all,,label_elimination_all->E(7),1,1,,Options are drawn inside the image (letters only)
+14,349,5,,E,high,"educational_objective,label_elimination_all,text_elimination",,label_elimination_all->E(7); text_elimination->E(5); educational_objective->E(5); first_sentences->D(0.5),0,2,,
+15,352,5,,B,high,"educational_objective,label_elimination_all",,label_elimination_all->B(7); educational_objective->B(5),0,3,,

@@ -1,0 +1,5 @@
+Section: Psychiatric/Behavioral & Substance Use Disorder
+PDF pages 186-188
+Case header lines in text: 1 | cases extracted: 1
+
+All checks passed.

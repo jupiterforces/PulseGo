@@ -1,0 +1,70 @@
+[
+  {
+    "case": 1,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 34-year-old woman with a history of recurrent urinary tract infections comes to the physician with dysuria and increased urinary frequency. Her urine culture grows colonies of Gram-negative bacteria. The bacteria are isolated and placed in a growth-enhancing nutrient solution, where they undergo rapid cellular division. As they are actively dividing, the bacterial cells are lysed and their DNA is extracted and purified. Analysis of the partially replicated DNA fragments shows the presence of uracil.\n\nThis finding is most likely mediated by which of the following enzymes?",
+      "a": [
+        "DNA ligase",
+        "DNA polymerase I",
+        "DNA polymerase III",
+        "Gyrase",
+        "Helicase",
+        "Primase"
+      ]
+    }
+  },
+  {
+    "case": 2,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "Molecular biologists undertake a series of experiments designed to classify proteins involved in various intracellular signaling pathways. During one of the experiments, a protein mixture obtained from a cell culture is separated by gel electrophoresis and subsequently transferred to a filter membrane. Labeled double-stranded DNA probes are then used to detect a specific protein of interest in the sample.\n\nWhich of the following protein is most likely to be detected by this method?",
+      "a": [
+        "Ras",
+        "c-Jun",
+        "β1-adrenoreceptor",
+        "S-100",
+        "Adenylate cyclase"
+      ]
+    }
+  },
+  {
+    "case": 3,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 34-year-old man is found to have an LDL level of 310 mg/dL and a normal serum triglyceride level. His father suffered a myocardial infarction at age 39, and his paternal grandfather died of a heart attack at age 40. The patient's wife has a normal lipid profile. DNA samples are obtained from several family members for genetic analysis. Southern blotting o restriction fragments from a region containing the LDL receptor gene shows the following pattern:\n\nWhich of the following statements best describes the DNA analysis results?",
+      "a": [
+        "The disease is transmitted in an X-linked recessive fashion",
+        "The mutation is probably located in the 10 kb band",
+        "The mutation is probably located in the 12 kb band",
+        "The patient's brother most likely inherited the mutation",
+        "The patient's son most likely inherited the mutation"
+      ]
+    }
+  }
+]

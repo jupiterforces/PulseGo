@@ -1,0 +1,3 @@
+﻿case,pdf_page,options,options_in_image,correct,confidence,method,best_guess_if_unresolved,votes,question_images,explanation_images,review,flags
+1,304,5,YES,C,medium,label_elimination_all,,label_elimination_all->C(7),1,1,YES,Options are only in the image - assumed 5 options (A-E); verify the count
+2,306,5,,D,high,"educational_objective,label_elimination_all,main_explanation,text_elimination",,label_elimination_all->D(7); text_elimination->D(5); main_explanation->D(3); educational_objective->D(5),0,1,,

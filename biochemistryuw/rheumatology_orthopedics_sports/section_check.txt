@@ -1,0 +1,5 @@
+Section: Rheumatology/Orthopedics & Sports
+PDF pages 289-302
+Case header lines in text: 5 | cases extracted: 5
+
+All checks passed.

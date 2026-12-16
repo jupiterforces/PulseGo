@@ -1,0 +1,10 @@
+﻿case,pdf_page,options,options_in_image,correct,confidence,method,best_guess_if_unresolved,votes,question_images,explanation_images,review,flags
+1,265,5,,C,high,"educational_objective,first_sentences,label_elimination_all,main_explanation",,label_elimination_all->C(7); main_explanation->C(3); educational_objective->C(5); first_sentences->C(2),0,2,,
+2,267,6,,D,medium,label_elimination_all,,label_elimination_all->D(7); first_sentences->C(0.5),0,2,,
+3,270,5,,E,high,"first_sentences,label_elimination_all",,label_elimination_all->E(7); text_elimination->D(1.25); first_sentences->E(2),0,1,,
+4,272,6,,D,high,"educational_objective,label_elimination_all,text_elimination",,label_elimination_all->D(7); text_elimination->D(5); educational_objective->D(5),0,1,,
+5,274,6,YES,E,medium,label_elimination_all,,label_elimination_all->E(7),1,1,,Options are drawn inside the image (letters only)
+6,277,5,,B,high,"educational_objective,label_elimination_all",,label_elimination_all->B(7); educational_objective->B(5),0,2,,
+7,280,6,,C,medium,label_elimination_all,,label_elimination_all->C(7),0,1,,
+8,281,5,,E,high,"educational_objective,label_elimination_all,text_elimination",,label_elimination_all->E(7); text_elimination->E(5); educational_objective->E(5),0,1,,
+9,283,5,YES,B,medium,label_elimination_all,,label_elimination_all->B(7),1,4,YES,Options are only in the image - assumed 5 options (A-E); verify the count

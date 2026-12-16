@@ -1,0 +1,3 @@
+﻿case,pdf_page,options,options_in_image,correct,confidence,method,best_guess_if_unresolved,votes,question_images,explanation_images,review,flags
+1,196,7,,G,high,"educational_objective,first_sentences,label_elimination_all,main_explanation,text_elimination",,label_elimination_all->G(7); text_elimination->G(5); main_explanation->G(3); educational_objective->G(5); first_sentences->G(2),0,1,,
+2,197,5,,E,medium,label_elimination_all,,label_elimination_all->E(7),0,3,,

@@ -1,0 +1,90 @@
+[
+  {
+    "case": 1,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 2-year-old boy is brought to the emergency department due to sudden-onset facial redness. The symptoms were first noticed by the parents about 1 hour ago. The mother also noticed an opened bottle of a vitamin supplement with a few capsulate spilled on the floor. The child has no known medical condition and takes no medications. Vital signs are normal. Physical examination shows facial flushing. The rest of the examination is unremarkable.\n\nThis patient most likely ingested a vitamin that has which of the following biochemical functions?",
+      "a": [
+        "Coenzyme for transketolase",
+        "Coenzyme in hydroxylation of prolyl and lysyl residues",
+        "Component of CoA",
+        "Precursor for flavin adenine dinucleotide production",
+        "Precursor for nicotinamide adenine dinucleotide production"
+      ]
+    }
+  },
+  {
+    "case": 2,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "An 18-month-old boy is brought to the office due to language regression. He said several words at his 1-year appointment but now no longer speaks any words at all. His moods have also become more unpredictable over the past 4 months with frequent tantrums. The parents tried to bring him in sooner for evaluation, but they live in an impoverished part of the city and experienced financial difficulties with transportation to the office. On physical examination, the boy is quiet and maintains appropriate eye contact throughout the visit. Hemoglobin is 9 g/dL.\n\nWhich of the following enzyme is most likely inhibited in this patient?",
+      "a": [
+        "δ-Aminolevulinate dehydratase",
+        "Bilirubin glucuronyl transferase",
+        "Porphobilinogen deaminase",
+        "Pyruvate kinase",
+        "Uroporphyrinogen decarboxylase"
+      ]
+    }
+  },
+  {
+    "case": 3,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 24-year-old man comes to emergency department complaining of abdominal pain, and severe watery diarrhea. He recently returned from a camping trip and admits to eating wild mushrooms that he collected in the woods. His past medical history is insignificant and he takes no medications. He does not use illicit drugs. On physical examination, he is ill-appearing and jaundiced. His liver edge is soft, tender, and palpable 4 cm below the right costal margin. Laboratory tests are significant for elevated levels of alanine aminotransferase, aspartate aminotransferase, and bilirubin.\n\nSynthesis of which of the following is most likely to be directly by the responsible toxin?",
+      "a": [
+        "DNA",
+        "Messenger RNA",
+        "Protein",
+        "Ribosomal RNA",
+        "Transfer RNA"
+      ]
+    }
+  },
+  {
+    "case": 4,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 20-year-old, previously healthy man is brought to the emergency department due to acute onset epigastric pain, nausea, vomiting, photophobia, and blurry vision. Several hours ago, he drank homemade alcohol at a friend's party in a rural location. Temperature is 36.7 ℃ (98.1 ℉), blood pressure is 100/70 mmHg, pulse is 88/min and regular, and respirations are 28/min and shallow. The patient appears restless and confused. Physical examination shows dilated pupils and sluggish pupillary reflex. The abdomen is soft and nontender. Laboratory results are as follows:\n\nSerum\n\nSodium: 139 mEq/L\nChloride: 85 mEq/L\n\nPotassium: 4.5 mEq/L\n\nBicarbonate: 13 mEq/L\n\nArterial blood gas (on room air):\n\npH: 7.27\n\nPaO2: 110 mmHg\n\nPaCO2: 21 mmHg\n\nAccumulation of which of the following substances is most likely responsible for this patient's visual symptoms?",
+      "a": [
+        "Acetaldehyde",
+        "Acetoacetate",
+        "Formic acid",
+        "Lactic acid",
+        "Sorbitol"
+      ]
+    }
+  }
+]

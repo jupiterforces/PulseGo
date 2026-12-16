@@ -1,0 +1,46 @@
+[
+  {
+    "case": 1,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "Molecular biologists studying the properties of hemoglobin are investigating the structural changes associated with oxygen loading and unloading.\n\nDuring the transition from point 1 to point 2 on the graph shown below, hemoglobin molecules are most likely to release which of the following?",
+      "a": [
+        "Chloride",
+        "Heme",
+        "Oxygen",
+        "Phosphate",
+        "Protons"
+      ]
+    }
+  },
+  {
+    "case": 2,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 44-year-old man is evaluated due to progressive dyspnea over the past several years. The patient has no associated chest pain or palpitations. Physical examination shows a prolonged expiratory phase without wheezes or rhonchi. CT scan of the chest demonstrates bilateral lower lobe-predominant emphysema. Further testing reveals that the patient has a protease inhibitor deficiency, which has led to increased elastin fiber breakdown. Elastin fibers within alveolar walls normally allow the lung to stretch during active inspiration and recoil during passive expiration.\n\nWhich of the following most likely contributes to this property of elastin?",
+      "a": [
+        "Abundant interchain disulfide bridges",
+        "Chain assembly to form a triple helix",
+        "Heavy post-translational hydroxylation",
+        "High content of polar amino acids",
+        "Interchain cross-links involving lysine"
+      ]
+    }
+  }
+]

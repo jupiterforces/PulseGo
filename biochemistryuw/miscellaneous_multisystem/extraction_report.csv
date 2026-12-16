@@ -1,0 +1,2 @@
+﻿case,pdf_page,options,options_in_image,correct,confidence,method,best_guess_if_unresolved,votes,question_images,explanation_images,review,flags
+1,190,5,,B,medium,label_elimination_all,,label_elimination_all->B(7),0,4,,

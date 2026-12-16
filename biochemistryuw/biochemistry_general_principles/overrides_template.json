@@ -1,0 +1,42 @@
+{
+  "16": {
+    "note": "Option letters do not match the (Choice X) paragraphs - using text matching",
+    "correct": null,
+    "a": [],
+    "q": "",
+    "drop_photo": false,
+    "photo_from_img": null
+  },
+  "20": {
+    "note": "Options are only in the image - assumed 5 options (A-E); verify the count",
+    "correct": null,
+    "a": [],
+    "q": "",
+    "drop_photo": false,
+    "photo_from_img": null
+  },
+  "38": {
+    "note": "Options are drawn inside the image (letters only) | No algorithm produced an answer",
+    "correct": null,
+    "a": [],
+    "q": "",
+    "drop_photo": false,
+    "photo_from_img": null
+  },
+  "53": {
+    "note": "Question mentions an image but no question image was found (see photo_from_img in overrides)",
+    "correct": null,
+    "a": [],
+    "q": "",
+    "drop_photo": false,
+    "photo_from_img": null
+  },
+  "68": {
+    "note": "Low confidence - check the answer manually",
+    "correct": null,
+    "a": [],
+    "q": "",
+    "drop_photo": false,
+    "photo_from_img": null
+  }
+}

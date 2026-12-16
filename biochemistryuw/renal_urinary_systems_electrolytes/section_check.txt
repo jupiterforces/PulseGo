@@ -1,0 +1,5 @@
+Section: Renal, Urinary Systems & Electrolytes
+PDF pages 304-308
+Case header lines in text: 2 | cases extracted: 2
+
+All checks passed.

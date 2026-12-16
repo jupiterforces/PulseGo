@@ -1,0 +1,546 @@
+[
+  {
+    "case": 1,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 2-year-old boy is brought to the office by his parents. He is currently toilet-training during the day and at nighttime. After he urinated in the toilet last night, his parents forgot to flush the toilet and noticed that the boy's urine turned black overnight. The child has no significant past medical history and takes no medications. He can say 2-word sentences, follow 2-step directions, and jump with 2 feet off the ground. Examination shows a well-nourished child with no swelling or tenderness of any joints. Urinalysis results are as follows:\n\nColor: black\n\nSpecific gravity: 1.022\n\nProtein: none\nBlood: negative\nGlucose: negative\nKetones: negative\nLeukocyte esterase: negative\n\nWhich of the following conversion pathways is most likely deficient in this patient?",
+      "a": [
+        "Leucine to acetoacetate",
+        "Phenylalanine to tyrosine",
+        "Serine to cysteine",
+        "Tyrosine to fumarate",
+        "Valine to glutamic acid"
+      ]
+    }
+  },
+  {
+    "case": 2,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 4-day-old infant is brought to the emergency department due to abnormal movements. The patient has had intermittent episodes of tonic posturing over the past 3 hours as well as vomiting, poor feeding, and irritability for the past 2 days. The mother also reports that the infant's diapers smell like caramelizing sugar. There are no known medical conditions in the family, but the mother's sister died \"sometime in the first year\" of life from unknown causes. On examination, the patient is lethargic and demonstrates intermittent posturing and increased generalized muscle tone. Laboratory evaluation of plasma and urine samples confirms the suspected diagnosis.\n\nThis patient is most likely deficient in an enzyme that requires which of the following substances?",
+      "a": [
+        "Arginine",
+        "Cobalamin",
+        "Pyridoxine",
+        "Tetrahydrobiopterin",
+        "Thiamine"
+      ]
+    }
+  },
+  {
+    "case": 3,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 5-year-old boy with developmental delay is brought to the office due to difficulty \"seeing the board\" at school. Examination shows a boy with a tall, thin habitus with elongated limbs. Funduscopy shows bilateral lens subluxation. Four years later, the patient dies suddenly of a massive cerebrovascular accident. Autopsy shows middle cerebral artery thrombosis and old renal infarcts. His parents wish to know if anything could have been done to have prevented his death.\n\nWhich of the following would have been the most appropriate supplementation for this patient?",
+      "a": [
+        "Ascorbic acid",
+        "Carnitine",
+        "Pyridoxine",
+        "Thiamine",
+        "Tyrosine",
+        "Vitamin K"
+      ]
+    }
+  },
+  {
+    "case": 4,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "An 18-month-old boy is brought to clinic due to difficulty walking. The patient began walking around age 12 months but his mother recently noticed he has difficulty maintaining his balance and often falls after a few steps. Weight is at the 15th percentile and height is at the 5th percentile. Examination shows increased tone with occasional muscle spasms in the lower extremities. Abdominal examination shows hepatosplenomegaly. Laboratory results reveal decreased glucocerebrosidase activity.\n\nThis patient's enzyme deficiency is most likely impairing the function of which of the following organelles?",
+      "a": [
+        "Golgi apparatus",
+        "Lysosomes",
+        "Mitochondria",
+        "Peroxisomes",
+        "Proteasomes",
+        "Ribosomes"
+      ]
+    }
+  },
+  {
+    "case": 5,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 6-year-old girl is brought to the office for evaluation of short stature. Her parents have noticed that she bears little resemblance to her 2 older siblings. The patient's mother and father are 172.5 cm (5'8\") and 183 cm (6') tall, respectively. On physical examination, the patient's height is 3 standard deviations below the mean for her age. Other findings include low-set ears, a high arched palate, a webbed neck, and cubitus valgus. Chromosomal analysis reveals a 45,XO karyotype. The patient is started on a medication to improve growth and normalize her height.\n\nWhich of the following intracellular pathways is stimulated by the medication used in this patient?",
+      "a": [
+        "Binding of activated receptors to DNA to modify transcription",
+        "Cyclic AMP-Protein kinase A pathway",
+        "Diacylglycerol-Protein kinase C pathway",
+        "Inositol triphosphate-calcium calmodulin pathway",
+        "JAK-STAT pathway"
+      ]
+    }
+  },
+  {
+    "case": 6,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 24-year-old woman is admitted to the hospital with a diagnosis of acute appendicitis. She started having right lower quadrant abdominal pain approximately 30 hours earlier but did not go to the hospital because she thought the pain would subside on its own. The patient had no food, only sips of water, during that time. Blood pressure is 115/72 mmHg and pulse is 106/min. Mucous membranes are dry and there is tenderness in the right lower quadrant of the abdomen. Laboratory evaluation shows mild leukocytosis, normal serum electrolytes, borderline low serum glucose levels, and moderate ketones in the urine. Based on the evaluation, it is suspected that this patient is utilizing ketone bodies as a significant reserve of energy.\n\nWhich of the following tissues cannot use this energy source?",
+      "a": [
+        "Brain",
+        "Erythrocytes",
+        "Heart muscle",
+        "Renal cortex",
+        "Skeletal muscle"
+      ]
+    }
+  },
+  {
+    "case": 7,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 56-year-old man is evaluated for progressive visual impairment. The patient works as part of the grounds crew at an airport, and says he has trouble identifying aircraft at a distance and with filling out paperwork at the end of his shift. His medical history includes poorly controlled diabetes mellitus, hypertension, and gout. A year ago, the patient underwent an uncomplicated repair of a right inguinal hernia. Physical examination shows bilateral clouding of the lens. The remainder of the examination is unremarkable.\n\nWhich of the following metabolic conversions is most likely contributing to this patient's current condition?",
+      "a": [
+        "Galactitol to tagatose",
+        "Galactose to galactitol",
+        "Glucose to sorbitol",
+        "Glucose-6-phosphate to 6-phosphogluconolactone",
+        "Pyruvate to lactate"
+      ]
+    }
+  },
+  {
+    "case": 8,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 47-year-old woman has a tumor that is causing symptoms of excessive hormone production. Surgical resection of the lesion is performed with no operative complications, and the neoplastic tissue is subjected to detailed pathologic studies. Electron microscopy reveals the tumor cells have highly developed, smooth endoplasmic reticulum.\n\nWhich of the following is a possible direct effect of the substance secreted by these cells?",
+      "a": [
+        "Increase in water reabsorption in the renal collecting ducts",
+        "Induction of hypoglycemia with increased cellular glucose uptake",
+        "Promotion of male-pattern hair growth and virilization",
+        "Stimulation of acid secretion from the gastric parietal cells",
+        "Stimulation of milk production by the mammary tissue"
+      ]
+    }
+  },
+  {
+    "case": 9,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 23-year-old man is brought to the emergency department by paramedics following a motor vehicle accident. He was an unrestrained passenger in the front seat. Several days after hospitalization, his fluid volume and plasma osmolarity are measured and illustrated in the image below (solid line, normal; dotted line, patient).\n\nWhich of the following conditions is most likely to cause the findings shown in the image?",
+      "a": [
+        "Acute gastrointestinal hemorrhage",
+        "Adrenal insufficiency",
+        "Diabetes insipidus",
+        "Hypertonic saline infusion",
+        "Primary polydipsia"
+      ]
+    }
+  },
+  {
+    "case": 10,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 17-year-old boy who was recently diagnosed with type 1 diabetes mellitus is found unresponsive at home. His family reports that the patient did not feel good last night and skipped dinner, but he still took his usual dose of insulin. Paramedics find that his fingerstick blood glucose is 32 mg/dL and immediately administer intramuscular glucagon. Glucagon binds to a transmembrane receptor in hepatocytes, which promotes binding of intracellular GTP to a specific receptor-associated protein. This leads to further downstream signaling and rapid metabolic changes within hepatocytes, including a rapid decrease in intracellular glycogen stores and release of glucose into the blood.\n\nWhich of the following is the most likely mediator responsible for these effects?",
+      "a": [
+        "cGMP-dependent protein kinase",
+        "Janus tyrosine kinase",
+        "Phosphodiesterase",
+        "Protein kinase A",
+        "Tyrosine-specific protein kinase"
+      ]
+    }
+  },
+  {
+    "case": 11,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 3-day-old boy is brought to the emergency department due to vomiting, poor feeding, and progressively worsening lethargy. The parents report that his diapers have a sweet smell unlike what they experienced with their older children. The mother and infant were discharged from the hospital yesterday after a normal pregnancy and spontaneous vaginal delivery. The mother is exclusively breastfeeding. Her other 2 children are healthy and have no medical conditions. On physical examination, the infant is lethargic with dry mucous membranes and generalized hypertonia.\n\nWhich of the following should be restricted from this infant's diet?",
+      "a": [
+        "Galactose",
+        "Leucine",
+        "Methionine",
+        "Phenylalanine",
+        "Tyrosine"
+      ]
+    }
+  },
+  {
+    "case": 12,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 34-year-old man is admitted to the hospital after sustaining a head injury and fractures of both femurs in a motor vehicle collision. CT scan of the head reveals a left-sided extradural hematoma. He has no history of chronic illness and takes no medications. The patient receives intravenous fluid boluses and blood transfusions and is taken to the operating room for fracture repair and removal of the hematoma. On the first postoperative day, laboratory results show high plasma glucose and lactate levels.\n\nWhich of the following is the primary contributor to this patient's elevated blood glucose levels?",
+      "a": [
+        "Administration of intravenous fluid boluses",
+        "Decreased hepatic glycerol supply",
+        "Increased anaerobic glycolysis",
+        "Increased hepatic glucose production",
+        "Increased renal gluconeogenesis"
+      ]
+    }
+  },
+  {
+    "case": 13,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 45-year-old man is referred to an endocrinologist for newly diagnosed diabetes mellitus. A week ago, his primary care physician noted an elevated fasting serum glucose level. The endocrinologist discusses the different treatment options available, including oral and injectable medications. He recommends treatment with a medication that alters glucose metabolism within the liver by increasing the concentration of fructose 2,6-bisphosphate within hepatocytes.\n\nWhich of the following conversions will be inhibited by high intracellular concentrations of this metabolite?",
+      "a": [
+        "Acetyl CoA → fatty acids",
+        "Alanine → glucose",
+        "Fructose-6-phosphate → fructose-1,6-bisphosphate",
+        "Glucose - glycogen",
+        "NAD⁺ - NADH"
+      ]
+    }
+  },
+  {
+    "case": 14,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "An 18-year-old girl with a history of type 1 diabetes mellitus comes to the emergency department after several hours of nausea, vomiting, and abdominal pain. The patient reports that she is on vacation visiting friends and has not taken insulin in the last 2 days. Physical examination shows breath with fruity odor and dry mucosal membranes. Laboratory studies show a blood glucose level of 452 mg/dL and high anion gap metabolic acidosis. Urinalysis is positive for ketones. It is determined that the patient's insulin deficiency is causing increased production of gluconeogenic precursors that are subsequently converted to glucose in the liver.\n\nWhich of the following enzymes is most likely to provide these precursor substrates?",
+      "a": [
+        "Acetyl CoAcarboxylase",
+        "Acyl CoA synthetase",
+        "ATP citrate lyase",
+        "Glucose-6-phosphate dehydrogenase",
+        "Glycerol kinase"
+      ]
+    }
+  },
+  {
+    "case": 15,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A couple comes to the clinic for preconception counseling. They are offered genetic screening because they are of Ashkenazi Jewish descent. Test results show that both are carriers for a lysosomal enzyme deficiency disorder that results in decreased metabolic degradation of a phospholipid substrate to ceramide, which leads to a buildup of the phospholipid. They are counseled about the chance that their offspring will be affected by this disorder. The couple wants to know the clinical features of an affected child.\n\nWhich of the following findings would be most consistent with this condition?",
+      "a": [
+        "Abnormally shaped bones and corneal clouding",
+        "Coarse facial features and cardiac dysfunction",
+        "Neuropathic pain and angiokeratomas",
+        "Retinal opacification and splenomegaly",
+        "Small stature and infertility"
+      ]
+    }
+  },
+  {
+    "case": 16,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 66-year-old man comes to the office due to progressive vision impairment over the last year that has begun to affect his ability to drive. He has difficulty reading road signs at night and reports excessive glare from the headlights of oncoming cars. The patient has a long history of hypertension and type 2 diabetes mellitus. Funduscopy reveals a diminished red reflex bilaterally with obscuration of retinal detail. It is determined that the patient's condition is in part due to intracellular accumulation of sorbitol.\n\nIn healthy cells, this sugar alcohol is normally metabolized into which of the following substances to facilitate excretion?",
+      "a": [
+        "Fructose",
+        "Galactitol",
+        "Galactose",
+        "Glucose",
+        "Xylulose"
+      ]
+    }
+  },
+  {
+    "case": 17,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 24-year-old postpartum woman comes to the office for follow-up of gestational diabetes. The patient was diagnosed with gestational diabetes mellitus during routine screening at 28 weeks gestation; she was treated with dietary modification and exercise and required insulin briefly. Since delivery 12 weeks ago, she has continued to follow dietary recommendations, and her blood glucose has been fairly well controlled without insulin. The patient has fasting blood glucose levels of 100- 120 mg/dL. Medical history is otherwise unremarkable. Family history is significant for diabetes mellitus in her mother and gestational diabetes in her sister. Vital signs are within normal limits. BMI is 22 kg/m². Physical examination shows no abnormalities. Her gestational diabetes and fasting hyperglycemia are suspected to be genetically predisposed.\n\nThis patient's condition is most likely caused by reduced activity of which of the following enzymes?",
+      "a": [
+        "Aldolase A",
+        "Enolase",
+        "Glucokinase",
+        "Lactate dehydrogenase",
+        "Phosphofructokinase",
+        "Pyruvate carboxylase",
+        "Pyruvate kinase"
+      ]
+    }
+  },
+  {
+    "case": 18,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 36-year-old man comes to the office due to skin lesions on his palms. The patient has yellowish skin nodules over the palmar creases that have been increasing in size and number over the past several years. He also has small clusters of yellow papules on his elbows, knees, and buttocks. His father died of a myocardial infarction at age 56. Biopsy of his lesions shows accumulation of lipid- laden macrophages. Immunoblot analysis suggests a lack of ApoE3 and ApoE4 in his circulating lipoproteins.\n\nWhich of the following is most likely impaired in this patient?",
+      "a": [
+        "ApoC-2 production",
+        "Cholesterol esterification in the blood",
+        "Chylomicron remnant uptake by liver cells",
+        "LDL particle uptake by hepatocytes",
+        "Lipoprotein lipase activity"
+      ]
+    }
+  },
+  {
+    "case": 19,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 34-year-old woman is brought to the emergency department in the early morning with confusion, tremor, and sweating. Her husband reports that she did not wake to her alarm clock and was difficult to arouse. Over the past week, the patient has had similar episodes in the morning before eating and after exercise. Past medical history is unremarkable. Blood pressure is 135/95 mmHg, pulse is 110/min, and respirations are 24/min. The patient is arousable to voice but does not follow commands. Cranial nerve examination, muscle tone, and deep tendon reflexes are normal. A bedside fingerstick glucose level is 35 mg/dL. The patient is given an intravenous infusion of glucose, which rapidly improves her mental status. Further evaluation reveals that her episodes of hypoglycemia are due to increased levels of an endogenous hormone.\n\nThis hormonal imbalance is most likely causing the patient's symptoms by stimulating which of the following conversions?",
+      "a": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    }
+  },
+  {
+    "case": 20,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "Researchers are investigating the relationship between glucose transport proteins and insulin concentration in different types of tissues. Experiments in which cells are taken from various tissue samples and exposed to increasing concentrations of insulin are performed. The number of surface glucose transporters are then measured. The results from 2 cell samples are plotted on the graphs below.\n\nWhich of the following cell types are most likely represented in cell samples A and B, respectively?",
+      "a": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "An 18-month-old boy is being evaluated for neurologic regression. He had a normal neonatal course and early development until age 5 months. The boy subsequently experienced gradual regression of developmental milestones, and now has inability to sit with support, poor head control, and loss of a social smile. Weight and height are below the 5th percentile. Physical examination shows an enlarged liver and spleen, diminished deep tendon reflexes in all limbs, and hypotonia. Funduscopic findings are shown in the exhibit.\n\nThis patient most likely has an accumulation of which of the following substrates?",
+      "a": [
+        "Cerebroside sulfate",
+        "Galactocerebroside",
+        "Globotriaosylceramide",
+        "Glucocerebroside",
+        "GM2 ganglioside",
+        "Sphingomyelin"
+      ]
+    }
+  },
+  {
+    "case": 22,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 14-year-old boy is brought to the emergency department due to excessive urination and thirst. He has lost 4.5 kg (10 lb) in the last 3 weeks. The patient has no past medical problems. His father has type 1 diabetes mellitus. Physical examination shows dry mucous membranes. Laboratory studies reveal blood glucose of 455 mg/dL, normal anion gap, and hemoglobin A1c of 11.3%. The patient is diagnosed with type 1 diabetes, and treatment with insulin is initiated. In addition to lowering blood glucose, insulin increases glycogen synthesis in hepatocytes.\n\nActivation of which of the following molecules most likely promotes this metabolic effect?",
+      "a": [
+        "Janus kinase (JAK)",
+        "Lipoxygenase",
+        "Phospholipase C",
+        "Protein kinase A",
+        "Protein phosphatase"
+      ]
+    }
+  },
+  {
+    "case": 23,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 72-year-old woman is brought to the emergency department after lying on the floor in her home for the past 2 days. The patient's neighbor called police after phone calls were not answered and no one opened the door. She was found awake on the bathroom floor lying in feces and urine. The patient says she fell and injured her right hip and was unable to get up to call for help. She did not eat or drink anything during that time. On examination, the patient appears dehydrated and has right hip tenderness. Laboratory studies show serum glucose of 72 mg/dL and positive urine ketones. Radiographs of the right hip show a right femoral neck fracture.\n\nIncreased activity of which of the following enzymes is most likely contributing to both the serum and urine laboratory findings?",
+      "a": [
+        "Glycogen phosphorylase",
+        "Hormone-sensitive lipase",
+        "Lipoprotein lipase",
+        "Mitochondrial HMG CoA synthase",
+        "Phosphefructekinase-1"
+      ]
+    }
+  },
+  {
+    "case": 24,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A group of investigators is studying the regulation of catecholamine synthesis in response to severe stress. In the experiments, subject rats are randomly assigned to either an experimental or a control group. The experimental rats undergo resection of the pituitary gland, and the control rats undergo craniotomy without pituitary resection. The experimental animals are subsequently found to have decreased production of epinephrine by the adrenal medulla and cortisol from the adrenal cortex compared with the control animals.\n\nDecreased activity of which of the following enzymes is most likely responsible for the lower epinephrine in the experimental animals?",
+      "a": [
+        "Catechol-O-methyl transferase",
+        "Dopa decarboxylase",
+        "Dopamine beta-hydroxylase",
+        "Monoamine oxidase",
+        "Phenylalanine hydroxylase",
+        "Phenylethanolamine-N-methyltransferase",
+        "Tyrosine hydroxylase"
+      ]
+    }
+  }
+]

@@ -1,0 +1,5 @@
+Section: Miscellaneous (Multisystem)
+PDF pages 190-194
+Case header lines in text: 1 | cases extracted: 1
+
+text-less (image-only) pages [192] - images are extracted, but any TEXT printed inside them (e.g. options) cannot be read without OCR

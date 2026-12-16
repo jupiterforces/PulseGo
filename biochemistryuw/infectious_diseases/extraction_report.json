@@ -1,0 +1,17 @@
+[
+  {
+    "case": 1,
+    "pdf_page": 420,
+    "options": 6,
+    "options_in_image": "",
+    "correct": "A",
+    "confidence": "medium",
+    "method": "label_elimination_inline",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_inline->A(6); first_sentences->D(0.5)",
+    "question_images": 0,
+    "explanation_images": 2,
+    "review": "",
+    "flags": ""
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "case": 1,
+    "pdf_page": 166,
+    "options": 6,
+    "options_in_image": "",
+    "correct": "F",
+    "confidence": "medium",
+    "method": "label_elimination_all",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_all->F(7)",
+    "question_images": 0,
+    "explanation_images": 1,
+    "review": "",
+    "flags": ""
+  },
+  {
+    "case": 2,
+    "pdf_page": 167,
+    "options": 5,
+    "options_in_image": "",
+    "correct": "B",
+    "confidence": "high",
+    "method": "label_elimination_all,main_explanation",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_all->B(7); main_explanation->B(3)",
+    "question_images": 0,
+    "explanation_images": 1,
+    "review": "",
+    "flags": ""
+  },
+  {
+    "case": 3,
+    "pdf_page": 169,
+    "options": 5,
+    "options_in_image": "",
+    "correct": "E",
+    "confidence": "medium",
+    "method": "label_elimination_all",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_all->E(7)",
+    "question_images": 1,
+    "explanation_images": 0,
+    "review": "",
+    "flags": ""
+  }
+]

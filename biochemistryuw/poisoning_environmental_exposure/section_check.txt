@@ -1,0 +1,5 @@
+Section: Poisoning & Environmental Exposure
+PDF pages 172-184
+Case header lines in text: 4 | cases extracted: 4
+
+text-less (image-only) pages [181] - images are extracted, but any TEXT printed inside them (e.g. options) cannot be read without OCR

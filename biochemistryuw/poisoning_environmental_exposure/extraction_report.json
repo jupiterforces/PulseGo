@@ -1,0 +1,62 @@
+[
+  {
+    "case": 1,
+    "pdf_page": 172,
+    "options": 5,
+    "options_in_image": "",
+    "correct": "E",
+    "confidence": "medium",
+    "method": "label_elimination_all",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_all->E(7); text_elimination->C(1.25)",
+    "question_images": 0,
+    "explanation_images": 1,
+    "review": "",
+    "flags": "Explanation header misspelled in PDF ('examination') - recovered"
+  },
+  {
+    "case": 2,
+    "pdf_page": 173,
+    "options": 5,
+    "options_in_image": "",
+    "correct": "A",
+    "confidence": "high",
+    "method": "educational_objective,label_elimination_all,main_explanation,text_elimination",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_all->A(7); text_elimination->A(5); main_explanation->A(3); educational_objective->A(5)",
+    "question_images": 0,
+    "explanation_images": 3,
+    "review": "",
+    "flags": ""
+  },
+  {
+    "case": 3,
+    "pdf_page": 177,
+    "options": 5,
+    "options_in_image": "",
+    "correct": "B",
+    "confidence": "high",
+    "method": "label_elimination_all,text_elimination",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_all->B(7); text_elimination->B(5)",
+    "question_images": 0,
+    "explanation_images": 1,
+    "review": "",
+    "flags": ""
+  },
+  {
+    "case": 4,
+    "pdf_page": 179,
+    "options": 5,
+    "options_in_image": "",
+    "correct": "C",
+    "confidence": "high",
+    "method": "educational_objective,label_elimination_all,main_explanation,text_elimination",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_all->C(7); text_elimination->C(5); main_explanation->C(3); educational_objective->C(5)",
+    "question_images": 0,
+    "explanation_images": 5,
+    "review": "",
+    "flags": ""
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "case": 1,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 38-year-old man comes to the office due to pain in multiple joints. He has a 5-year history of lumbar pain and a 2-year history of bilateral knee pain. The patient works in construction and his pain is worst after a long day on his feet. He has taken ibuprofen intermittently, but the pain is no longer tolerable. The patient has a paternal aunt with osteoarthritis. Physical examination shows blue-black spots on his sclerae and diffuse darkening of the auricular helices.\n\nWhich of the following is the most likely cause of this patient's arthritis?",
+      "a": [
+        "Homogentisic acid dioxygenase deficiency",
+        "Hyperuricemia",
+        "Multifactorial articular cartilage failure",
+        "Recent infection with Salmonella",
+        "Tyrosinase deficiency"
+      ]
+    }
+  },
+  {
+    "case": 2,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 24-year-old woman comes to the office due to a persistent facial rash. The patient easily develops \"sunburns\" after sun exposure and her fingers \"turn blue\" in cold weather. She has also felt more fatigued than usual. Physical examination shows a facial rash in a butterfly distribution that spares the nasolabial folds. Laboratory studies reveal several types of autoantibodies directed against components of the cell nucleus. One specific antibody targets proteins complexed with small nuclear ribonucleic acid.\n\nThese protein-ribonucleic acid complexes are most likely involved in which of the following cellular functions?",
+      "a": [
+        "Aiding mRNA in exiting the nucleus",
+        "Allowing proper functioning of DNA ligase",
+        "Charging tRNA with amino acids",
+        "Polyadenylation of RNA transcripts",
+        "Removal of introns from RNA transcripts",
+        "Synthesizing Okazaki fragments"
+      ]
+    }
+  },
+  {
+    "case": 3,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A group of investigators is studying the process of bone remodeling in response to steroid hormones. Twenty adult female rats are randomly divided into 2 groups, with one group undergoing bilateral oophorectomy and the other undergoing sham laparotomy to serve as a control group. Eight weeks after the surgery, bone samples are obtained from all animals. Immunohistochemical evaluation shows overexpression of receptor activator of nuclear factor kappa B (RANK) on the surface of certain bone cells in the oophorectomized animals.\n\nWhich of the following is the most likely effect of the observed finding?",
+      "a": [
+        "Decreased bone mineralization",
+        "Decreased osteocyte apoptosis",
+        "Decreased osteoid formation",
+        "Increased bone resorption",
+        "Increased osteoprotegerin levels"
+      ]
+    }
+  },
+  {
+    "case": 4,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 34-year-old man develops severe chest and abdominal pain while shopping in a mall. Paramedics arrive and find him in severe distress. Several minutes later, he suffers a cardiac arrest with pulseless electrical activity and cannot be resuscitated. Postmortem examination reveals an internal hemorrhage as the cause of death. Histochemical evaluation of the patient's tissues reveals a defect affecting a large extracellular glycoprotein. This protein is normally found abundantly in large blood vessels, periosteum, and zonular fibers of the lens and functions to form microfibrils by surrounding elastin.\n\nThis patient most likely suffered from which of the following conditions?",
+      "a": [
+        "Ehlers-Danlos syndrome",
+        "Homocystinuria",
+        "Marfan syndrome",
+        "Osteogenesis imperfecta",
+        "Polycystic kidney disease",
+        "Vitamin C deficiency"
+      ]
+    }
+  },
+  {
+    "case": 5,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "The following vignette applies to the next 2 items. The items in the set must be answered in sequential order. Once you click Proceed to Next Item, you will not be able to add or change an answer.\n\nAs part of a long-term cohort study, members of a large extended family undergo periodic analysis of multiple serum markers. Many male participants are found to have abnormal laboratory results despite no obvious signs of disease. Further analysis shows that these men have an X-linked mutation affecting the phosphoribosyl pyrophosphate (PRPP) synthetase gene, resulting in greatly increased substrate conversion.\n\nItem 1 of 2\n\nWhich of the following organs is most likely to develop pathology secondary to this mutation?",
+      "a": [
+        "Aorta",
+        "Heart",
+        "Joints",
+        "Liver",
+        "Pancreas"
+      ]
+    }
+  }
+]

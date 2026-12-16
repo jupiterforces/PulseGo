@@ -1,0 +1,6 @@
+﻿case,pdf_page,options,options_in_image,correct,confidence,method,best_guess_if_unresolved,votes,question_images,explanation_images,review,flags
+1,289,5,,A,high,"first_sentences,label_elimination_all,main_explanation",,label_elimination_all->A(7); main_explanation->A(3); first_sentences->A(2),0,2,,Explanation header misspelled in PDF ('examination') - recovered
+2,291,6,,E,medium,label_elimination_all,,label_elimination_all->E(7),0,2,,
+3,294,5,,D,high,"label_elimination_all,main_explanation",,label_elimination_all->D(7); main_explanation->D(3); educational_objective->C(1.25),0,1,,
+4,296,6,,C,high,"educational_objective,label_elimination_all,main_explanation",,label_elimination_all->C(7); main_explanation->C(3); educational_objective->C(5),0,2,,
+5,299,5,,C,high,"label_elimination_all,text_elimination",,label_elimination_all->C(7); text_elimination->C(5),0,2,,

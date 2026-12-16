@@ -1,0 +1,17 @@
+[
+  {
+    "case": 1,
+    "pdf_page": 186,
+    "options": 8,
+    "options_in_image": "YES",
+    "correct": "D",
+    "confidence": "medium",
+    "method": "label_elimination_all",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_all->D(7)",
+    "question_images": 1,
+    "explanation_images": 1,
+    "review": "",
+    "flags": "Options are drawn inside the image (letters only)"
+  }
+]

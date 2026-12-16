@@ -1,0 +1,18 @@
+{
+  "2": {
+    "note": "No text answer options (options may be inside an image) | Answer not detected: <2 options",
+    "correct": null,
+    "a": [],
+    "q": "",
+    "drop_photo": false,
+    "photo_from_img": null
+  },
+  "6": {
+    "note": "Options are drawn inside the image (letters only) | No algorithm produced an answer",
+    "correct": null,
+    "a": [],
+    "q": "",
+    "drop_photo": false,
+    "photo_from_img": null
+  }
+}

@@ -1,0 +1,330 @@
+[
+  {
+    "case": 1,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "Biochemistry researchers are investigating the speed at which various carbohydrates are metabolized within the liver. They hypothesize that different monosaccharides delivered to the liver have different rates of intracellular metabolism.\n\nWhich of the following substances is most likely to have the fastest rate of metabolism in the glycolytic pathway?",
+      "a": [
+        "Fructose-1-phosphate",
+        "Galactose-1-phosphate",
+        "Glucose-1-phosphate",
+        "Glucose-6-phosphate",
+        "Mannose-6-phosphate"
+      ]
+    }
+  },
+  {
+    "case": 2,
+    "q": "",
+    "a": [],
+    "explanation": "",
+    "english": {
+      "q": "A 4-day-old boy is brought to the office due to a 2-day history of progressive jaundice. The patient was born at term following an uncomplicated pregnancy. He is formula fed. The patient and his mother are both blood group A, Rh-positive. Vital signs are normal. Examination shows scleral icterus and jaundice over the face and chest. Laboratory results are as follows:\n\nHemoglobin: 17.5 g/dL\n\nTotal bilirubin: 8 mg/dL\n\nIndirect bilirubin: 7.2 mg/dL\n\nThe patient is followed closely, and the jaundice resolves without intervention in 3 days.\n\nThis patient's jaundice was most likely the result of which of the following changes in bilirubin metabolism compared to an adult?",
+      "a": []
+    }
+  },
+  {
+    "case": 3,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 39-year-old woman comes to the emergency department due to several episodes of severe upper abdominal pain. Her pain is triggered by fatty foods and resolves spontaneously. The symptoms first began a few months earlier after an uncomplicated pregnancy. Past medical history is notable for hypertension, for which the patient takes a calcium channel blocker, and hypertriglyceridemia, which is treated with a fibrate. Temperature is 37.2 ℃ (98.9 ℉) and blood pressure is 143/76 mmHg. The patient weighs 95 kg (210 lb) and is 173 cm (5 ft 8 in) tall. Ultrasound reveals thickening of the gallbladder wall, with tenderness elicited by the ultrasound probe directly over the gallbladder. She undergoes a laparoscopic cholecystectomy, with multiple stones noted in the contents of the gallbladder.\n\nDecreased activity of which of the following enzymes would most likely have contributed to this patient's condition?",
+      "a": [
+        "Aromatase",
+        "β-glucuronidase",
+        "Cholesterol 7α-hydroxylase",
+        "HMG-CoA reductase",
+        "Thiolase"
+      ]
+    }
+  },
+  {
+    "case": 4,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 13-year-old boy is brought to the emergency department for evaluation of a rash and difficulty walking. A couple of weeks ago, the patient's mother noticed that he was walking with a slight limp. There were also a few red spots on his legs at that time. Over the past couple of days, the rash has progressed, and he now seems to have pain in both legs. The patient has autism and is nonverbal. He is a picky eater and takes no medications. Examination shows tenderness to palpation of his bilateral lower extremities. The patient requires assistance to stand. Reflexes are intact. Skin examination is shown in the exhibit. Oropharyngeal examination shows poor dentition with swollen, tender gums. Imaging studies reveal subperiosteal hematomas affecting the bilateral tibias.\n\nA deficiency of which of the following is the most likely cause of this patient's clinical findings?",
+      "a": [
+        "Vitamin B2 (riboflavin)",
+        "Vitamin B3 (niacin)",
+        "Vitamin B6 (pyridoxine)",
+        "Vitamin B7 (biotin)",
+        "Vitamin B12 (cobalamin)",
+        "Vitamin C (ascorbic acid)",
+        "Vitamin D",
+        "Vitamin K"
+      ]
+    }
+  },
+  {
+    "case": 5,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 31-year-old previously healthy man comes to the office due to myalgias, anorexia, and skin rash. He does not use tobacco, alcohol, or illicit drugs. The patient works as a personal trainer and is a bodybuilding enthusiast. He denies using anabolic steroids but has been consuming large amounts of raw egg whites for the past several months. Physical examination shows macular dermatitis of the extremities. A water-soluble vitamin deficiency is suspected as the cause of his condition.\n\nWhich of the following biochemical conversions most likely uses the deficient vitamin as a cofactor?",
+      "a": [
+        "Glucose to ribose-5-phosphate",
+        "Pyruvate to acetyl-CoA",
+        "Pyruvate to alanine",
+        "Pyruvate to oxaloacetate",
+        "Succinate to oxaloacetate"
+      ]
+    }
+  },
+  {
+    "case": 6,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "An investigator is studying weight regulation using experimental mouse models. Knockout mice are created with a homozygous mutation in the gene coding for the leptin receptor. This mutation prevents the receptor from binding leptin and initiating its normal signaling cascade. The knockout mice are allowed to feed at will, and their body mass index (BMI) and serum leptin levels are measured and compared with control mice. On the graph below, area C represents the normal relationship between BMI and leptin in a control mouse.\n\nWhich of the following areas represents the expected relationship between BMI and serum in a leptin receptor mutant mouse?",
+      "a": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    }
+  },
+  {
+    "case": 7,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 46-year-old obese man is referred to a dietitian for evaluation of his food intake He has been trying to lose weight but has been unsuccessful The patient is 172.7 cm (5 ft 8 in) tall and weighs 113 kg (250 lb). Analysis of his food intake shows that he is consuming 3600 Calories a day. The dietitian recommends increasing physical activity and implementing a dietary plan. In the first phase, the patient is advised to reduce his daily dietary intake to 3,000 Calories, with 30% coming from protein.\n\nHow much protein per day will this patient consume on the new dietary plan?",
+      "a": [
+        "130 g",
+        "160 g",
+        "180 g",
+        "225 g",
+        "250 g"
+      ]
+    }
+  },
+  {
+    "case": 8,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 54-year-old woman is evaluated in the clinic for exertional dyspnea and easy fatigability. The patient has no chest pain, cough, or wheezing. She does not use tobacco, alcohol, or recreational drugs. On physical examination, her gait is unstable when her eyes are closed and there is impaired vibratory sensation in the lower extremities. Marked pallor of the conjunctivae, nail beds, and palms is present.\n\nWhich of the following laboratory tests would help confirm the most likely diagnosis in this patient?",
+      "a": [
+        "Erythrocyte glucose-6-phosphate dehydrogenase activity",
+        "Erythrocyte glutathione reductase activity",
+        "Erythrocytic pyruvate kinase activity",
+        "Erythrocyte transketolase activity",
+        "Serum methylmalonic acid level",
+        "Serum protoporphyrin level"
+      ]
+    }
+  },
+  {
+    "case": 9,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 52-year-old woman comes to the office with a 2-month history of skin rash that worsens with sun exposure. Her family says that lately she has become irritable and hostile and has had episodes of disorientation. The patient does not use tobacco or recreational drugs but has been drinking a half bottle of gin daily. Further questioning reveals poor nutritional intake and intermittent diarrhea. The patient restricts her diet for weight control. BMI is 17 kg/m². On examination, she has a well-demarcated, hyperpigmented, scaly rash on the hands, forearms, and upper chest. It is determined that the patient is deficient in a vitamin that is used to synthesize the NAD⁺coenzyme.\n\nWhich of the following substances can also be used as a precursor during production of this coenzyme?",
+      "a": [
+        "Arginine",
+        "Carotene",
+        "Cholesterol",
+        "Orotic acid",
+        "Phenylalanine",
+        "Tryptophan"
+      ]
+    }
+  },
+  {
+    "case": 10,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 34-year-old woman comes to the physician with abdominal pain and melena. She also complains of progressive fatigue and a 5 kg (11 lb) weight loss over the last 2 months. She has a strong family history of colon, endometrial, and ovarian cancer. Colonoscopy shows a protuberant, friable mass in the ascending colon, and biopsy is diagnostic for colon adenocarcinoma. Genetic analysis confirms a mutation consistent with Lynch syndrome (hereditary nonpolyposis colon cancer).\n\nWhich of the following is most likely responsible for the development of colon cancer in this patient?",
+      "a": [
+        "Nucleotide mismatches that escape repair",
+        "Covalent bonds between adjacent pyrimidines",
+        "Insertion of abnormal bases (eg, uracil) into DNA",
+        "Empty sugar-phosphate residues in the DNA molecule",
+        "Double-strand breaks in DNA"
+      ]
+    }
+  },
+  {
+    "case": 11,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 54-year-old man with a history of cirrhosis is brought to the emergency department by his wife, who found him agitated and confused. She reports that he was nauseous and vomited bright red blood several times yesterday. His cirrhosis is secondary to chronic hepatitis C infection, and he has received treatment for esophageal varices in the past. Physical examination reveals abdominal distension, decreased liver span, and testicular atrophy. A jerky, irregular flexion-extension tremor involving his hands is seen with wrist extension.\n\nWhich of the following is most likely to be elevated in this patient's astrocytes?",
+      "a": [
+        "α-ketoglutarate",
+        "Alanine",
+        "Aspartate",
+        "Carbamoyl phosphate",
+        "Glutamine"
+      ]
+    }
+  },
+  {
+    "case": 12,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 62-year-old man comes to the emergency department due to severe colicky upper abdominal pain, nausea, and vomiting. He reports several episodes of similar abdominal discomfort in the past. The patient does not use tobacco, alcohol, or illicit drugs. He immigrated to the United States from East Asia several years ago. Physical examination shows right upper quadrant abdominal tenderness. An imaging study shows several gallstones in the common bile duct and gallbladder. The stones are removed from the duct endoscopically, and a cholecystectomy is also performed. The gallstones are dark brown, soft, and composed primarily of calcium bilirubinate with variable amounts of cholesterol.\n\nWhich of the following enzymes most likely played an important role in the pathogenesis of this patient's condition?",
+      "a": [
+        "7-alpha-hydroxylase",
+        "Aromatase",
+        "Beta-glucuronidase",
+        "Desmolase",
+        "HMG-CoA reductase"
+      ]
+    }
+  },
+  {
+    "case": 13,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 2-year-old boy who attends daycare is brought to the emergency department due to diarrhea, fatigue, and abdominal cramps. The parents also state that he has foul-smelling, frothy stools. The boy is admitted for rehydration and subsequently diagnosed with giardiasis, which is treated with metronidazole. He improves and is discharged home. One week after discharge, the boy is seen by the primary health care provider for recurrent symptoms of frothy, loose stools and abdominal bloating and cramping.\n\nWhich of the following steps of this pathway is most likely impaired in this patient?",
+      "a": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    }
+  },
+  {
+    "case": 14,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "In an animal experiment, murine proerythroblasts are cultured in 2 different growth media, the first medium is folate deficient, whereas the second (control) is supplemented with additional folic acid. Both media contain high concentrations of erythropoietin. Over 48 hours, cells in the control media proliferate and differentiate into reticulocytes, whereas in the folate-deficient media, cell proliferation is minimal, with the majority of cells undergoing apoptosis. In another experiment, a substance is added to the folate-deficient media; this substance prevents apoptosis and permits proliferation of some of the proerythroblasts.\n\nWhich of the following is the most likely substance added to the growth medium?",
+      "a": [
+        "Cobalamin",
+        "Cytosine",
+        "Glutamine",
+        "Homocysteine",
+        "Thymidine"
+      ]
+    }
+  },
+  {
+    "case": 15,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 42-year-old man comes to the office due to numbness and tingling in both legs and difficulty walking for the past several months. He has also noticed that he tires more easily with physical activity. Temperature is 36.8 ℃ (98.2 ℉), blood pressure is 122/86 mmHg, pulse is 76 /min, and respirations are 14/min. Physical examination shows conjunctival pallor and loss of vibration and position sensation in the bilateral lower extremities with associated gait ataxia. The remainder of the examination is within normal limits.\n\nWhich of the following findings is most likely to be present on further questioning of the patient?",
+      "a": [
+        "Ongoing treatment for latent tuberculosis",
+        "Strict vegan diet for the past 6 years",
+        "Total gastrectomy 8 months ago",
+        "Use of an antiepileptic drug for the past 3 months",
+        "Working indoors most of the time"
+      ]
+    }
+  }
+]

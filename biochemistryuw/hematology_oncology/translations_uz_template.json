@@ -1,0 +1,604 @@
+[
+  {
+    "case": 1,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 17-year-old girl comes to the office for follow-up on anemia. She has taken iron supplements regularly since being diagnosed with iron deficiency anemia 3 month ago. However, the patient still feels fatigued and does not think that the supplements have improved her symptoms. She has occasional gingival bleeding when brushing her teeth. Menses occur every 27-28 days and last 7-8 days with heavy flow, sometimes requiring her to change pads every hour. Platelet count is normal. Further evaluation reveals that the patient's platelets do not agglutinate appropriately in response to ristocetin. When normal plasma is added to the solution of patient platelets and ristocetin, appropriate platelet agglutination occurs.\n\nWhich of the following is most likely deficient in this patient?",
+      "a": [
+        "Glycoprotein Ib receptors",
+        "Glycoprotein IIb-IIIa receptors",
+        "Hageman factor",
+        "Thromboxane A2",
+        "Von Willebrand factor"
+      ]
+    }
+  },
+  {
+    "case": 2,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 34-year-old industry worker experiences rapid-onset shortness of breath, dizziness, palpitations, and flushed skin after accidental exposure to chemical fumes. Examination by an occupational physician shows that the patient is tachypneic and has reddish skin without cyanosis. The patient is immediately treated with intravenous hydroxocobalamin.\n\nThis medication is most likely to improve this patient's condition via which of the following mechanisms?",
+      "a": [
+        "Increasing anaerobic glucose metabolism",
+        "Increasing the availability of sulfur donors",
+        "Inducing methemoglobin formation",
+        "Preventing cyanide binding to ferric ions",
+        "Uncoupling oxidative phosphorylation"
+      ]
+    }
+  },
+  {
+    "case": 3,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "Researchers studying chronic lymphocytic leukemia (CLL) observe that in some patients the disease is indolent, with limited growth over more than a decade, whereas in other patents the disease is more aggressive and becomes symptomatic early on. They find that genetic abnormalities can be detected in a majority of patients with CLL and may play a role in determining the difference between the 2 disease courses. A clinical study is conducted with the hypothesis that individual with CLL with trisomy of chromosome 12 have a more favorable course than individuals with other genetic changes.\n\nWhich of the following laboratory techniques would be most useful for identifying patients with this genetic abnormality?",
+      "a": [
+        "Enzyme-linked immunosorbent assay",
+        "Flow cytometry",
+        "Fluorescence in situ hybridization",
+        "Northern blotting",
+        "Western blotting"
+      ]
+    }
+  },
+  {
+    "case": 4,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "An infant born to a Greek immigrant appears healthy at birth but develops transfusion-dependent hemolytic anemia by the age of 6 months. His erythrocytes contain insoluble aggregates of hemoglobin subunits. The child developed normally in utero because at that time he produced high quantities of:",
+      "a": [
+        "α-globin",
+        "β-globin",
+        "γ-globin",
+        "δ-globin",
+        "ζ-globin"
+      ]
+    }
+  },
+  {
+    "case": 5,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 6-year-old boy is brought to your office for a routine check-up. His mother remarks that he often seems uninterested in playing with his peers and appears to \"run out of breath quickly.\" His medical records reveal that he has missed several pediatric vaccinations and has been hospitalized twice, once with a \"chest infection\" and once with abdominal pain. The patient mentions to you that occasionally his \"bones hurt.\"\n\nWhich of the following protein changes most likely accounts for this patient's condition?",
+      "a": [
+        "Phenylalanine deletion",
+        "Valine substitution for glutamic acid",
+        "Phenylalanine substitution for proline",
+        "Valine substitution for lysine",
+        "Early termination of polypeptide synthesis"
+      ]
+    }
+  },
+  {
+    "case": 6,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 7-year-old African American boy is brought to the office by his parents. The parents state that the boy has been hospitalized several times for severe pains in his back and extremities. The patient is very active when he is not in pain but gets quite tired by the end of the day. He has no other medical problems and takes no medications except acetaminophen for pain control. On examination, the conjunctivae are pale. Blood count reveals a hemoglobin level of 7.8 mg/dL and a reticulocyte count of 15%. A valine for glutamic acid substitution at position 6 of the β globin chain of the hemoglobin molecule is suspected.\n\nThis patient's hemoglobin would most likely aggregate upon which of the following?",
+      "a": [
+        "2,3-bisphosphoglycerate depletion",
+        "β globin chain folding",
+        "Capillary pH values >7.4",
+        "Interaction with fetal hemoglobin",
+        "Oxygen unloading"
+      ]
+    }
+  },
+  {
+    "case": 7,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 28-year-old man comes to the emergency department due to anxiety, weakness, dyspnea, and headaches. He is a graduate student in chemistry and was accidentally exposed to nitrites in his research laboratory. Physical examination is notable for cyanosis that is not improved by administration of supplemental oxygen via facemask.\n\nAnalysis of a sample of arterial blood drawn from this patient prior to any oxygen supplementation is most likely to reveal normal values for which of the following?",
+      "a": [
+        "Bound fraction of oxygen in the arterial blood",
+        "Oxygen carrying capacity of the arterial blood",
+        "Oxygen content of the arterial blood",
+        "Oxygen delivery to peripheral tissues",
+        "Partial pressure of oxygen in the arterial blood"
+      ]
+    }
+  },
+  {
+    "case": 8,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "Hemoglobin C (HbC) disease is due to a single amino acid substitution (glutamic acid → lysine) at position 6 in the beta globin chain of the hemoglobin molecule. Hemoglobin S (HbS) is similar to HbC in that it is also formed by an amino acid substitution at position 6 in the beta globin chain. However, patients homozygoes for HbC have mild chronic hemolytic anemia, whereas those homozygoes for HbS generally have a more severe anemia complicated by vasoocclusive pain episodes.\n\nWhich of the following properties best account for the differing clinical severity between the two conditions?",
+      "a": [
+        "HbS allows hydrophobic interaction among hemoglobin molecules",
+        "HbS decreases beta globin interaction with 2,3-bisphosphoglycerate",
+        "HbS impairs oxygen unloading from the heme moiety",
+        "HbS prevents proper folding of the alpha helix in the beta globin chain",
+        "HbS stabilizes the iron moiety in the ferric (Fe³⁺) state"
+      ]
+    }
+  },
+  {
+    "case": 9,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 22-year-old man comes to the office due to recurrent blistering on the back of his hands and forearms for the past several years. The patient usually develops small itchy spots but lately has had large blisters that heal with hyperpigmentation after rupturing. He has used over-the- counter topical hydrocortisone and emollients, but the symptoms have not improved. The patient works as a night security guard and has had no exposure to chemicals or animals. He drinks 2-3 cans of beer daily. Physical examination shows vesicles and erosions on the dorsum of both hands.\n\nWhich of the following enzymes is most likely deficient in this patient?",
+      "a": [
+        "δ-Aminolevulinate dehydratase",
+        "δ-Aminolevulinate synthase",
+        "Bilirubin glucuronyl transferase",
+        "Porphobilinogen deaminase",
+        "Uroporphyrinogen decarboxylase"
+      ]
+    }
+  },
+  {
+    "case": 10,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 34-year-old woman comes to the office after her sister was diagnosed with breast cancer. She has no nipple discharge, breast lumps, or discomfort. Breast examination is normal. Her sister was found to have a multiple base pair insertion affecting exon 11 of the BRCA1 gene that leads to a frameshift mutation. A screening test to evaluate for a similar insertion mutation in the patient's BRCA1 gene is performed. The test uses polymerase chain reaction (PCR) to amplify the target exon and gel electrophoresis to assess the size of the exon compared to the wild-type allele.\n\nWhich of the following must be known in order to perform the amplification part of this analysis?",
+      "a": [
+        "Restriction enzyme susceptible sites within the target exon",
+        "The amino acid sequence of the abnormal BRCA1 protein",
+        "The cDNA nucleotide sequence",
+        "The complete nucleotide sequence of the target exon",
+        "The nucleotide sequence of the regions flanking the target exon"
+      ]
+    }
+  },
+  {
+    "case": 11,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 13-year-old girl is undergoing hematologic evaluation. She is found to have a hemoglobin mutation that changes the partial pressure of oxygen at which hemoglobin is 50% saturated to 20 mmHg. In comparison, normal hemoglobin becomes 50% saturated with oxygen at 26 mmHg.\n\nWhich of the following sequelae is this patient most likely to develop as a result of her mutation?",
+      "a": [
+        "Erythrocytosis",
+        "Hypoxia-induced hemolysis",
+        "Increased erythrocyte osmotic fragility",
+        "Megaloblastic erythrocyte changes",
+        "Oxidant-induced hemolysis"
+      ]
+    }
+  },
+  {
+    "case": 12,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 16-year-old boy is brought to the emergency department due to nosebleeds and worsening bruising. He first noticed mild bruising on his lower legs a couple of days ago, and since then, the bruises have progressed along the thighs and hips. Today, he developed epistaxis that was difficult to control with applied pressure. The patient has Crohn disease and has had multiple hospitalization for complications. He takes no anticoagulants. Vital signs are normal. Scant blood oozes from the nares. Abdominal examination is unremarkable, and pulses are strong. Skin examination shows large ecchymoses distributed along the lower extremities. Laboratory results are as follows:\n\nPlatelets: 230.000/mm³\n\nPT: 28 sec\nActivated PTT: 68 sec\n\nReversal of this patient's coagulation abnormalities is achieved with the intravenous administration of a medication.\n\nThis treatment most likely directly affected which of the following cellular processes?",
+      "a": [
+        "Epigenetic modification",
+        "Posttranscriptional modification",
+        "Posttranslational modification",
+        "Transcription",
+        "Translation"
+      ]
+    }
+  },
+  {
+    "case": 13,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 22-year-old woman comes to the hospital due to a 5-day history of nausea, constipation, and severe, poorly localized abdominal pain. She also reports anxiety, difficulty concentrating, poor sleep quality, and tingling of the limbs. The patient has had several similar episodes in the past. She does not take any medications or use tobacco, alcohol, or illicit drugs. The patient has been restricting her diet to lose weight. On examination, the abdomen is soft, nontender, and nondistended. Bowel sounds are decreased. The patient receives an intravenous infusion of a heme preparation that leads to rapid resolution of her symptoms.\n\nThe improvement in symptoms is most likely due to treatment-induced downregulation of which of the following enzymes?",
+      "a": [
+        "Aminolevulinate dehydratase",
+        "Aminolevulinate synthase",
+        "Bilirubin glucuronyl transferase",
+        "Ferrochelatase",
+        "Porphobilinogen deaminase"
+      ]
+    }
+  },
+  {
+    "case": 14,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 48-year-old women comes to the emergency department with headache, dizziness, and nausea for the several hours. She has no fever, nasal congestion, or cough but reports that her husband has also been complaining of headache. The patient has been burning wood in the fireplace to warm her house after losing electricity during a snowstorm. Her temperature is 37 ℃ (98.6 F), blood pressure is 135/70 mmHg, and pulse is 94/min and regular. Physical examination is unremarkable.\n\nThe substance responsible for this patient's condition most likely impairs hemoglobin function through which of the following mechanisms?",
+      "a": [
+        "Alteration of the partial pressure of oxygen",
+        "Competitive binding to heme",
+        "Deactivation of a reductase enzyme",
+        "Denaturation of the globin chains",
+        "Irreversible linking to heme",
+        "Oxidative of the porphyrin ring"
+      ]
+    }
+  },
+  {
+    "case": 15,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 2-day-old boy is being examined in the newborn nursery prior to discharge from the hospital. He was born at 38 weeks gestation by vaginal delivery. The pregnancy and delivery were uncomplicated, and the boy has been breastfeeding, stooling, and urinating normally. The patient's mother has beta- thalassemia trait, and his father has a normal hemoglobin electrophoresis. Vital sings and physical examination are normal.\n\nWhich of the following hemoglobin compositions is most likely predominant in this infant?",
+      "a": [
+        "α2β2",
+        "α2γ2",
+        "α2δ2",
+        "β4",
+        "γ4",
+        "ζ2ε2",
+        "ζ2γ2"
+      ]
+    }
+  },
+  {
+    "case": 16,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 24-year-old man is evaluated for episodic anemia, jaundice, and dark urine. These episodes typically occur after the use of certain drugs or following infection. Additional history reveals that he has a brother who experiences similar episodes. Peripheral blood smear reveals red blood cells with the findings shown below.\n\nDeficiency of which of the following enzymes would most likely result in a condition similar to this patient's presentation?",
+      "a": [
+        "Bisphosphoglycerate mutase",
+        "Glutathione reductase",
+        "Hexokinase",
+        "Pyruvate kinase",
+        "Transketolase"
+      ]
+    }
+  },
+  {
+    "case": 17,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 54-year-old man with a history of chronic kidney disease due to hypertension develops anemia. Evaluation reveals that the cause of anemia is erythropoietin deficiency. Erythropoietin increases the numbers of erythroid precursor cells in the bone marrow and induces heme production in erythrocyte precursors. In this patient, mature erythrocytes are found that are unable to synthesize heme even though they contain detectable levels of cytoplasmic enzymes involved in heme synthesis.\n\nLack of which of the following cellular organelles best explains this phenomenon?",
+      "a": [
+        "Endoplasmic reticulum",
+        "Golgi apparatus",
+        "Mitochondria",
+        "Nucleus",
+        "Peroxisomes",
+        "Proteasomes"
+      ]
+    }
+  },
+  {
+    "case": 18,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 34-year-old man comes to the emergency department due to facial injury. He reports getting hit on the face during a fistfight at a bar. Examination shows dark blue periorbital ecchymosis on the right side. Ophthalmic and neurologic examinations are otherwise normal. After appropriate evaluation, the patient is discharged home. Several days later, the bruise becomes greenish in color.\n\nThis change in color is best explained by the activity of which of the following enzymes?",
+      "a": [
+        "Bilirubin glucuronyl transferase",
+        "Ferrochelatase",
+        "Heme oxygenase",
+        "Porphobilinogen deaminase",
+        "Uroporphyrinogen decarboxylase"
+      ]
+    }
+  },
+  {
+    "case": 19,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 15-year-old boy is found to have unexplained erythrocytosis on routine laboratory analysis. Evaluation of this immediate family shows that his father and sister also have elevated red cell levels. Genetic sequencing of the β-globin gene is performed in the affected family members. The results show a single base substitution at amino acid position 82 that replaces the normal lysine residue with methionine. Further analysis shows that this amino acid replacement impairs the ionic interaction between the β-subunit and 2,3-bisphosphoglycerate.\n\nAs a result of this mutation, the patient's hemoglobin will be most similar to which of the following hemoglobin types?",
+      "a": [
+        "Hemoglobin A1C",
+        "Hemoglobin C",
+        "Hemoglobin F",
+        "Hemoglobin H",
+        "Hemoglobin S"
+      ]
+    }
+  },
+  {
+    "case": 20,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 5-year-old boy is brought to the office by his parents to establish medical care. The family recently immigrated to the United States from Nigeria. Both parents have sickle cell trait, and the patient was diagnosed with homozygous sickle cell disease (HbSS) at the age of 6 months. He has had several prior vasoocclusive crises and takes folic acid and hydroxyurea. Physical examination shows no abnormalities.\n\nHemoglobin electrophoresis in this patient is most likely to reveal which of the following predominant hemoglobin patterns?",
+      "a": [
+        "HbS and HbF",
+        "HbS, HbA, and HbA2",
+        "HbS, HbA, HbA2, and HbF",
+        "HbS, HbA, and HbF",
+        "HbS, HbC, and HbF"
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A group of investigators is researching the changes in oxygen-hemoglobin binding that occur under various clinical conditions. They are especially interested in situations that alter the shape and position of the oxygen-hemoglobin dissociation curve.\n\nWhich of the following processes would most likely cause a shift from the blue curve to the red curve in the graph below?",
+      "a": [
+        "Chronic high-altitude adaptation",
+        "Hypothermia",
+        "Hypoventilation",
+        "Severe anemia",
+        "Strenuous exercise"
+      ]
+    }
+  },
+  {
+    "case": 22,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 40-year-old woman comes to the office with a 3-month history of progressively limited physical activity due to fatigue. The patient says, \"I could barely walk from my car to the office.\" Medical history is significant for a positive tuberculin skin test 7 months ago with a normal chest radiograph. She has been compliant with the prescribed treatment despite its bitter taste. Physical examination shows a tired-appearing woman with conjunctival and palmar pallor. Complete blood count is as follows:\n\nHemoglobin: 9 g/dL\nHematocrit: 28%\nMean corpuscular volume: 72 fL\n\nA bone marrow aspirate representative of this patient's disease process is shown below (Prussian blue stain).\n\nDecreased activity of which of the following enzymes most likely explains the anemia found in this patient?",
+      "a": [
+        "δ-aminolevulinic acid dehydratase",
+        "δ-aminolevulinic acid synthase",
+        "Cystathionine synthase",
+        "Glucose-6-phosphate dehydrogenase",
+        "Pyruvate kinase"
+      ]
+    }
+  },
+  {
+    "case": 23,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A researcher is studying the role of glucose metabolites in normal cellular function. A specific human cell type is incubated in glucose-rich media. Intracellular levels of glucose metabolizing enzymes, intermediate products, and generated ATP are measured. In these cells, glycolysis of a single glucose molecule always yields pyruvate but sometimes generates no net ATP.\n\nWhich of the following cells is most likely being studied in this experiment?",
+      "a": [
+        "Adipocytes",
+        "Erythrocytes",
+        "Hepatocytes",
+        "Neurons",
+        "Skeletal muscle cells"
+      ]
+    }
+  },
+  {
+    "case": 24,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "Scientists studying the principles behind oxygen-hemoglobin dissociation have discovered a way to successfully separate hemoglobin tetramers into individual alpha and beta subunits. During an experiment, a solution is created that contains only monomeric beta-hemoglobin subunits under physiologic conditions.\n\nIf measured, the oxygen dissociation curve of the dissolved beta subunits will most likely resemble which of the following lines?",
+      "a": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D",
+        "Line E"
+      ]
+    }
+  },
+  {
+    "case": 25,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 68-year-old man is evaluated for progressive dysphagia and unintentional weight loss. Physical examination shows several enlarged, hard supraclavicular lymph nodes. Endoscopy reveals and esophageal stricture. Biopsy of the esophageal lesion shows squamous cell carcinoma. PET-CT scan performed using radiolabeled glucose demonstrates increased uptake in the esophageal lesion and the lymph nodes.\n\nCompared to normal terminally differentiated cells, this patient's malignant cells are likely to demonstrate which of the following biochemical changes?",
+      "a": [
+        "Decreased glutamine conversion to TCA cycle intermediates",
+        "Decreased production of one-carbon donor molecules",
+        "Downregulation of fatty acid synthesis enzymes",
+        "Increased ATP production from oxidative phosphorylation",
+        "Increased rate of glycolysis with lactate production"
+      ]
+    }
+  },
+  {
+    "case": 26,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 6-year-old African American boy is brought to the physician because of easy fatigability. Physical examination reveals splenomegaly, and his complete blood count shows mild anemia. Hemoglobin electrophoresis is performed at alkaline pH on a cellulose acetate strip. Findings for the patient are shown below compared to individuals with normal hemoglobin and known sickle cell disease.\n\nWhich of the following is the most likely cause of this patient's condition?",
+      "a": [
+        "Alpha globin gene deletion",
+        "Missense mutation",
+        "Nonsense mutation",
+        "Silent mutation",
+        "Trinucleotide expansion"
+      ]
+    }
+  },
+  {
+    "case": 27,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 3-year-old boy is brought to the clinic due to fatigue. A few weeks ago, the patient's mother noticed that he seemed to tire easily after playing. He also appeared pale. The patient has had recent illnesses and takes no medications. Temperature is 37 ℃ (98.6 ℉). Examination shows mucosal pallor. The abdomen is soft with no organomegaly. The results of a complete blood count are as follows:\n\nHemoglobin: 7.5 g/dL\n\nMean corpuscular volume: 66 µm³\n\nRed blood cell distribution width: 29% (normal: 11.8-13.8%)\n\nPlatelets: 255,000/mm³\nLeukocytes: 6,800/mm³\n\nPeripheral smear shows microcytic, hypochromic erythrocytes. The patient's condition does not respond to a trial of iron therapy. Further evaluation confirms the diagnosis, and the patient's symptoms improve with pyridoxine (vitamin B6).\n\nThis patient most likely has an underlying impairment in which of the following reactions?",
+      "a": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    }
+  }
+]

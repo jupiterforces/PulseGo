@@ -1,0 +1,5 @@
+Section: Nervous System
+PDF pages 265-287
+Case header lines in text: 9 | cases extracted: 9
+
+All checks passed.

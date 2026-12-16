@@ -1,0 +1,5 @@
+Section: Pulmonary & Critical Care
+PDF pages 310-316
+Case header lines in text: 2 | cases extracted: 2
+
+text-less (image-only) pages [315] - images are extracted, but any TEXT printed inside them (e.g. options) cannot be read without OCR

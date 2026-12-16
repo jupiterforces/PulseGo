@@ -1,0 +1,5 @@
+Section: Genetics (General Principles)
+PDF pages 166-170
+Case header lines in text: 3 | cases extracted: 3
+
+All checks passed.

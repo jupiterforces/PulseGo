@@ -1,0 +1,46 @@
+[
+  {
+    "case": 1,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 2-year-old girl is being evaluated for bilateral leg pain and muscle weakness with associated growth delay. She is able to sit but unable to stand or walk without support due to pain. Physical examination shows patchy alopecia, frontal bossing, wrist widening, and lateral bowing of the tibia and fibula. Skeletal imaging reveals generalized osteopenia with cupping and fraying at the metaphyseal ends of the long bones of the upper and lower extremities. Further evaluation reveals a homozygous inactivating mutation in the gene encoding the vitamin D receptor.\n\nA serum sample would most likely show which of the following findings?",
+      "a": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    }
+  },
+  {
+    "case": 2,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 68-year-old man comes to the emergency department due to abdominal pain and nausea for the past 2 days. He has a history of atherosclerotic cardiovascular disease and underwent coronary artery bypass surgery 2 years ago. Blood pressure is 105/65 mmHg and heart rate is 120/min and irregular. Abdominal examination reveals mild diffuse tenderness and decreased bowel sounds. Laboratory studies are as follows:\n\nSerum chemistry\n\nSodium: 142 mEq/L\nChloride: 104 mEq/L\nBicarbonate: 12 mEq/L\n\nCreatinine: 0.8 mg/dL\n\nArterial blood gases\n\npH: 7.25\n\nPaCO2: 29 mm Hg\n\nLactic acid, venous blood: 5.6 mmol/L (normal: 0.5 - 2.0 mmol/L)\n\nECG shows absent P waves and an irregular rate and rhythm. CT scan of the abdomen reveals colonic wall thickening and no enhancement with intravenous contrast. Urinalysis shows acidic urine.\n\nRenal metabolism of which of the following amino acids is most important for maximizing acid excretion in this patient?",
+      "a": [
+        "Alanine",
+        "Arginine",
+        "Aspartate",
+        "Glutamine",
+        "Histidine"
+      ]
+    }
+  }
+]

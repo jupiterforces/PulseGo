@@ -1,0 +1,26 @@
+[
+  {
+    "case": 1,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A microbiologist performs a genetic experiment in which cultures of Escherichia coli are treated with a chemical that induces a high frequency of mutations. Individual bacterial colonies are isolated to identify a mutant strain that lacks a specific enzyme involved in DNA replication. This specific enzyme is responsible for removing short fragments of RNA that are base paired to the DNA template.\n\nWhich of the following enzymes is most likely deficient in this strain of E coli?",
+      "a": [
+        "DNA polymerase I",
+        "DNA polymerase III",
+        "Gyrase",
+        "Helicase",
+        "Ligase",
+        "Primase"
+      ]
+    }
+  }
+]

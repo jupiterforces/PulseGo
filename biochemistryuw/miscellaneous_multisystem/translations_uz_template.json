@@ -1,0 +1,24 @@
+[
+  {
+    "case": 1,
+    "q": "",
+    "a": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "explanation": "",
+    "english": {
+      "q": "A 46-year-old man comes to the emergency department due to recurrent nosebleeds. When interviewed for additional history, he becomes belligerent and uncooperative. A review of medical records shows that the patient has a history of alcohol use disorder; he has been placed in homeless shelters on multiple occasions but has not remained there for any prolonged periods. Physical examination shows swollen gums, scattered ecchymoses, and follicular hyperkeratosis. He also has a chronic ulcer on the left lower extremity that does not appear to be infected.\n\nWhich of the following mechanisms most likely accounts for this patient's examination findings?",
+      "a": [
+        "Abnormal oxidative decarboxylation of ketoacids",
+        "Abnormal proline hydroxylation",
+        "Abnormal transamination",
+        "Deficient methionine synthesis",
+        "Diminished synthesis of purines"
+      ]
+    }
+  }
+]

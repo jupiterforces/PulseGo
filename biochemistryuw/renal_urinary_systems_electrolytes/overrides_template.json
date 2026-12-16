@@ -1,0 +1,10 @@
+{
+  "1": {
+    "note": "Options are only in the image - assumed 5 options (A-E); verify the count",
+    "correct": null,
+    "a": [],
+    "q": "",
+    "drop_photo": false,
+    "photo_from_img": null
+  }
+}

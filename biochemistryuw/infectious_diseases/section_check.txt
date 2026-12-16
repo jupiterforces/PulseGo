@@ -1,0 +1,5 @@
+Section: Infectious Diseases
+PDF pages 420-421
+Case header lines in text: 1 | cases extracted: 1
+
+All checks passed.

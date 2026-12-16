@@ -1,0 +1,32 @@
+[
+  {
+    "case": 1,
+    "pdf_page": 196,
+    "options": 7,
+    "options_in_image": "",
+    "correct": "G",
+    "confidence": "high",
+    "method": "educational_objective,first_sentences,label_elimination_all,main_explanation,text_elimination",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_all->G(7); text_elimination->G(5); main_explanation->G(3); educational_objective->G(5); first_sentences->G(2)",
+    "question_images": 0,
+    "explanation_images": 1,
+    "review": "",
+    "flags": ""
+  },
+  {
+    "case": 2,
+    "pdf_page": 197,
+    "options": 5,
+    "options_in_image": "",
+    "correct": "E",
+    "confidence": "medium",
+    "method": "label_elimination_all",
+    "best_guess_if_unresolved": "",
+    "votes": "label_elimination_all->E(7)",
+    "question_images": 0,
+    "explanation_images": 3,
+    "review": "",
+    "flags": ""
+  }
+]
