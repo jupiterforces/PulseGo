@@ -480,6 +480,184 @@ window.TEST_QUESTIONS = {
       },
     },
   ],
+  cranial_base_and_meninges: [
+    {
+      q: "A 54-year-old man is admitted to the hospital due to severe headaches. A CT examination reveals an internal carotid artery aneurysm inside the cavernous sinus. Which of the following nerves would be typically affected first?",
+      a: [
+        "Abducens nerve",
+        "Oculomotor nerve",
+        "Ophthalmic nerve",
+        "Maxillary nerve",
+        "Trochlear nerve",
+      ],
+      correct: 0,
+      explanation:
+        "The <b>abducens nerve (CN VI)</b> would typically be affected first because it runs in closest proximity to the internal carotid artery (ICA) within the cavernous sinus.\n\nThe other cranial nerves associated with the cavernous sinus are the <b>oculomotor nerve (CN III)</b>, <b>trochlear nerve (CN IV)</b>, and the <b>ophthalmic (V1)</b> and <b>maxillary (V2)</b> divisions of the trigeminal nerve. However, these nerves course within the lateral wall of the cavernous sinus and are less immediately affected by an ICA aneurysm.",
+    },
+    {
+      q: "The arachnoid villi allow cerebrospinal fluid to pass between which two of the following spaces?",
+      a: [
+        "Choroid plexus and subdural space",
+        "Subarachnoid space and superior sagittal sinus",
+        "Subdural space and cavernous sinus",
+        "Superior sagittal sinus and jugular vein",
+        "Epidural and subdural space",
+      ],
+      correct: 1,
+      explanation:
+        "The <b>arachnoid villi (arachnoid granulations)</b> are extensions of the arachnoid mater into the dural venous sinuses, particularly the <b>superior sagittal sinus</b>.\n\nThey allow cerebrospinal fluid (CSF) to drain from the <b>subarachnoid space</b> into the venous bloodstream.\n\nThis process is essential for maintaining normal CSF circulation and intracranial pressure.",
+    },
+    {
+      q: "A 45-year-old man was suffering from trigeminal neuralgia (tic douloureux). The pain was so severe that the patient had considered suicide as a way to escape the pain. Even light, gentle stimuli to the skin between the lower eyelid and the upper lip resulted in severe, agonizing pain. It was decided to lesion the nerve branch involved by injecting alcohol into the nerve. To reach the nerve, the needle will most likely need to be inserted through which of the following openings?",
+      a: [
+        "Foramen ovale",
+        "Foramen spinosum",
+        "Infraorbital foramen",
+        "Mandibular foramen",
+        "Foramen magnum",
+      ],
+      correct: 2,
+      explanation:
+        "The <b>infraorbital nerve</b>, a terminal branch of the maxillary division (V2) of the trigeminal nerve, supplies sensation to the skin between the lower eyelid and upper lip.\n\nIt exits the anterior surface of the maxilla through the <b>infraorbital foramen</b>. A needle inserted through this opening and directed posteriorly can reach the maxillary division of the trigeminal nerve and eventually the trigeminal ganglion through the <b>foramen rotundum</b>.\n\nOther important openings:\n\n- <b>Foramen ovale:</b> Transmits the mandibular division (V3) of the trigeminal nerve.\n- <b>Foramen spinosum:</b> Transmits the middle meningeal artery into the cranial cavity.\n- <b>Mandibular foramen:</b> Transmits the inferior alveolar nerve into the mandibular canal.\n- <b>Foramen magnum:</b> Transmits the medulla oblongata/spinal cord and other important structures between the cranial cavity and vertebral canal.",
+    },
+    {
+      q: "A 21-year-old male baseball player is brought to the emergency department after having severe dizziness. During physical examination the patient demonstrates lack of equilibrium and memory impairment. A 3-cm wound is noted in his scalp from an injury suffered in a game several weeks earlier. A lumbar puncture does not reveal blood in the CSF. Which of the following is the most likely diagnosis?",
+      a: [
+        "The middle meningeal artery was torn, resulting in epidural hematoma",
+        "There is a fracture in the pterion with injury to the adjacent vasculature",
+        "The injury resulted in the bursting of a preexisting aneurysm of the anterior communicating artery of the cerebral circle",
+        "A cerebral vein is torn",
+        "The cavernous sinus has a thrombus",
+      ],
+      correct: 3,
+      explanation:
+        "A <b>torn cerebral vein</b> most likely results in a <b>subdural hematoma</b>, which typically develops from relatively slow venous bleeding.\n\nCerebral veins may tear where they pass through the dura to drain into the dural venous sinuses. Blood then accumulates in the subdural space and gradually compresses the brain.\n\nThis explains the patient's gradual development of <b>dizziness, confusion, impaired coordination, and memory loss</b>.\n\nImportantly, lumbar puncture reveals no blood in the CSF because the bleeding occurs in the <b>subdural space</b>, not the subarachnoid space.\n\nWhy the other options are incorrect:\n\n- <b>Middle meningeal artery rupture:</b> Produces an epidural hematoma, usually with a more acute presentation and a possible lucid interval.\n- <b>Pterion fracture:</b> May damage the middle meningeal artery and cause an epidural hematoma.\n- <b>Anterior communicating artery aneurysm rupture:</b> Causes subarachnoid hemorrhage, resulting in blood mixing with CSF.\n- <b>Cavernous sinus thrombosis:</b> May cause cranial nerve dysfunction involving CN III, IV, V1, V2, and VI.",
+    },
+    {
+      q: "A 55-year-old man is admitted to the hospital with a complaint of severe headaches. A lumbar puncture reveals traces of blood in the CSF. Which of the following conditions has most likely occurred in this patient?",
+      a: [
+        "Fracture of the pterion with vascular injury",
+        "A ruptured berry aneurysm",
+        "Leakage of branches of the middle meningeal vein within the temporal bone",
+        "A tear of the cerebral vein at the entrance to the superior sagittal sinus",
+        "Occlusion of the internal carotid artery by a clot generated in the left atrium",
+      ],
+      correct: 1,
+      explanation:
+        "A ruptured <b>berry aneurysm</b> causes <b>subarachnoid hemorrhage</b>. Blood enters the subarachnoid space, where CSF normally circulates, and therefore mixes with the CSF.\n\nConsequently, a lumbar puncture may reveal blood in the CSF.\n\nWhy the other options are incorrect:\n\n- <b>Pterion fracture:</b> May rupture the middle meningeal artery, causing an epidural hematoma. Blood accumulates between the dura mater and skull rather than entering the CSF.\n- <b>Middle meningeal vessel leakage:</b> Does not directly communicate with the subarachnoid space.\n- <b>Cerebral vein tear:</b> Typically causes a subdural hematoma, with blood accumulating outside the subarachnoid space.\n- <b>Internal carotid artery occlusion:</b> Causes impaired cerebral blood flow rather than hemorrhage into the CSF.",
+    },
+    {
+      q: "A 54-year-old man was admitted to the emergency department after he was struck by an automobile. Radiographic examination revealed a fracture through the crista galli of the anterior cranial fossa, resulting in slow, local bleeding. Which of the following is the most likely source of bleeding?",
+      a: [
+        "Middle meningeal artery",
+        "The great cerebral vein of Galen",
+        "Superior sagittal sinus",
+        "Straight sinus",
+        "Superior ophthalmic vein",
+      ],
+      correct: 2,
+      explanation:
+        "The <b>superior sagittal sinus</b> is the most likely source of bleeding because its anterior attachment is associated with the <b>crista galli</b>.\n\nThe superior sagittal sinus runs along the attached superior border of the falx cerebri and receives blood from cerebral veins. Damage to it can produce relatively slow venous bleeding.\n\nWhy the other options are incorrect:\n\n- <b>Middle meningeal artery:</b> Located mainly along the internal surface of the lateral skull, particularly near the pterion. Its rupture typically causes rapid arterial bleeding and an epidural hematoma.\n- <b>Great cerebral vein of Galen:</b> Located deep within the posterior part of the cranial cavity.\n- <b>Straight sinus:</b> Located posteriorly at the junction of the falx cerebri and tentorium cerebelli.\n- <b>Superior ophthalmic vein:</b> Drains the orbit into the cavernous sinus and is not directly related to the crista galli.",
+    },
+    {
+      q: "A 65-year-old man is admitted to the hospital 3 weeks after a 'small bump of his head,' according to his narrative. He suffered the accidental bump from a low-hanging branch while driving his tractor through the apple orchard during harvesting season. During physical examination the patient displays mental confusion and poor physical coordination. Radiologic examination reveals an intracranial thrombus probably due to leakage from a cerebral vein over the right cerebral hemisphere. From what type of bleeding is the patient most likely suffering?",
+      a: [
+        "Subarachnoid bleeding",
+        "Epidural bleeding",
+        "Intracerebral bleeding into the brain parenchyma",
+        "Subdural bleeding",
+        "Bleeding into the cerebral ventricular system",
+      ],
+      correct: 3,
+      explanation:
+        "The patient most likely has a <b>subdural hematoma</b> resulting from rupture of a cerebral vein.\n\nSubdural bleeding commonly occurs when <b>bridging veins</b> are torn as they travel from the cerebral surface through the dura mater to enter the dural venous sinuses.\n\nBecause this is venous bleeding, blood accumulates relatively slowly in the subdural space. Symptoms may develop gradually over days or weeks, especially in older patients.\n\nTypical manifestations include:\n\n- <b>Confusion</b>\n- Headache\n- Poor coordination\n- Changes in consciousness\n\nThe delayed presentation several weeks after a relatively minor head injury is characteristic of a subdural hematoma.",
+    },
+    {
+      q: "An unconscious 54-year-old woman is admitted to the hospital. A CT scan reveals a tumor in her brain, producing a transtentorial herniation. When she regains consciousness, her right eye is directed laterally and downward, with complete ptosis of her upper eyelid and pupillary dilation. Which of the following lobes of the brain is affected by the tumor?",
+      a: [
+        "Parietal",
+        "Temporal",
+        "Occipital",
+        "Frontal",
+        "Parietal and temporal",
+      ],
+      correct: 1,
+      explanation:
+        "The <b>temporal lobe</b> is most likely affected because the medial part of the temporal lobe, called the <b>uncus</b>, can herniate through the tentorial notch during transtentorial (uncal) herniation.\n\nThe herniated uncus compresses the nearby <b>oculomotor nerve (CN III)</b>.\n\nCN III compression produces the characteristic findings:\n\n- <b>Eye directed laterally and downward:</b> The lateral rectus (CN VI) and superior oblique (CN IV) remain unopposed.\n- <b>Ptosis:</b> Paralysis of the levator palpebrae superioris muscle.\n- <b>Pupillary dilation:</b> Damage to parasympathetic fibers responsible for pupillary constriction.\n\nThese findings are characteristic of oculomotor nerve compression during uncal herniation.",
+    },
+    {
+      q: "A 54-year-old man is admitted to the hospital with severe headaches. A CT scan reveals a tumor in his brain occupying a portion of the anterior cranial fossa. Which of the following is responsible for the sensation of pain from headache in this case?",
+      a: [
+        "Meningeal branches of the maxillary nerve",
+        "Meningeal branches of the mandibular nerve",
+        "Meningeal branches of the ethmoidal nerve",
+        "Tentorial nerve",
+        "C2 and C3 fibers",
+      ],
+      correct: 2,
+      explanation:
+        "The <b>meningeal branches of the ethmoidal nerves</b>, which originate from the ophthalmic division (V1) of the trigeminal nerve, provide sensory innervation to the anterior cranial fossa meninges.\n\nA tumor in this region can irritate or compress these sensory fibers, producing headache.\n\nRegional meningeal sensory innervation:\n\n- <b>Anterior cranial fossa:</b> Meningeal branches associated with the ophthalmic division (V1), including ethmoidal branches.\n- <b>Middle cranial fossa:</b> Meningeal branches of the maxillary and mandibular divisions of the trigeminal nerve.\n- <b>Tentorium cerebelli and supratentorial falx cerebri:</b> Tentorial nerve, a branch of V1.\n\nC2 and C3 spinal nerve fibers are not responsible for the meningeal innervation described in this question.",
+    },
+    {
+      q: "A 55-year-old male farmer is admitted to the emergency department after falling from the hayloft in his barn. Radiographic examination reveals a small, depressed fracture of the skull vertex and thrombosis of the superior sagittal sinus. A day later the patient loses consciousness. What is the most likely cause of his loss of consciousness?",
+      a: [
+        "Obstruction of CSF resorption",
+        "Obstruction of the cerebral aqueduct (of Sylvius)",
+        "Laceration of the middle meningeal artery",
+        "Fracture of the cribriform plate with CSF rhinorrhea",
+        "Aneurysm of the middle cerebral artery",
+      ],
+      correct: 0,
+      explanation:
+        "Thrombosis of the <b>superior sagittal sinus</b> can obstruct the normal resorption of cerebrospinal fluid (CSF), resulting in <b>communicating hydrocephalus</b> and increased intracranial pressure.\n\nNormal CSF circulation:\n\n1. CSF is primarily produced by the <b>choroid plexuses</b> in the lateral, third, and fourth ventricles.\n2. It flows from the lateral ventricles into the third ventricle through the interventricular foramina (of Monro).\n3. It then passes through the <b>cerebral aqueduct</b> into the fourth ventricle.\n4. CSF enters the subarachnoid space through the foramina of <b>Luschka and Magendie</b>.\n5. Finally, it is reabsorbed through the <b>arachnoid granulations</b> into the dural venous sinuses, particularly the superior sagittal sinus.\n\nWhen the superior sagittal sinus is thrombosed, CSF resorption is impaired. This causes CSF accumulation, enlargement of the ventricles, and increased intracranial pressure, potentially resulting in loss of consciousness.",
+    },
+    {
+      q: "A 54-year-old woman is admitted to the emergency department after experiencing sudden problems with vision over the past 5 days. MRI reveals that an aneurysm of one of the arteries at the base of the brain is compressing the optic chiasm. Which of the following arteries will most likely be involved?",
+      a: [
+        "Middle cerebral",
+        "Anterior communicating",
+        "Anterior cerebral",
+        "Superior cerebellar",
+        "Posterior superior cerebellar",
+      ],
+      correct: 1,
+      explanation:
+        "The <b>anterior communicating artery</b> is most likely involved because it is located directly superior to the <b>optic chiasm</b>.\n\nAn aneurysm of this artery can enlarge and compress the optic chiasm, interfering with the crossing fibers that originate from the nasal halves of both retinas.\n\nDamage to these crossing fibers can produce <b>bitemporal hemianopia</b>, characterized by loss of the temporal visual fields of both eyes.\n\nThe anterior communicating artery connects the right and left anterior cerebral arteries and forms part of the <b>circle of Willis</b>.",
+    },
+    {
+      q: "The goalkeeper of a soccer team accidentally hit his head against the goal post while trying to reach for the ball. He was confused for several minutes and later resumed playing. Four hours later, he was found unconscious and was immediately rushed to the emergency department. A CT scan of his head shows a hemorrhage (Fig. 7-19, arrows). The vessel that was ruptured to produce this hemorrhage enters the skull through which of the following openings?",
+      a: [
+        "Foramen spinosum",
+        "Foramen ovale",
+        "Jugular foramen",
+        "Hypoglossal canal",
+        "Foramen lacerum",
+      ],
+      correct: 0,
+      explanation:
+        "The patient most likely has an <b>epidural (extradural) hematoma</b> caused by rupture of the <b>middle meningeal artery</b>.\n\nThe middle meningeal artery enters the cranial cavity through the <b>foramen spinosum</b> and runs along the internal surface of the skull.\n\nA blow to the head, particularly near the pterion, can fracture the thin bone and damage the artery. Blood then accumulates between the periosteal layer of the dura mater and the inner surface of the skull, producing an epidural hematoma.\n\nClassic clinical progression:\n\n1. <b>Initial loss of consciousness:</b> Occurs immediately after the head injury due to concussion.\n2. <b>Lucid interval:</b> The patient temporarily regains consciousness and appears relatively normal.\n3. <b>Progressive deterioration:</b> Continued arterial bleeding increases intracranial pressure, causing drowsiness, unconsciousness, and potentially death if untreated.\n\nThis pattern is characteristic of an epidural hematoma.",
+    },
+    {
+      q: "A 51-year-old man complains of hearing loss in his left ear, poor balance, a loss of taste, and drooling from the left side of his mouth. A CT scan shows a tumor on the left side of the posterior cranial fossa. Where would the tumor be located to result in the symptoms?",
+      a: [
+        "Foramen ovale",
+        "Foramen rotundum",
+        "Internal acoustic meatus",
+        "Jugular foramen",
+        "Superior orbital fissure",
+      ],
+      correct: 2,
+      explanation:
+        "The tumor is most likely located in the <b>internal acoustic meatus</b>, which transmits the <b>facial nerve (CN VII)</b> and <b>vestibulocochlear nerve (CN VIII)</b>.\n\nThe vestibulocochlear nerve has two main components:\n\n- <b>Cochlear nerve:</b> Carries sensory information responsible for hearing.\n- <b>Vestibular nerve:</b> Carries sensory information responsible for balance and equilibrium.\n\nThe facial nerve provides:\n\n- <b>Motor innervation:</b> Controls the muscles of facial expression. Damage can cause facial weakness and drooling.\n- <b>Taste sensation:</b> Carries taste from the anterior two-thirds of the tongue through the chorda tympani.\n\nTherefore, simultaneous involvement of CN VII and CN VIII explains the patient's hearing loss, poor balance, loss of taste, and drooling.",
+    },
+    {
+      q: "A 30-year-old man was brought to the emergency department after being involved in a head-on collision with another car. He did not wear a seat belt and was found unconscious in the driver's seat, from which he had to be extricated. Examination revealed that he was poorly responsive with a low blood pressure, tachycardia, and several lacerations about his face and body. There was an obvious deformity of the face but 'step-off' defects were palpated over the root of the nose and the glabella. There was also clear fluid draining from the nasal cavity. Once the patient was stabilized, a CT of the skull was performed and revealed a fracture in the middle region of the anterior cranial fossa. Which of the following complaints will the patient most likely complain of once he regains consciousness?",
+      a: ["Blurred vision", "Diplopia", "Anosmia", "Blindness", "Dry left eye"],
+      correct: 2,
+      explanation:
+        "The patient most likely develops <b>anosmia (loss of smell)</b> due to damage to the olfactory nerve fibers (CN I) passing through the <b>cribriform plate of the ethmoid bone</b>.\n\nA fracture involving the anterior cranial fossa, particularly the cribriform plate, can tear the olfactory nerve fibers as they pass from the nasal cavity into the olfactory bulb.\n\nThe associated clinical findings include:\n\n- <b>Anosmia:</b> Loss of the sense of smell due to olfactory nerve injury.\n- <b>CSF rhinorrhea:</b> Clear cerebrospinal fluid draining through the nasal cavity because of communication between the subarachnoid space and nasal cavity following the fracture.\n- <b>Periorbital ecchymosis:</b> Bruising around the eyes may also occur with anterior cranial fossa fractures.\n\nTherefore, anosmia is the most likely complaint after the patient regains consciousness.",
+    },
+  ],
 };
 
 if (window.QBank && window.TEST_QUESTIONS) {
