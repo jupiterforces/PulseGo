@@ -19,7 +19,7 @@
 
 /* ============================ 1) DATABASE ================================= */
 window.GLOBAL_QBANK = {
-  anatomy: {
+  anatomyuw: {
     title: "Anatomy",
     icon: "bi-person-standing",
     topics: {
