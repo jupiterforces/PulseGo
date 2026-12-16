@@ -2685,3 +2685,73 @@ body.pulse-exam-strict .tg-timer {
     border-color: #b6e0f5;
     color: #0077b5;
 }
+
+/* ===== IMAGE VIEWER PRO ===== */
+.iv-modal .iv-backdrop-layer{
+  position:fixed; inset:0; background:rgba(15,23,42,.88);
+  backdrop-filter:blur(3px); z-index:-1;
+}
+.iv-modal .iv-dialog{ max-width:min(94vw,920px); pointer-events:none; }
+.iv-shell{
+  pointer-events:auto; position:relative; background:#fff;
+  border-radius:22px; box-shadow:0 30px 80px rgba(0,0,0,.45);
+  overflow:hidden; display:flex; flex-direction:column;
+  animation:iv-in .22s ease;
+}
+@keyframes iv-in{ from{opacity:0; transform:scale(.94) translateY(10px)} to{opacity:1; transform:none} }
+
+.iv-grabber{ width:44px; height:5px; border-radius:99px; background:#e2e8f0; margin:10px auto 0; }
+
+.iv-close{
+  position:absolute; top:12px; right:12px; z-index:5;
+  width:38px; height:38px; border:none; border-radius:50%;
+  background:#0f172a; color:#fff; display:flex; align-items:center; justify-content:center;
+  transition:.15s; box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+.iv-close:hover{ background:#dc2626; transform:scale(1.06); }
+
+.iv-stage{
+  position:relative; margin:10px 14px 0; border-radius:14px;
+  background:#f8fafc; height:min(68vh,620px);
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden; touch-action:none;
+}
+.iv-stage img{
+  max-width:100%; max-height:100%; object-fit:contain;
+  user-select:none; -webkit-user-drag:none; pointer-events:none;
+  will-change:transform;
+}
+#ivDrawCanvas{ position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; }
+
+.iv-toolbar{
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:4px; padding:10px 12px 12px; background:#fff;
+}
+.iv-tool{
+  width:40px; height:40px; border:none; border-radius:50%;
+  background:transparent; color:#334155; font-size:1.05rem;
+  display:inline-flex; align-items:center; justify-content:center;
+  transition:.15s;
+}
+.iv-tool:hover{ background:#f1f5f9; color:#0f172a; }
+.iv-tool.active{ background:#0f172a; color:#fff; }
+.iv-tool.iv-tg{ color:#2AABEE; font-size:1.2rem; }
+.iv-tool.iv-tg:hover{ background:#2AABEE; color:#fff; }
+.iv-zoom-label{
+  min-width:52px; text-align:center; font-weight:700; font-size:.85rem;
+  color:#0f172a; font-variant-numeric:tabular-nums;
+}
+.iv-11{ font-weight:800; font-size:.8rem; }
+.iv-divider{ width:1px; height:24px; background:#e2e8f0; margin:0 6px; }
+.iv-colors{ display:none; align-items:center; gap:6px; padding:0 4px; }
+.iv-colors.show{ display:inline-flex; }
+.iv-colors button{
+  width:20px; height:20px; border-radius:50%; border:2px solid #fff;
+  background:var(--c); box-shadow:0 0 0 1px #cbd5e1; cursor:pointer; padding:0;
+}
+.iv-colors button.active{ box-shadow:0 0 0 2px var(--c); transform:scale(1.15); }
+
+@media (max-width:576px){
+  .iv-stage{ height:min(58vh,480px); margin:8px 8px 0; }
+  .iv-tool{ width:36px; height:36px; }
+}
