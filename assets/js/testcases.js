@@ -5995,13 +5995,21 @@ async function resumePausedSession(id) {
 window.resumePausedSession = resumePausedSession;
 
 /** Start a test built by QBank (sessionStorage pending selection) */
+
+/** Start a test built by QBank (sessionStorage pending selection) */
 async function startQBankTest() {
   const key = window.QBank?.config?.PENDING_KEY || "pulsego_qbank_pending";
   const raw = sessionStorage.getItem(key);
   if (!raw || !window.QBank?.buildTest) return false;
   sessionStorage.removeItem(key);
 
-  const sel = JSON.parse(raw);
+  let sel;
+  try {
+    sel = JSON.parse(raw);
+  } catch (e) {
+    console.error("Invalid pending QBank selection", e);
+    return false;
+  }
 
   qbankReturnUrl = sel.returnTo || null;
   if (!qbankReturnUrl && document.referrer) {
@@ -6012,7 +6020,8 @@ async function startQBankTest() {
   }
 
   const built = await QBank.buildTest(sel);
-  if (!built.questions?.length) {
+
+  if (!built || !Array.isArray(built.questions) || !built.questions.length) {
     alert("Tanlangan filterda savol topilmadi.");
     return false;
   }
@@ -6023,6 +6032,11 @@ async function startQBankTest() {
   setExamSessionMode(examSessionMode, { updateUrl: true });
 
   currentTest = getRandomTest(built.questions);
+  if (!Array.isArray(currentTest) || !currentTest.length) {
+    alert("Tanlangan filterda savol topilmadi.");
+    return false;
+  }
+
   currentTestName = built.testName || "qbank";
   currentIndex = 0;
   score = 0;
@@ -6051,6 +6065,7 @@ async function startQBankTest() {
   saveTestProgress();
   return true;
 }
+
 window.startQBankTest = startQBankTest;
 hydrateGlobalMarks();
 

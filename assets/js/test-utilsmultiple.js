@@ -24,12 +24,15 @@
 })();
 
 function shuffle(array) {
+  if (!Array.isArray(array)) {
+    console.warn("shuffle: expected array, got", array);
+    return [];
+  }
   return [...array]
     .map((value) => ({ value, sort: Math.random() }))
     .sort((a, b) => a.sort - b.sort)
     .map(({ value }) => value);
 }
-
 /**
  * Shuffle questions + answers.
  * Compatible with the simple question shape used on this page.
