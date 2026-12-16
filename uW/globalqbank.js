@@ -223,6 +223,46 @@ window.GLOBAL_QBANK = {
         source: "/physeouw/cardiovascular_system/cardiovascular_system.js",
         count: null,
       },
+      ear_nose_throat_ent: {
+        title: "Ear, Nose, and Throat / ENT",
+        source: "/physeouw/ear_nose_throat_ent/ear_nose_throat_ent.js",
+        count: null,
+      },
+      female_reproductive_system_breast: {
+        title: "Female Reproductive System / Breast",
+        source:
+          "/physeouw/female_reproductive_system_breast/female_reproductive_system_breast.js",
+        count: null,
+      },
+      hematology_oncology: {
+        title: "Hematology / Oncology",
+        source: "/physeouw/hematology_oncology/hematology_oncology.js",
+        count: null,
+      },
+      male_reproductive_system: {
+        title: "Male Reproductive System",
+        source:
+          "/physeouw/male_reproductive_system/male_reproductive_system.js",
+        count: null,
+      },
+      miscellaneous_multisystem: {
+        title: "Miscellaneous / Multisystem",
+        source:
+          "/physeouw/miscellaneous_multisystem/miscellaneous_multisystem.js",
+        count: null,
+      },
+      poisoning_environmental_exposure: {
+        title: "Poisoning / Environmental Exposure",
+        source:
+          "/physeouw/poisoning_environmental_exposure/poisoning_environmental_exposure.js",
+        count: null,
+      },
+      pregnancy_childbirth_puerperium: {
+        title: "Pregnancy / Childbirth / Puerperium",
+        source:
+          "/physeouw/pregnancy_childbirth_puerperium/pregnancy_childbirth_puerperium.js",
+        count: null,
+      },
     },
   },
   biology: {
@@ -232,11 +272,91 @@ window.GLOBAL_QBANK = {
       // genetics:  { title: "Genetics",    source: "/biology/js/genetics.js",     count: null },
     },
   },
-  biochemistry: {
+  biochemistryuw: {
     title: "Biochemistry",
     icon: "bi-eyedropper",
     topics: {
-      // enzymes:   { title: "Enzymes",     source: "/biochem/js/enzymes.js",      count: null },
+      biochemistry_general_principles: {
+        title: "Biochemistry: General Principles",
+        source:
+          "/biochemistryuw/biochemistry_general_principles/biochemistry_general_principles.js",
+        count: null,
+      },
+      cardiovascular_system: {
+        title: "Cardiovascular System",
+        source:
+          "/biochemistryuw/cardiovascular_system/cardiovascular_system.js",
+        count: null,
+      },
+      endocrine_diabetes_metabolism: {
+        title: "Endocrine / Diabetes / Metabolism",
+        source:
+          "/biochemistryuw/endocrine_diabetes_metabolism/endocrine_diabetes_metabolism.js",
+        count: null,
+      },
+      gastrointestinal_nutrition: {
+        title: "Gastrointestinal / Nutrition",
+        source:
+          "/biochemistryuw/gastrointestinal_nutrition/gastrointestinal_nutrition.js",
+        count: null,
+      },
+      genetics_general_principles: {
+        title: "Genetics: General Principles",
+        source:
+          "/biochemistryuw/genetics_general_principles/genetics_general_principles.js",
+        count: null,
+      },
+      hematology_oncology: {
+        title: "Hematology / Oncology",
+        source: "/biochemistryuw/hematology_oncology/hematology_oncology.js",
+        count: null,
+      },
+      infectious_diseases: {
+        title: "Infectious Diseases",
+        source: "/biochemistryuw/infectious_diseases/infectious_diseases.js",
+        count: null,
+      },
+      miscellaneous_multisystem: {
+        title: "Miscellaneous / Multisystem",
+        source:
+          "/biochemistryuw/miscellaneous_multisystem/miscellaneous_multisystem.js",
+        count: null,
+      },
+      nervous_system: {
+        title: "Nervous System",
+        source: "/biochemistryuw/nervous_system/nervous_system.js",
+        count: null,
+      },
+      poisoning_environmental_exposure: {
+        title: "Poisoning / Environmental Exposure",
+        source:
+          "/biochemistryuw/poisoning_environmental_exposure/poisoning_environmental_exposure.js",
+        count: null,
+      },
+      psychiatric_behavioral_substance_use_disorder: {
+        title: "Psychiatric / Behavioral / Substance Use Disorder",
+        source:
+          "/biochemistryuw/psychiatric_behavioral_substance_use_disorder/psychiatric_behavioral_substance_use_disorder.js",
+        count: null,
+      },
+      pulmonary_critical_care: {
+        title: "Pulmonary / Critical Care",
+        source:
+          "/biochemistryuw/pulmonary_critical_care/pulmonary_critical_care.js",
+        count: null,
+      },
+      renal_urinary_systems_electrolytes: {
+        title: "Renal / Urinary Systems / Electrolytes",
+        source:
+          "/biochemistryuw/renal_urinary_systems_electrolytes/renal_urinary_systems_electrolytes.js",
+        count: null,
+      },
+      rheumatology_orthopedics_sports: {
+        title: "Rheumatology / Orthopedics / Sports",
+        source:
+          "/biochemistryuw/rheumatology_orthopedics_sports/rheumatology_orthopedics_sports.js",
+        count: null,
+      },
     },
   },
 };
