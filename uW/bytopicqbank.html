@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>PulseGo — By Topic</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="/assets/js/preloader.js"></script>
+
+    <style>
+        :root {
+            --bg: #1e2a3a;
+            --card: #38424f;
+            --field: #4a5563;
+            --line: #4b5767;
+            --text: #f1f5f9;
+            --muted: #9aa7b8;
+            --blue: #1d4ed8;
+            --blue-2: #3b82f6;
+            --amber: #f59e0b;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+            padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #16202d;
+            border-bottom: 1px solid #263243;
+            padding: .75rem 1rem;
+            padding-top: calc(.75rem + env(safe-area-inset-top, 0px));
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .topbar h1 {
+            font-size: 1.05rem;
+            margin: 0;
+            font-weight: 800;
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.25rem 1rem;
+        }
+
+        .h {
+            font-size: .95rem;
+            font-weight: 800;
+            margin: 1.5rem 0 .7rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1rem 1.1rem;
+        }
+
+        .card-title {
+            font-weight: 800;
+            font-size: .95rem;
+            margin-bottom: .7rem;
+        }
+
+        /* Sources chips */
+        .sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .55rem;
+        }
+
+        .src-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .55rem .9rem;
+            border-radius: 99px;
+            border: 2px solid var(--line);
+            background: transparent;
+            color: var(--text);
+            font-weight: 700;
+            font-size: .88rem;
+            cursor: pointer;
+            user-select: none;
+            transition: .15s;
+        }
+
+        .src-chip:hover {
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .src-chip.on {
+            border-color: var(--chip-color, var(--blue-2));
+            background: color-mix(in srgb, var(--chip-color, var(--blue-2)) 22%, transparent);
+        }
+
+        .src-chip .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--chip-color, #64748b);
+        }
+
+        /* Modes */
+        .modes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: .75rem;
+        }
+
+        .mode {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            padding: .85rem 1rem;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            cursor: pointer;
+            user-select: none;
+            transition: .15s;
+        }
+
+        .mode:hover {
+            background: rgba(255, 255, 255, .04);
+        }
+
+        .mode input {
+            display: none;
+        }
+
+        .mode .dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 2px solid #7b8798;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .mode .lbl {
+            flex: 1;
+            font-size: .9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mode .n {
+            background: #556072;
+            border-radius: 99px;
+            padding: .12rem .55rem;
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        .mode.on {
+            border-color: var(--blue-2);
+            background: rgba(37, 99, 235, .18);
+        }
+
+        .mode.on .dot {
+            border-color: var(--blue-2);
+        }
+
+        .mode.on .dot::after {
+            content: "";
+            position: absolute;
+            inset: 2px;
+            border-radius: 50%;
+            background: var(--blue-2);
+        }
+
+        .mode.zero:not(.on) {
+            opacity: .55;
+        }
+
+        /* Topics panel */
+        .panel {
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-top: 1.25rem;
+        }
+
+        .panel-head {
+            background: var(--blue);
+            padding: .9rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+        }
+
+        .panel-head b {
+            font-size: 1rem;
+        }
+
+        .search {
+            padding: .6rem .8rem 0;
+        }
+
+        .field {
+            width: 100%;
+            background: var(--field);
+            border: 1px solid transparent;
+            color: var(--text);
+            border-radius: 10px;
+            padding: .7rem 1rem;
+            font-size: .92rem;
+            outline: none;
+        }
+
+        .field:focus {
+            border-color: var(--blue-2);
+        }
+
+        .list {
+            overflow-y: auto;
+            max-height: 420px;
+            padding: .5rem .5rem .6rem;
+            overscroll-behavior: contain;
+        }
+
+        .list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 99px;
+        }
+
+        .group {
+            font-size: .7rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: .9rem .7rem .25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            padding: .75rem .7rem;
+            border-radius: 10px;
+        }
+
+        .item:hover {
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .item .chk {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            cursor: pointer;
+        }
+
+        .item .tx {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .badge {
+            background: #556072;
+            border-radius: 99px;
+            padding: .12rem .55rem;
+            font-size: .75rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge.sk {
+            color: transparent;
+            width: 38px;
+            background: linear-gradient(90deg, #4c586a 25%, #607086 50%, #4c586a 75%);
+            background-size: 200% 100%;
+            animation: sk 1.1s infinite;
+        }
+
+        @keyframes sk {
+            to {
+                background-position: -200% 0;
+            }
+        }
+
+        .chk input {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #aab5c4;
+            border-radius: 4px;
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            margin: 0;
+        }
+
+        .chk input:checked {
+            background: var(--blue-2);
+            border-color: var(--blue-2);
+        }
+
+        .chk input:checked::after {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 0;
+            width: 5px;
+            height: 10px;
+            border: solid #fff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .chk input:indeterminate {
+            background: var(--blue-2);
+            border-color: var(--blue-2);
+        }
+
+        .chk input:indeterminate::after {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 6px;
+            width: 10px;
+            height: 2px;
+            background: #fff;
+        }
+
+        .empty {
+            padding: 1.8rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        /* Count + start bar */
+        .count-row {
+            display: flex;
+            gap: .6rem;
+            align-items: stretch;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .count-row .field {
+            flex: 1 1 140px;
+            font-weight: 800;
+            font-size: 1.05rem;
+        }
+
+        .preset {
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--text);
+            border-radius: 10px;
+            padding: 0 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            min-height: 46px;
+        }
+
+        .preset:hover {
+            background: rgba(255, 255, 255, .06);
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: .8rem;
+            margin-top: .5rem;
+        }
+
+        .startbar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 60;
+            background: #16202d;
+            border-top: 1px solid #263243;
+            padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom, 0px));
+        }
+
+        .startbar .in {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+        }
+
+        .sum {
+            flex: 1;
+            min-width: 0;
+            line-height: 1.25;
+        }
+
+        .sum b {
+            font-size: .92rem;
+            display: block;
+        }
+
+        .sum span {
+            font-size: .78rem;
+            color: var(--muted);
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--blue-2);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: .82rem;
+            padding: .4rem;
+        }
+
+        .btn-start {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: .98rem;
+            padding: .85rem 1.6rem;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+        }
+
+        .btn-start:hover:not(:disabled) {
+            background: #1d4ed8;
+        }
+
+        .btn-start:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 700px) {
+            .modes {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wrap {
+                padding: 1rem .75rem;
+            }
+
+            .startbar .in {
+                flex-wrap: wrap;
+            }
+
+            .sum {
+                flex-basis: 100%;
+            }
+
+            .btn-start {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <a class="icon-btn" href="./sessions.html" aria-label="Orqaga"><i class="bi bi-arrow-left"></i></a>
+        <h1>By Topic / Source</h1>
+    </div>
+
+    <div class="wrap">
+
+        <!-- Sources -->
+        <div class="h">Manba tanlang (bir nechtasini belgilash mumkin):</div>
+        <div class="card">
+            <div class="sources" id="sources"></div>
+        </div>
+
+        <!-- Modes -->
+        <div class="h">Savollar rejimi:</div>
+        <div class="modes" id="modes"></div>
+
+        <!-- Topics -->
+        <div class="panel">
+            <div class="panel-head">
+                <b>Mavzular</b>
+                <label class="chk"><input type="checkbox" id="allTopics"> Hammasini tanlash</label>
+            </div>
+            <div class="search">
+                <input class="field" id="topicSearch" placeholder="🔍 Mavzu qidirish…" autocomplete="off">
+            </div>
+            <div class="list" id="topicList"></div>
+        </div>
+
+        <!-- Count -->
+        <div class="h">Maksimal savollar soni:</div>
+        <div class="count-row">
+            <input type="number" class="field" id="numInput" min="1" value="20" inputmode="numeric">
+            <button class="preset" data-n="10">10</button>
+            <button class="preset" data-n="20">20</button>
+            <button class="preset" data-n="max">Maks</button>
+        </div>
+        <div class="hint" id="numHint"></div>
+    </div>
+
+    <div class="startbar">
+        <div class="in">
+            <div class="sum">
+                <b id="sum1">Mavzu tanlanmagan</b>
+                <span id="sum2"></span>
+            </div>
+            <button class="link-btn" id="clearBtn">Tozalash</button>
+            <button class="btn-start" id="startBtn" disabled>
+                <i class="bi bi-play-fill"></i> <span id="startLbl">Boshlash</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Load order is important -->
+    <script src="qbank_sources.js"></script>
+    <script src="globalqbank.js"></script>
+
+    <script>
+        /* ============================================================
+           bytopicqbank.js  (inline for simplicity)
+           ============================================================ */
+        const TEST_PAGE = "./teststart.html";
+        const MAXQ = QBank.config.MAX_QUESTIONS;
+        const SESSIONS_KEY = QBank.config.SESSIONS_KEY;
+        const SESSION_MODE_KEY = "pulsego_session_mode_v1";
+
+        const MODES = [
+            { id: "all", label: "Barchasi" },
+            { id: "unused", label: "Ishlatilmagan" },
+            { id: "mistakes", label: "Noto'g'ri" },
+            { id: "flagged", label: "Belgilangan" },
+            { id: "skipped", label: "O'tkazilgan" },
+            { id: "correct", label: "To'g'ri" },
+        ];
+
+        // state
+        const state = {
+            sources: new Set(),          // "brs", "bnb", ...
+            sourceTopics: new Set(),     // "brs::amino_acid_metabolism"
+            mode: "all",
+            count: MAXQ,
+            search: "",
+        };
+
+        // All questions loaded from every subject (we need them for source-topic filtering)
+        let allQuestions = [];
+        let modeCounts = {};
+
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+        /* ---------- Sources chips ---------- */
+        function renderSources() {
+            const html = Object.values(QBANK_SOURCES).map(s => `
+        <button type="button" class="src-chip ${state.sources.has(s.id) ? "on" : ""}"
+                data-src="${s.id}" style="--chip-color:${s.color}">
+          <span class="dot"></span>${esc(s.short)}
+        </button>
+      `).join("");
+            $("sources").innerHTML = html || `<div class="empty">Manbalar topilmadi</div>`;
+        }
+
+        /* ---------- Modes ---------- */
+        function renderModes() {
+            $("modes").innerHTML = MODES.map(m => `
+        <label class="mode" data-mode="${m.id}">
+          <input type="radio" name="qmode" value="${m.id}">
+          <span class="dot"></span>
+          <span class="lbl">${m.label}</span>
+          <span class="n" id="mc-${m.id}">0</span>
+        </label>
+      `).join("");
+        }
+
+        /* ---------- Topics list (grouped by selected sources) ---------- */
+        function getVisibleTopics() {
+            const q = state.search.trim().toLowerCase();
+            const result = [];
+
+            const sourcesToShow = state.sources.size
+                ? [...state.sources]
+                : Object.keys(QBANK_SOURCES); // if none selected → show all
+
+            sourcesToShow.forEach(srcId => {
+                const catalog = QBANK_TOPIC_CATALOG[srcId] || {};
+                const srcMeta = QBANK_SOURCES[srcId];
+                const topics = Object.entries(catalog)
+                    .filter(([tid, t]) => !q || t.title.toLowerCase().includes(q) || srcMeta.title.toLowerCase().includes(q))
+                    .map(([tid, t]) => ({
+                        key: `${srcId}::${tid}`,
+                        srcId,
+                        tid,
+                        title: t.title,
+                        srcTitle: srcMeta.title,
+                        color: srcMeta.color,
+                    }));
+                if (topics.length) {
+                    result.push({ srcId, srcTitle: srcMeta.title, color: srcMeta.color, topics });
+                }
+            });
+            return result;
+        }
+
+        function countForKey(key) {
+            // count how many loaded questions have this source-topic
+            const [src, tid] = key.split("::");
+            return allQuestions.filter(q => q.topics?.[src] === tid).length;
+        }
+
+        function renderTopics() {
+            const groups = getVisibleTopics();
+            if (!groups.length) {
+                $("topicList").innerHTML = `<div class="empty">
+          ${state.sources.size ? "Bu manbalarda mavzu yo'q" : "Avval manba tanlang yoki qidiruvni tozalang"}
+        </div>`;
+                return;
+            }
+
+            let html = "";
+            groups.forEach(g => {
+                html += `<div class="group">
+          <span style="color:${g.color}">${esc(g.srcTitle)}</span>
+          <label class="chk">
+            <input type="checkbox" data-gsrc="${g.srcId}"> hammasi
+          </label>
+        </div>`;
+
+                html += g.topics.map(t => {
+                    const n = countForKey(t.key);
+                    return `
+            <div class="item">
+              <label class="chk">
+                <input type="checkbox" data-key="${t.key}">
+                <span class="tx">${esc(t.title)}</span>
+              </label>
+              <span class="badge" id="tc-${t.key}">${n}</span>
+            </div>`;
+                }).join("");
+            });
+
+            $("topicList").innerHTML = html;
+            syncChecks();
+        }
+
+        /* ---------- Checkbox helpers ---------- */
+        function sourceKeys(srcId) {
+            const catalog = QBANK_TOPIC_CATALOG[srcId] || {};
+            return Object.keys(catalog).map(tid => `${srcId}::${tid}`);
+        }
+
+        function setKeys(keys, on) {
+            keys.forEach(k => on ? state.sourceTopics.add(k) : state.sourceTopics.delete(k));
+        }
+
+        function triState(el, keys) {
+            const n = keys.filter(k => state.sourceTopics.has(k)).length;
+            el.checked = keys.length > 0 && n === keys.length;
+            el.indeterminate = n > 0 && n < keys.length;
+        }
+
+        function syncChecks() {
+            document.querySelectorAll("[data-gsrc]").forEach(el => {
+                triState(el, sourceKeys(el.dataset.gsrc));
+            });
+            document.querySelectorAll("[data-key]").forEach(el => {
+                el.checked = state.sourceTopics.has(el.dataset.key);
+            });
+
+            // global "all topics"
+            const allVisible = getVisibleTopics().flatMap(g => g.topics.map(t => t.key));
+            triState($("allTopics"), allVisible);
+
+            updatePool();
+        }
+
+        /* ---------- Pool & counts ---------- */
+        function poolQuestions() {
+            if (!state.sourceTopics.size) return [];
+
+            return allQuestions.filter(q => {
+                return [...state.sourceTopics].some(key => {
+                    const [src, tid] = key.split("::");
+                    return q.topics?.[src] === tid;
+                });
+            });
+        }
+
+        function updatePool() {
+            const pool = poolQuestions();
+            modeCounts = QBank.filterCounts(pool);
+
+            MODES.forEach(m => {
+                const el = $("mc-" + m.id);
+                if (el) el.textContent = modeCounts[m.id] ?? 0;
+
+                const lab = document.querySelector(`.mode[data-mode="${m.id}"]`);
+                if (lab) {
+                    lab.classList.toggle("on", state.mode === m.id);
+                    lab.classList.toggle("zero", !(modeCounts[m.id] > 0));
+                    lab.querySelector("input").checked = state.mode === m.id;
+                }
+            });
+            updateCount();
+        }
+
+        const pool = () => modeCounts[state.mode] || 0;
+        const maxAllowed = () => Math.max(1, Math.min(MAXQ, pool()));
+
+        function updateCount(typing) {
+            state.count = Math.max(1, Math.min(state.count, maxAllowed()));
+            if (!typing) $("numInput").value = state.count;
+            $("numInput").max = maxAllowed();
+
+            $("numHint").textContent = pool() === 0
+                ? "Bu rejimda savol yo'q"
+                : `${pool()} ta savol mavjud · bir testda eng ko'pi bilan ${MAXQ} ta`;
+
+            const n = state.sourceTopics.size;
+            const ready = n > 0 && pool() > 0;
+            $("sum1").textContent = n ? `${n} ta mavzu tanlandi` : "Mavzu tanlanmagan";
+            $("sum2").textContent = n
+                ? `${pool()} ta savol mavjud · ${state.count} ta olinadi`
+                : "Manba va mavzularni belgilang";
+            $("startLbl").textContent = ready ? `Boshlash (${state.count})` : "Boshlash";
+            $("startBtn").disabled = !ready;
+            $("clearBtn").style.visibility = n ? "visible" : "hidden";
+        }
+
+        /* ---------- Events ---------- */
+        document.addEventListener("click", e => {
+            const chip = e.target.closest(".src-chip");
+            if (chip) {
+                const id = chip.dataset.src;
+                if (state.sources.has(id)) state.sources.delete(id);
+                else state.sources.add(id);
+                renderSources();
+                renderTopics();
+                return;
+            }
+        });
+
+        document.addEventListener("change", e => {
+            const el = e.target;
+
+            if (el.dataset.gsrc) {
+                setKeys(sourceKeys(el.dataset.gsrc), el.checked);
+                syncChecks();
+            } else if (el.dataset.key) {
+                setKeys([el.dataset.key], el.checked);
+                syncChecks();
+            } else if (el.id === "allTopics") {
+                const allVisible = getVisibleTopics().flatMap(g => g.topics.map(t => t.key));
+                setKeys(allVisible, el.checked);
+                syncChecks();
+            } else if (el.name === "qmode") {
+                state.mode = el.value;
+                updatePool();
+            }
+        });
+
+        $("numInput").addEventListener("input", () => {
+            const v = Number($("numInput").value);
+            if (v > 0) { state.count = v; updateCount(true); }
+        });
+        $("numInput").addEventListener("blur", () => updateCount(false));
+
+        document.querySelectorAll(".preset").forEach(b => {
+            b.addEventListener("click", () => {
+                state.count = b.dataset.n === "max" ? maxAllowed() : Number(b.dataset.n);
+                updateCount(false);
+            });
+        });
+
+        $("topicSearch").addEventListener("input", e => {
+            state.search = e.target.value;
+            renderTopics();
+        });
+
+        $("clearBtn").addEventListener("click", () => {
+            state.sourceTopics.clear();
+            state.sources.clear();
+            renderSources();
+            renderTopics();
+        });
+
+        /* ---------- Start test ---------- */
+        $("startBtn").addEventListener("click", () => {
+            if (!state.sourceTopics.size) return;
+
+            // We hand the selected source-topics to the test page
+            // The test page will later filter using the same logic
+            sessionStorage.setItem(QBank.config.PENDING_KEY, JSON.stringify({
+                // special flag so teststart knows this is a source-topic selection
+                bySourceTopics: true,
+                sourceTopics: [...state.sourceTopics],   // ["brs::urea_cycle", ...]
+                mode: state.mode,
+                count: Math.max(1, Math.min(MAXQ, state.count)),
+                name: null,
+                returnTo: location.pathname + location.search,
+            }));
+
+            try {
+                localStorage.setItem(SESSION_MODE_KEY, "study"); // or read a switch if you add one
+            } catch { }
+
+            window.location.href = TEST_PAGE +
+                (TEST_PAGE.includes("?") ? "&" : "?") +
+                "qbank=1&mode=study";
+        });
+
+        /* ---------- Load everything ---------- */
+        async function loadEverything() {
+            // Load every subject so we can count & filter by source-topics
+            const subjectIds = Object.keys(GLOBAL_QBANK);
+            for (const sid of subjectIds) {
+                await QBank.loadSubject(sid);
+            }
+
+            // Flatten all questions
+            allQuestions = [];
+            subjectIds.forEach(sid => {
+                const topics = GLOBAL_QBANK[sid]?.topics || {};
+                Object.keys(topics).forEach(tid => {
+                    const qs = QBank /* internal registry access is not public, so we re-load */;
+                });
+            });
+
+            // Better way: expose a helper or collect while loading
+            // For now we use a simple approach – loadTopic returns the array
+            allQuestions = [];
+            for (const sid of subjectIds) {
+                const topics = GLOBAL_QBANK[sid]?.topics || {};
+                for (const tid of Object.keys(topics)) {
+                    const qs = await QBank.loadTopic(sid, tid) || [];
+                    allQuestions.push(...qs);
+                }
+            }
+
+            // Deduplicate by hash
+            const seen = new Set();
+            allQuestions = allQuestions.filter(q => {
+                const h = QBank.qh(q);
+                if (seen.has(h)) return false;
+                seen.add(h);
+                return true;
+            });
+
+            renderTopics();
+            updatePool();
+        }
+
+        // Init
+        renderSources();
+        renderModes();
+        renderTopics();
+        loadEverything();
+    </script>
+</body>
+
+</html>

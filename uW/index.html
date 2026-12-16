@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>PulseGo - Qbank</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="/assets/js/preloader.js"></script>
+
     <style>
         :root {
             --bg: #1e2a3a;
@@ -18,6 +20,7 @@
             --blue-2: #3b82f6;
             --amber: #f59e0b;
             --radius: 14px;
+            --sidebar-w: 220px;
         }
 
         * {
@@ -42,17 +45,114 @@
             font-family: inherit;
         }
 
+        /* ========== LEFT SIDEBAR (desktop) ========== */
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .side {
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+            background: #16202d;
+            border-right: 1px solid #263243;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem 0.75rem;
+            z-index: 40;
+        }
+
+        .side-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.4rem 0.5rem 1.1rem;
+            border-bottom: 1px solid #263243;
+            margin-bottom: 0.9rem;
+        }
+
+        .side-brand i {
+            font-size: 1.35rem;
+            color: var(--blue-2);
+        }
+
+        .side-brand b {
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+
+        .side-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            flex: 1;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.75rem 0.85rem;
+            border-radius: 12px;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            transition: 0.15s;
+        }
+
+        .side-link i {
+            font-size: 1.15rem;
+            width: 1.3rem;
+            text-align: center;
+        }
+
+        .side-link:hover {
+            background: rgba(255, 255, 255, .06);
+            color: var(--text);
+        }
+
+        .side-link.active {
+            background: rgba(37, 99, 235, 0.22);
+            color: #fff;
+            box-shadow: inset 3px 0 0 var(--blue-2);
+        }
+
+        .side-foot {
+            padding-top: 0.75rem;
+            border-top: 1px solid #263243;
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        /* ========== MAIN COLUMN ========== */
+        .main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
         .topbar {
             position: sticky;
             top: 0;
             z-index: 50;
             background: #16202d;
             border-bottom: 1px solid #263243;
-            padding: .75rem 1rem;
-            padding-top: calc(.75rem + env(safe-area-inset-top, 0px));
+            padding: 0.75rem 1rem;
+            padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
             display: flex;
             align-items: center;
-            gap: .75rem;
+            gap: 0.75rem;
         }
 
         .topbar h1 {
@@ -75,6 +175,47 @@
             cursor: pointer;
         }
 
+        /* Mobile bottom nav (replaces left sidebar) */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 70;
+            background: #16202d;
+            border-top: 1px solid #263243;
+            padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+            justify-content: space-around;
+            gap: 0.25rem;
+        }
+
+        .bn-item {
+            flex: 1;
+            max-width: 5.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.15rem;
+            padding: 0.4rem 0.25rem;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 0.68rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .bn-item i {
+            font-size: 1.25rem;
+        }
+
+        .bn-item.active {
+            color: #93c5fd;
+            background: rgba(37, 99, 235, .18);
+        }
+
         .wrap {
             max-width: 1100px;
             margin: 0 auto;
@@ -82,15 +223,21 @@
         }
 
         .h {
-            font-size: .95rem;
+            font-size: 0.95rem;
             font-weight: 800;
-            margin: 1.5rem 0 .7rem;
+            margin: 1.5rem 0 0.7rem;
         }
 
         .card {
             background: var(--card);
             border-radius: var(--radius);
             padding: 1rem 1.1rem;
+        }
+
+        .card-title {
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-bottom: 0.7rem;
         }
 
         #resumeBox:empty {
@@ -100,12 +247,12 @@
         .resume {
             display: flex;
             align-items: center;
-            gap: .8rem;
-            background: rgba(245, 158, 11, .12);
-            border: 1px solid rgba(245, 158, 11, .5);
+            gap: 0.8rem;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.5);
             border-radius: var(--radius);
-            padding: .7rem .9rem;
-            margin-bottom: .6rem;
+            padding: 0.7rem 0.9rem;
+            margin-bottom: 0.6rem;
         }
 
         .resume i.big {
@@ -120,14 +267,14 @@
 
         .resume .t b {
             display: block;
-            font-size: .88rem;
+            font-size: 0.88rem;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .resume .t span {
-            font-size: .78rem;
+            font-size: 0.78rem;
             color: var(--muted);
         }
 
@@ -136,9 +283,9 @@
             color: #1a1203;
             font-weight: 800;
             text-decoration: none;
-            padding: .5rem .9rem;
+            padding: 0.5rem 0.9rem;
             border-radius: 10px;
-            font-size: .85rem;
+            font-size: 0.85rem;
             white-space: nowrap;
         }
 
@@ -148,26 +295,20 @@
             gap: 1rem;
         }
 
-        .card-title {
-            font-weight: 800;
-            font-size: .95rem;
-            margin-bottom: .7rem;
-        }
-
         .switch-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            padding: .45rem 0;
+            padding: 0.45rem 0;
             cursor: pointer;
-            font-size: .95rem;
+            font-size: 0.95rem;
         }
 
         .switch-row small {
             display: block;
             color: var(--muted);
-            font-size: .74rem;
+            font-size: 0.74rem;
         }
 
         .switch {
@@ -188,7 +329,7 @@
             inset: 0;
             background: #e5e7eb;
             border-radius: 99px;
-            transition: .2s;
+            transition: 0.2s;
         }
 
         .switch .sl::before {
@@ -200,7 +341,7 @@
             top: 3px;
             background: #fff;
             border-radius: 50%;
-            transition: .2s;
+            transition: 0.2s;
             box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
         }
 
@@ -218,8 +359,8 @@
             border: 1px solid transparent;
             color: var(--text);
             border-radius: 10px;
-            padding: .8rem 1rem;
-            font-size: .95rem;
+            padding: 0.8rem 1rem;
+            font-size: 0.95rem;
             outline: none;
         }
 
@@ -234,19 +375,19 @@
         .modes {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: .75rem;
+            gap: 0.75rem;
         }
 
         .mode {
             display: flex;
             align-items: center;
-            gap: .65rem;
-            padding: .85rem 1rem;
+            gap: 0.65rem;
+            padding: 0.85rem 1rem;
             border: 2px solid var(--line);
             border-radius: 12px;
             cursor: pointer;
             user-select: none;
-            transition: .15s;
+            transition: 0.15s;
             min-width: 0;
         }
 
@@ -269,7 +410,7 @@
 
         .mode .lbl {
             flex: 1;
-            font-size: .9rem;
+            font-size: 0.9rem;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -278,14 +419,14 @@
         .mode .n {
             background: #556072;
             border-radius: 99px;
-            padding: .12rem .55rem;
-            font-size: .75rem;
+            padding: 0.12rem 0.55rem;
+            font-size: 0.75rem;
             font-weight: 700;
         }
 
         .mode.on {
             border-color: var(--blue-2);
-            background: rgba(37, 99, 235, .18);
+            background: rgba(37, 99, 235, 0.18);
         }
 
         .mode.on .dot {
@@ -301,7 +442,7 @@
         }
 
         .mode.zero:not(.on) {
-            opacity: .55;
+            opacity: 0.55;
         }
 
         .panels {
@@ -322,11 +463,11 @@
 
         .panel-head {
             background: var(--blue);
-            padding: .9rem 1.1rem;
+            padding: 0.9rem 1.1rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: .75rem;
+            gap: 0.75rem;
             flex-wrap: wrap;
         }
 
@@ -337,9 +478,9 @@
         .chk {
             display: inline-flex;
             align-items: center;
-            gap: .6rem;
+            gap: 0.6rem;
             cursor: pointer;
-            font-size: .9rem;
+            font-size: 0.9rem;
             user-select: none;
         }
 
@@ -386,23 +527,23 @@
         }
 
         .chk input:disabled {
-            opacity: .35;
+            opacity: 0.35;
             cursor: not-allowed;
         }
 
         .search {
-            padding: .6rem .8rem 0;
+            padding: 0.6rem 0.8rem 0;
         }
 
         .search .field {
-            padding: .6rem .9rem;
-            font-size: .88rem;
+            padding: 0.6rem 0.9rem;
+            font-size: 0.88rem;
         }
 
         .list {
             overflow-y: auto;
             max-height: 360px;
-            padding: .5rem .5rem .6rem;
+            padding: 0.5rem 0.5rem 0.6rem;
             overscroll-behavior: contain;
         }
 
@@ -418,8 +559,8 @@
         .item {
             display: flex;
             align-items: center;
-            gap: .7rem;
-            padding: .8rem .7rem;
+            gap: 0.7rem;
+            padding: 0.8rem 0.7rem;
             border-radius: 10px;
         }
 
@@ -439,14 +580,14 @@
         }
 
         .item.off {
-            opacity: .45;
+            opacity: 0.45;
         }
 
         .badge {
             background: #556072;
             border-radius: 99px;
-            padding: .12rem .6rem;
-            font-size: .75rem;
+            padding: 0.12rem 0.6rem;
+            font-size: 0.75rem;
             font-weight: 700;
             white-space: nowrap;
         }
@@ -466,19 +607,19 @@
         }
 
         .group {
-            font-size: .7rem;
+            font-size: 0.7rem;
             font-weight: 800;
-            letter-spacing: .08em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--muted);
-            padding: .8rem .7rem .2rem;
+            padding: 0.8rem 0.7rem 0.2rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
         .group .chk {
-            font-size: .74rem;
+            font-size: 0.74rem;
             text-transform: none;
             letter-spacing: 0;
             font-weight: 600;
@@ -489,12 +630,51 @@
             padding: 1.5rem;
             text-align: center;
             color: var(--muted);
-            font-size: .9rem;
+            font-size: 0.9rem;
+        }
+
+        /* Sources chips (By Topics view) */
+        .sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .src-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 0.9rem;
+            border-radius: 99px;
+            border: 2px solid var(--line);
+            background: transparent;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            user-select: none;
+            transition: 0.15s;
+        }
+
+        .src-chip:hover {
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .src-chip.on {
+            border-color: var(--chip-color, var(--blue-2));
+            background: color-mix(in srgb, var(--chip-color, var(--blue-2)) 22%, transparent);
+        }
+
+        .src-chip .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--chip-color, #64748b);
         }
 
         .count-row {
             display: flex;
-            gap: .6rem;
+            gap: 0.6rem;
             align-items: stretch;
             flex-wrap: wrap;
         }
@@ -522,8 +702,8 @@
 
         .hint {
             color: var(--muted);
-            font-size: .8rem;
-            margin-top: .5rem;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
         }
 
         .startbar {
@@ -534,7 +714,18 @@
             z-index: 60;
             background: #16202d;
             border-top: 1px solid #263243;
-            padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom, 0px));
+            padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+        }
+
+        /* When bottom-nav is visible, push startbar above it */
+        @media (max-width: 900px) {
+            .startbar {
+                bottom: 58px;
+            }
+
+            body {
+                padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px));
+            }
         }
 
         .startbar .in {
@@ -542,7 +733,7 @@
             margin: 0 auto;
             display: flex;
             align-items: center;
-            gap: .9rem;
+            gap: 0.9rem;
         }
 
         .sum {
@@ -552,12 +743,12 @@
         }
 
         .sum b {
-            font-size: .92rem;
+            font-size: 0.92rem;
             display: block;
         }
 
         .sum span {
-            font-size: .78rem;
+            font-size: 0.78rem;
             color: var(--muted);
         }
 
@@ -567,8 +758,8 @@
             color: var(--blue-2);
             font-weight: 700;
             cursor: pointer;
-            font-size: .82rem;
-            padding: .4rem;
+            font-size: 0.82rem;
+            padding: 0.4rem;
         }
 
         .btn-start {
@@ -577,13 +768,13 @@
             border: none;
             border-radius: 12px;
             font-weight: 800;
-            font-size: .98rem;
-            padding: .85rem 1.6rem;
+            font-size: 0.98rem;
+            padding: 0.85rem 1.6rem;
             cursor: pointer;
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
-            gap: .4rem;
+            gap: 0.4rem;
         }
 
         .btn-start:hover:not(:disabled) {
@@ -591,11 +782,27 @@
         }
 
         .btn-start:disabled {
-            opacity: .4;
+            opacity: 0.4;
             cursor: not-allowed;
         }
 
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
         @media (max-width: 900px) {
+            .side {
+                display: none;
+            }
+
+            .bottom-nav {
+                display: flex;
+            }
+
             .modes {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -615,20 +822,20 @@
 
         @media (max-width: 480px) {
             .wrap {
-                padding: 1rem .75rem;
+                padding: 1rem 0.75rem;
             }
 
             .modes {
-                gap: .5rem;
+                gap: 0.5rem;
             }
 
             .mode {
-                padding: .75rem .7rem;
-                gap: .5rem;
+                padding: 0.75rem 0.7rem;
+                gap: 0.5rem;
             }
 
             .mode .lbl {
-                font-size: .82rem;
+                font-size: 0.82rem;
             }
 
             .startbar .in {
@@ -653,69 +860,131 @@
 
 <body>
 
-    <div class="topbar">
-        <a class="icon-btn" href="./sessions.html" aria-label="Orqaga"><i class="bi bi-arrow-left"></i></a>
-        <h1></i> Question Bank</h1>
+    <div class="app">
+        <!-- LEFT SIDEBAR (PC) -->
+        <aside class="side">
+            <div class="side-brand">
+                <i class="bi bi-journal-medical"></i>
+                <b>Question Bank</b>
+            </div>
+            <nav class="side-nav">
+                <button type="button" class="side-link active" data-view="main">
+                    <i class="bi bi-grid-3x3-gap-fill"></i> Main
+                </button>
+                <button type="button" class="side-link" data-view="topics">
+                    <i class="bi bi-bookmarks-fill"></i> By Topics
+                </button>
+                <a class="side-link" href="./sessions.html">
+                    <i class="bi bi-clock-history"></i> Sessiyalar
+                </a>
+            </nav>
+            <div class="side-foot">PulseGo · QBank</div>
+        </aside>
+
+        <div class="main">
+            <div class="topbar">
+                <a class="icon-btn" href="./sessions.html" aria-label="Orqaga"><i class="bi bi-arrow-left"></i></a>
+                <h1 id="pageTitle">Question Bank</h1>
+            </div>
+
+            <div class="wrap">
+                <div id="resumeBox"></div>
+
+                <!-- shared: mode + name -->
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">Test rejimi:</div>
+                        <label class="switch-row">
+                            <span>O'rganish rejimi <small>Izohlar ko'rsatiladi, vaqt cheklovi yo'q</small></span>
+                            <span class="switch"><input type="checkbox" id="swStudy" checked><span
+                                    class="sl"></span></span>
+                        </label>
+                        <label class="switch-row">
+                            <span>Vaqt bilan <small>Imtihon rejimi, taymer ishlaydi</small></span>
+                            <span class="switch"><input type="checkbox" id="swTimed"><span class="sl"></span></span>
+                        </label>
+                        <label class="switch-row">
+                            <span>O‘zbek tilida <small>Tarjimasi bor savollar o‘zbekcha ko‘rsatiladi</small></span>
+                            <span class="switch"><input type="checkbox" id="swUz"><span class="sl"></span></span>
+                        </label>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Test nomi — ixtiyoriy:</div>
+                        <input class="field" id="testName" maxlength="60" placeholder="Nomsiz" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="h">Savollar rejimi:</div>
+                <div class="modes" id="modes"></div>
+
+                <!-- ========== VIEW: MAIN (subjects / topics) ========== -->
+                <div class="view active" id="view-main">
+                    <div class="panels">
+                        <div class="panel">
+                            <div class="panel-head">
+                                <b>Fanlar</b>
+                                <label class="chk"><input type="checkbox" id="allSubjects"> Hammasini tanlash</label>
+                            </div>
+                            <div class="list" id="subjectList"></div>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-head">
+                                <b>Mavzular</b>
+                                <label class="chk"><input type="checkbox" id="allTopics"> Hammasini tanlash</label>
+                            </div>
+                            <div class="search">
+                                <input class="field" id="topicSearch" placeholder="🔍 Mavzu qidirish…"
+                                    autocomplete="off">
+                            </div>
+                            <div class="list" id="topicList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== VIEW: BY TOPICS (sources) ========== -->
+                <div class="view" id="view-topics">
+                    <div class="h">Manba tanlang (bir nechtasini belgilash mumkin):</div>
+                    <div class="card">
+                        <div class="sources" id="sources"></div>
+                    </div>
+
+                    <div class="panel" style="margin-top:1.25rem">
+                        <div class="panel-head">
+                            <b>Mavzular (manba bo‘yicha)</b>
+                            <label class="chk"><input type="checkbox" id="allSrcTopics"> Hammasini tanlash</label>
+                        </div>
+                        <div class="search">
+                            <input class="field" id="srcTopicSearch" placeholder="🔍 Mavzu qidirish…"
+                                autocomplete="off">
+                        </div>
+                        <div class="list" id="srcTopicList"></div>
+                    </div>
+                </div>
+
+                <div class="h">Maksimal savollar soni:</div>
+                <div class="count-row">
+                    <input type="number" class="field" id="numInput" min="1" value="20" inputmode="numeric">
+                    <button class="preset" data-n="10">10</button>
+                    <button class="preset" data-n="20">20</button>
+                    <button class="preset" data-n="max">Maks</button>
+                </div>
+                <div class="hint" id="numHint"></div>
+            </div>
+        </div>
     </div>
 
-    <div class="wrap">
-
-        <div id="resumeBox"></div>
-
-        <div class="grid-2">
-            <div class="card">
-                <div class="card-title">Test rejimi:</div>
-                <label class="switch-row">
-                    <span>O'rganish rejimi <small>Izohlar ko'rsatiladi, vaqt cheklovi yo'q</small></span>
-                    <span class="switch"><input type="checkbox" id="swStudy" checked><span class="sl"></span></span>
-                </label>
-                <label class="switch-row">
-                    <span>Vaqt bilan <small>Imtihon rejimi, taymer ishlaydi</small></span>
-                    <span class="switch"><input type="checkbox" id="swTimed"><span class="sl"></span></span>
-                </label>
-                <label class="switch-row">
-                    <span>O‘zbek tilida <small>Tarjimasi bor savollar o‘zbekcha ko‘rsatiladi</small></span>
-                    <span class="switch"><input type="checkbox" id="swUz"><span class="sl"></span></span>
-                </label>
-            </div>
-            <div class="card">
-                <div class="card-title">Test nomi — ixtiyoriy:</div>
-                <input class="field" id="testName" maxlength="60" placeholder="Nomsiz" autocomplete="off">
-            </div>
-        </div>
-
-        <div class="h">Savollar rejimi:</div>
-        <div class="modes" id="modes"></div>
-
-        <div class="panels">
-            <div class="panel">
-                <div class="panel-head">
-                    <b>Fanlar</b>
-                    <label class="chk"><input type="checkbox" id="allSubjects"> Hammasini tanlash</label>
-                </div>
-                <div class="list" id="subjectList"></div>
-            </div>
-            <div class="panel">
-                <div class="panel-head">
-                    <b>Mavzular</b>
-                    <label class="chk"><input type="checkbox" id="allTopics"> Hammasini tanlash</label>
-                </div>
-                <div class="search"><input class="field" id="topicSearch" placeholder="🔍 Mavzu qidirish…"
-                        autocomplete="off">
-                </div>
-                <div class="list" id="topicList"></div>
-            </div>
-        </div>
-
-        <div class="h">Maksimal savollar soni:</div>
-        <div class="count-row">
-            <input type="number" class="field" id="numInput" min="1" value="20" inputmode="numeric">
-            <button class="preset" data-n="10">10</button>
-            <button class="preset" data-n="20">20</button>
-            <button class="preset" data-n="max">Maks</button>
-        </div>
-        <div class="hint" id="numHint"></div>
-    </div>
+    <!-- Mobile bottom nav -->
+    <nav class="bottom-nav">
+        <button type="button" class="bn-item active" data-view="main">
+            <i class="bi bi-grid-3x3-gap-fill"></i><span>Main</span>
+        </button>
+        <button type="button" class="bn-item" data-view="topics">
+            <i class="bi bi-bookmarks-fill"></i><span>By Topics</span>
+        </button>
+        <a class="bn-item" href="./sessions.html" style="text-decoration:none">
+            <i class="bi bi-clock-history"></i><span>Sessiyalar</span>
+        </a>
+    </nav>
 
     <div class="startbar">
         <div class="in">
@@ -724,15 +993,16 @@
                 <span id="sum2"></span>
             </div>
             <button class="link-btn" id="clearBtn">Tozalash</button>
-            <button class="btn-start" id="startBtn" disabled><i class="bi bi-play-fill"></i> <span
-                    id="startLbl">Boshlash</span></button>
+            <button class="btn-start" id="startBtn" disabled>
+                <i class="bi bi-play-fill"></i> <span id="startLbl">Boshlash</span>
+            </button>
         </div>
     </div>
 
+    <script src="qbank_sources.js"></script>
     <script src="globalqbank.js"></script>
     <script>
-        /* ⚠️ HTML page that loads testcases.js (NOT the .js file) */
-        const TEST_PAGE = "./teststart.html"; // ← change to your real test HTML path
+        const TEST_PAGE = "./teststart.html";
         const MAXQ = QBank.config.MAX_QUESTIONS;
         const SESSIONS_KEY = QBank.config.SESSIONS_KEY;
         const SESSION_MODE_KEY = "pulsego_session_mode_v1";
@@ -746,33 +1016,68 @@
             { id: "correct", label: "To'g'ri" },
         ];
 
-        const SUBJECTS = Object.entries(GLOBAL_QBANK).map(([id, s]) => ({
-            id, title: s.title,
-            topics: Object.entries(s.topics || {}).map(([tid, t]) => ({ key: id + "::" + tid, sid: id, tid, title: t.title, hint: t.count })),
-        }));
-        const ALL_KEYS = SUBJECTS.flatMap((s) => s.topics.map((t) => t.key));
+        /* ---------- state ---------- */
+        let currentView = "main"; // "main" | "topics"
 
+        // Main view state (unchanged logic)
         const state = { topics: new Set(), mode: "all", count: MAXQ, search: "" };
         const loaded = {};
         let modeCounts = {};
+
+        // By Topics view state
+        const srcState = {
+            sources: new Set(),
+            sourceTopics: new Set(), // "brs::urea_cycle"
+            search: "",
+        };
+        let allQuestions = []; // flattened bank for source-topic counts
+
         const $ = (id) => document.getElementById(id);
         const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-        function renderModes() {
-            $("modes").innerHTML = MODES.map((m) => `
-        <label class="mode" data-mode="${m.id}">
-          <input type="radio" name="qmode" value="${m.id}">
-          <span class="dot"></span><span class="lbl">${m.label}</span><span class="n" id="mc-${m.id}">0</span>
-        </label>`).join("");
+        const SUBJECTS = Object.entries(GLOBAL_QBANK).map(([id, s]) => ({
+            id, title: s.title,
+            topics: Object.entries(s.topics || {}).map(([tid, t]) => ({
+                key: id + "::" + tid, sid: id, tid, title: t.title, hint: t.count
+            })),
+        }));
+        const ALL_KEYS = SUBJECTS.flatMap((s) => s.topics.map((t) => t.key));
+
+        /* ---------- view switch ---------- */
+        function setView(view) {
+            currentView = view === "topics" ? "topics" : "main";
+            document.querySelectorAll(".view").forEach((el) => {
+                el.classList.toggle("active", el.id === "view-" + currentView);
+            });
+            document.querySelectorAll(".side-link[data-view], .bn-item[data-view]").forEach((el) => {
+                el.classList.toggle("active", el.dataset.view === currentView);
+            });
+            $("pageTitle").textContent = currentView === "topics" ? "By Topics" : "Question Bank";
+            updatePool();
         }
 
+        document.querySelectorAll(".side-link[data-view], .bn-item[data-view]").forEach((el) => {
+            el.addEventListener("click", () => setView(el.dataset.view));
+        });
+
+        /* ---------- modes UI ---------- */
+        function renderModes() {
+            $("modes").innerHTML = MODES.map((m) => `
+      <label class="mode" data-mode="${m.id}">
+        <input type="radio" name="qmode" value="${m.id}">
+        <span class="dot"></span><span class="lbl">${m.label}</span>
+        <span class="n" id="mc-${m.id}">0</span>
+      </label>`).join("");
+        }
+
+        /* ========== MAIN VIEW (original) ========== */
         function renderSubjects() {
             $("subjectList").innerHTML = SUBJECTS.map((s) => `
-        <div class="item ${s.topics.length ? "" : "off"}">
-          <label class="chk"><input type="checkbox" data-sid="${s.id}" ${s.topics.length ? "" : "disabled"}>
-            <span class="tx">${esc(s.title)}</span></label>
-          <span class="badge ${s.topics.length ? "sk" : ""}" id="sc-${s.id}">${s.topics.length ? "0" : "0"}</span>
-        </div>`).join("") || `<div class="empty">Fanlar yo'q</div>`;
+      <div class="item ${s.topics.length ? "" : "off"}">
+        <label class="chk"><input type="checkbox" data-sid="${s.id}" ${s.topics.length ? "" : "disabled"}>
+          <span class="tx">${esc(s.title)}</span></label>
+        <span class="badge ${s.topics.length ? "sk" : ""}" id="sc-${s.id}">0</span>
+      </div>`).join("") || `<div class="empty">Fanlar yo'q</div>`;
         }
 
         function badgeFor(t) {
@@ -786,49 +1091,156 @@
             const q = state.search.trim().toLowerCase();
             let html = "";
             SUBJECTS.forEach((s) => {
-                const vis = s.topics.filter((t) => !q || t.title.toLowerCase().includes(q) || s.title.toLowerCase().includes(q));
+                const vis = s.topics.filter((t) =>
+                    !q || t.title.toLowerCase().includes(q) || s.title.toLowerCase().includes(q)
+                );
                 if (!vis.length) return;
                 html += `<div class="group"><span>${esc(s.title)}</span>
-          <label class="chk"><input type="checkbox" data-gsid="${s.id}"> hammasi</label></div>`;
+        <label class="chk"><input type="checkbox" data-gsid="${s.id}"> hammasi</label></div>`;
                 html += vis.map((t) => `
-          <div class="item">
-            <label class="chk"><input type="checkbox" data-key="${t.key}"><span class="tx">${esc(t.title)}</span></label>
-            ${badgeFor(t)}
-          </div>`).join("");
+        <div class="item">
+          <label class="chk"><input type="checkbox" data-key="${t.key}"><span class="tx">${esc(t.title)}</span></label>
+          ${badgeFor(t)}
+        </div>`).join("");
             });
             $("topicList").innerHTML = html || `<div class="empty">${ALL_KEYS.length ? "Hech narsa topilmadi" : "Mavzular hali qo'shilmagan"}</div>`;
             syncChecks();
         }
 
-        function subjectKeys(sid) { return SUBJECTS.find((s) => s.id === sid)?.topics.map((t) => t.key) || []; }
-        function setKeys(keys, on) { keys.forEach((k) => (on ? state.topics.add(k) : state.topics.delete(k))); }
+        function subjectKeys(sid) {
+            return SUBJECTS.find((s) => s.id === sid)?.topics.map((t) => t.key) || [];
+        }
+        function setKeys(keys, on) {
+            keys.forEach((k) => (on ? state.topics.add(k) : state.topics.delete(k)));
+        }
         function triState(el, keys) {
+            if (!el) return;
             const n = keys.filter((k) => state.topics.has(k)).length;
             el.checked = keys.length > 0 && n === keys.length;
             el.indeterminate = n > 0 && n < keys.length;
         }
-
         function syncChecks() {
             document.querySelectorAll("[data-sid]").forEach((el) => triState(el, subjectKeys(el.dataset.sid)));
             document.querySelectorAll("[data-gsid]").forEach((el) => triState(el, subjectKeys(el.dataset.gsid)));
-            document.querySelectorAll("[data-key]").forEach((el) => { el.checked = state.topics.has(el.dataset.key); });
+            document.querySelectorAll("[data-key]").forEach((el) => {
+                el.checked = state.topics.has(el.dataset.key);
+            });
             triState($("allSubjects"), ALL_KEYS);
             triState($("allTopics"), ALL_KEYS);
-            updatePool();
+            if (currentView === "main") updatePool();
         }
 
-        document.addEventListener("change", (e) => {
-            const el = e.target;
-            if (el.dataset.sid) setKeys(subjectKeys(el.dataset.sid), el.checked);
-            else if (el.dataset.gsid) setKeys(subjectKeys(el.dataset.gsid), el.checked);
-            else if (el.dataset.key) setKeys([el.dataset.key], el.checked);
-            else if (el.id === "allSubjects" || el.id === "allTopics") setKeys(ALL_KEYS, el.checked);
-            else if (el.name === "qmode") { state.mode = el.value; updatePool(); return; }
-            else return;
-            syncChecks();
-        });
+        /* ========== BY TOPICS VIEW ========== */
+        function renderSources() {
+            const srcs = window.QBANK_SOURCES || {};
+            $("sources").innerHTML = Object.values(srcs).map((s) => `
+      <button type="button" class="src-chip ${srcState.sources.has(s.id) ? "on" : ""}"
+              data-src="${s.id}" style="--chip-color:${s.color}">
+        <span class="dot"></span>${esc(s.short || s.title)}
+      </button>
+    `).join("") || `<div class="empty">Manbalar yo'q (qbank_sources.js)</div>`;
+        }
 
+        function countForKey(key) {
+            const [src, tid] = key.split("::");
+            return allQuestions.filter((q) => q.topics?.[src] === tid).length;
+        }
+
+        function getVisibleSrcTopics() {
+            const q = srcState.search.trim().toLowerCase();
+            const catalog = window.QBANK_TOPIC_CATALOG || {};
+            const srcs = window.QBANK_SOURCES || {};
+            const sourcesToShow = srcState.sources.size
+                ? [...srcState.sources]
+                : Object.keys(srcs);
+
+            const groups = [];
+            sourcesToShow.forEach((srcId) => {
+                const cat = catalog[srcId] || {};
+                const meta = srcs[srcId];
+                if (!meta) return;
+                const topics = Object.entries(cat)
+                    .filter(([tid, t]) =>
+                        !q || t.title.toLowerCase().includes(q) || meta.title.toLowerCase().includes(q)
+                    )
+                    .map(([tid, t]) => ({
+                        key: `${srcId}::${tid}`,
+                        srcId, tid,
+                        title: t.title,
+                        color: meta.color,
+                    }));
+                if (topics.length) {
+                    groups.push({ srcId, srcTitle: meta.title, color: meta.color, topics });
+                }
+            });
+            return groups;
+        }
+
+        function renderSrcTopics() {
+            const groups = getVisibleSrcTopics();
+            if (!groups.length) {
+                $("srcTopicList").innerHTML = `<div class="empty">
+        ${srcState.sources.size ? "Bu manbalarda mavzu yo'q" : "Manba tanlang yoki qidiruvni tozalang"}
+      </div>`;
+                return;
+            }
+            let html = "";
+            groups.forEach((g) => {
+                html += `<div class="group">
+        <span style="color:${g.color}">${esc(g.srcTitle)}</span>
+        <label class="chk"><input type="checkbox" data-gsrc="${g.srcId}"> hammasi</label>
+      </div>`;
+                html += g.topics.map((t) => `
+        <div class="item">
+          <label class="chk">
+            <input type="checkbox" data-skey="${t.key}">
+            <span class="tx">${esc(t.title)}</span>
+          </label>
+          <span class="badge">${countForKey(t.key)}</span>
+        </div>`).join("");
+            });
+            $("srcTopicList").innerHTML = html;
+            syncSrcChecks();
+        }
+
+        function sourceTopicKeys(srcId) {
+            const cat = (window.QBANK_TOPIC_CATALOG || {})[srcId] || {};
+            return Object.keys(cat).map((tid) => `${srcId}::${tid}`);
+        }
+        function setSrcKeys(keys, on) {
+            keys.forEach((k) => on ? srcState.sourceTopics.add(k) : srcState.sourceTopics.delete(k));
+        }
+        function triSrc(el, keys) {
+            if (!el) return;
+            const n = keys.filter((k) => srcState.sourceTopics.has(k)).length;
+            el.checked = keys.length > 0 && n === keys.length;
+            el.indeterminate = n > 0 && n < keys.length;
+        }
+        function syncSrcChecks() {
+            document.querySelectorAll("[data-gsrc]").forEach((el) => {
+                triSrc(el, sourceTopicKeys(el.dataset.gsrc));
+            });
+            document.querySelectorAll("[data-skey]").forEach((el) => {
+                el.checked = srcState.sourceTopics.has(el.dataset.skey);
+            });
+            const allVisible = getVisibleSrcTopics().flatMap((g) => g.topics.map((t) => t.key));
+            triSrc($("allSrcTopics"), allVisible);
+            if (currentView === "topics") updatePool();
+        }
+
+        /* ---------- pool / counts (depends on current view) ---------- */
         function poolQuestions() {
+            if (currentView === "topics") {
+                if (!srcState.sourceTopics.size) return [];
+                return allQuestions.filter((q) => {
+                    if (!q.topics || typeof q.topics !== "object") return false;
+                    return [...srcState.sourceTopics].some((key) => {
+                        const [src, tid] = key.split("::");
+                        return q.topics[src] === tid;
+                    });
+                });
+            }
+            // main view
             const keys = state.topics.size ? [...state.topics] : ALL_KEYS;
             const seen = new Set(), out = [];
             keys.forEach((k) => (loaded[k] || []).forEach((q) => {
@@ -841,8 +1253,10 @@
         function updatePool() {
             modeCounts = QBank.filterCounts(poolQuestions());
             MODES.forEach((m) => {
-                $("mc-" + m.id).textContent = modeCounts[m.id] ?? 0;
+                const el = $("mc-" + m.id);
+                if (el) el.textContent = modeCounts[m.id] ?? 0;
                 const lab = document.querySelector(`.mode[data-mode="${m.id}"]`);
+                if (!lab) return;
                 lab.classList.toggle("on", state.mode === m.id);
                 lab.classList.toggle("zero", !(modeCounts[m.id] > 0));
                 lab.querySelector("input").checked = state.mode === m.id;
@@ -857,17 +1271,60 @@
             state.count = Math.max(1, Math.min(state.count, maxAllowed()));
             if (!typing) $("numInput").value = state.count;
             $("numInput").max = maxAllowed();
-            $("numHint").textContent = pool() === 0 ? "Bu rejimda savol yo'q"
+            $("numHint").textContent = pool() === 0
+                ? "Bu rejimda savol yo'q"
                 : `${pool()} ta savol mavjud · bir testda eng ko'pi bilan ${MAXQ} ta`;
 
-            const n = state.topics.size;
-            const ready = n > 0 && pool() > 0;
-            $("sum1").textContent = n ? `${n} ta mavzu tanlandi` : "Mavzu tanlanmagan";
-            $("sum2").textContent = n ? `${pool()} ta savol mavjud · ${state.count} ta olinadi` : "Fan yoki mavzularni belgilang";
+            let n, ready, label;
+            if (currentView === "topics") {
+                n = srcState.sourceTopics.size;
+                ready = n > 0 && pool() > 0;
+                label = n ? `${n} ta mavzu tanlandi` : "Mavzu tanlanmagan";
+            } else {
+                n = state.topics.size;
+                ready = n > 0 && pool() > 0;
+                label = n ? `${n} ta mavzu tanlandi` : "Mavzu tanlanmagan";
+            }
+            $("sum1").textContent = label;
+            $("sum2").textContent = n
+                ? `${pool()} ta savol mavjud · ${state.count} ta olinadi`
+                : (currentView === "topics" ? "Manba va mavzularni belgilang" : "Fan yoki mavzularni belgilang");
             $("startLbl").textContent = ready ? `Boshlash (${state.count})` : "Boshlash";
             $("startBtn").disabled = !ready;
             $("clearBtn").style.visibility = n ? "visible" : "hidden";
         }
+
+        /* ---------- events ---------- */
+        document.addEventListener("change", (e) => {
+            const el = e.target;
+            // main
+            if (el.dataset.sid) setKeys(subjectKeys(el.dataset.sid), el.checked);
+            else if (el.dataset.gsid) setKeys(subjectKeys(el.dataset.gsid), el.checked);
+            else if (el.dataset.key) setKeys([el.dataset.key], el.checked);
+            else if (el.id === "allSubjects" || el.id === "allTopics") setKeys(ALL_KEYS, el.checked);
+            // by topics
+            else if (el.dataset.gsrc) setSrcKeys(sourceTopicKeys(el.dataset.gsrc), el.checked);
+            else if (el.dataset.skey) setSrcKeys([el.dataset.skey], el.checked);
+            else if (el.id === "allSrcTopics") {
+                const allVisible = getVisibleSrcTopics().flatMap((g) => g.topics.map((t) => t.key));
+                setSrcKeys(allVisible, el.checked);
+            }
+            else if (el.name === "qmode") { state.mode = el.value; updatePool(); return; }
+            else return;
+
+            if (currentView === "topics") syncSrcChecks();
+            else syncChecks();
+        });
+
+        document.addEventListener("click", (e) => {
+            const chip = e.target.closest(".src-chip");
+            if (!chip) return;
+            const id = chip.dataset.src;
+            if (srcState.sources.has(id)) srcState.sources.delete(id);
+            else srcState.sources.add(id);
+            renderSources();
+            renderSrcTopics();
+        });
 
         $("numInput").addEventListener("input", () => {
             const v = Number($("numInput").value);
@@ -878,14 +1335,35 @@
             state.count = b.dataset.n === "max" ? maxAllowed() : Number(b.dataset.n);
             updateCount(false);
         }));
-        $("topicSearch").addEventListener("input", (e) => { state.search = e.target.value; renderTopics(); });
-        $("clearBtn").addEventListener("click", () => { state.topics.clear(); syncChecks(); });
+        $("topicSearch").addEventListener("input", (e) => {
+            state.search = e.target.value; renderTopics();
+        });
+        $("srcTopicSearch")?.addEventListener("input", (e) => {
+            srcState.search = e.target.value; renderSrcTopics();
+        });
+        $("clearBtn").addEventListener("click", () => {
+            if (currentView === "topics") {
+                srcState.sourceTopics.clear();
+                srcState.sources.clear();
+                renderSources();
+                renderSrcTopics();
+            } else {
+                state.topics.clear();
+                syncChecks();
+            }
+        });
 
-        /* study / timed — mutually exclusive, one always on */
         const swStudy = $("swStudy"), swTimed = $("swTimed");
-        swStudy.addEventListener("change", () => { swTimed.checked = !swStudy.checked; if (!swStudy.checked && !swTimed.checked) swStudy.checked = true; });
-        swTimed.addEventListener("change", () => { swStudy.checked = !swTimed.checked; if (!swStudy.checked && !swTimed.checked) swStudy.checked = true; });
+        swStudy.addEventListener("change", () => {
+            swTimed.checked = !swStudy.checked;
+            if (!swStudy.checked && !swTimed.checked) swStudy.checked = true;
+        });
+        swTimed.addEventListener("change", () => {
+            swStudy.checked = !swTimed.checked;
+            if (!swStudy.checked && !swTimed.checked) swStudy.checked = true;
+        });
 
+        /* ---------- load ---------- */
         async function loadAll() {
             for (const s of SUBJECTS) {
                 for (const t of s.topics) {
@@ -897,12 +1375,24 @@
                     updatePool();
                 }
             }
+            // flatten for by-topics counts
+            const seen = new Set();
+            allQuestions = [];
+            Object.values(loaded).forEach((arr) => {
+                arr.forEach((q) => {
+                    const h = QBank.qh(q);
+                    if (seen.has(h)) return;
+                    seen.add(h);
+                    allQuestions.push(q);
+                });
+            });
+            renderSrcTopics();
         }
         function updateSubjectBadge(s) {
             const b = $("sc-" + s.id);
             if (!b || !s.topics.every((t) => loaded[t.key])) return;
             b.className = "badge";
-            b.textContent = s.topics.reduce((a, t) => a + loaded[t.key].length, 0);
+            b.textContent = s.topics.reduce((a, t) => a + (loaded[t.key]?.length || 0), 0);
         }
 
         function buildItems() {
@@ -918,16 +1408,33 @@
         }
 
         $("startBtn").addEventListener("click", () => {
-            const items = buildItems();
-            if (!items.length) return;
             const timed = swTimed.checked;
             const name = $("testName").value.trim();
-            sessionStorage.setItem(QBank.config.PENDING_KEY, JSON.stringify({
-                items, mode: state.mode, count: Math.max(1, Math.min(MAXQ, state.count)), name: name || null,
-                returnTo: location.pathname + location.search,
-            }));
+            const mode = state.mode;
+            const count = Math.max(1, Math.min(MAXQ, state.count));
+            const returnTo = location.pathname + location.search;
+
+            let pending;
+            if (currentView === "topics") {
+                if (!srcState.sourceTopics.size) return;
+                pending = {
+                    bySourceTopics: true,
+                    sourceTopics: [...srcState.sourceTopics],
+                    mode, count, name: name || null, returnTo,
+                };
+            } else {
+                const items = buildItems();
+                if (!items.length) return;
+                pending = { items, mode, count, name: name || null, returnTo };
+            }
+
+            sessionStorage.setItem(QBank.config.PENDING_KEY, JSON.stringify(pending));
             try { localStorage.setItem(SESSION_MODE_KEY, timed ? "exam" : "study"); } catch { }
-            window.location.href = TEST_PAGE + (TEST_PAGE.includes("?") ? "&" : "?") + "qbank=1&mode=" + (timed ? "exam" : "study") + (document.getElementById("swUz").checked ? "&lang=uz" : "");
+            window.location.href =
+                TEST_PAGE +
+                (TEST_PAGE.includes("?") ? "&" : "?") +
+                "qbank=1&mode=" + (timed ? "exam" : "study") +
+                ($("swUz").checked ? "&lang=uz" : "");
         });
 
         function renderResume() {
@@ -941,14 +1448,17 @@
                 const done = Object.keys(s.questionResults || {}).length;
                 const url = (s.pagePath || TEST_PAGE) + "?resume=" + encodeURIComponent(s.id) + "&mode=" + (s.mode || "study");
                 return `<div class="resume"><i class="bi bi-pause-circle-fill big"></i>
-          <div class="t"><b>Pauzadagi test · ${esc(s.testName)}</b><span>${done} / ${s.total} yechilgan · savol ${(s.currentIndex || 0) + 1}</span></div>
-          <a class="btn-resume" href="${url}">Davom etish</a></div>`;
+        <div class="t"><b>Pauzadagi test · ${esc(s.testName)}</b>
+        <span>${done} / ${s.total} yechilgan · savol ${(s.currentIndex || 0) + 1}</span></div>
+        <a class="btn-resume" href="${url}">Davom etish</a></div>`;
             }).join("");
         }
 
         renderModes();
         renderSubjects();
         renderTopics();
+        renderSources();
+        renderSrcTopics();
         renderResume();
         updatePool();
         loadAll();

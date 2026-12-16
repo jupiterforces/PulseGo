@@ -405,8 +405,13 @@ window.QBank = (() => {
       photo: q.photo || q.image || q.qImg || null,
       img: q.img || q.explanationImg || q.explainImg || null,
       explanation: q.explanation || null,
-      uz: q.uz || null, // ← NEW
+      uz: q.uz || null,
+      topics: q.topics && typeof q.topics === "object" ? { ...q.topics } : {}, // optional
     };
+  }
+
+  function questionsBySourceTopic(questions, sourceId, topicId) {
+    return questions.filter((q) => q.topics?.[sourceId] === topicId);
   }
 
   /* ---------- registration ---------- */
@@ -571,43 +576,88 @@ window.QBank = (() => {
    */
   async function buildTest(sel) {
     const mode = sel.mode || "all";
-    const items =
-      Array.isArray(sel.items) && sel.items.length
-        ? sel.items
-        : sel.subjectId
-          ? [{ subjectId: sel.subjectId, topicId: sel.topicId ?? null }]
-          : [];
-
-    if (!items.length) {
-      return { questions: [], available: 0, mode, testName: "qbank" };
-    }
-
-    // Load all selected pools and merge (dedupe by question hash)
-    const seenHash = new Set();
     let questions = [];
     const labels = [];
 
-    for (const it of items) {
-      const qs = it.topicId
-        ? (await loadTopic(it.subjectId, it.topicId)) || []
-        : await loadSubject(it.subjectId);
-      const subjTitle = GLOBAL_QBANK[it.subjectId]?.title || it.subjectId;
-      const topicTitle = it.topicId
-        ? GLOBAL_QBANK[it.subjectId]?.topics?.[it.topicId]?.title || it.topicId
-        : "butun fan";
-      labels.push(`${subjTitle}/${topicTitle}`);
-      qs.forEach((q) => {
+    // ---------- NEW path (only when bytopicqbank sends this) ----------
+    if (
+      sel.bySourceTopics === true &&
+      Array.isArray(sel.sourceTopics) &&
+      sel.sourceTopics.length
+    ) {
+      const subjectIds = Object.keys(GLOBAL_QBANK || {});
+      const all = [];
+
+      for (const sid of subjectIds) {
+        const topics = GLOBAL_QBANK[sid]?.topics || {};
+        for (const tid of Object.keys(topics)) {
+          const qs = (await loadTopic(sid, tid)) || [];
+          all.push(...qs);
+        }
+      }
+
+      // dedupe
+      const seen = new Set();
+      const unique = all.filter((q) => {
         const h = qh(q);
-        if (seenHash.has(h)) return;
-        seenHash.add(h);
-        questions.push(q);
+        if (seen.has(h)) return false;
+        seen.add(h);
+        return true;
       });
+
+      // only questions that actually have matching topics
+      questions = unique.filter((q) => {
+        if (!q.topics || typeof q.topics !== "object") return false;
+        return sel.sourceTopics.some((key) => {
+          const [src, tid] = String(key).split("::");
+          return src && tid && q.topics[src] === tid;
+        });
+      });
+
+      labels.push("by-topic");
+    }
+    // ---------- OLD path (unchanged – your normal cases) ----------
+    else {
+      const items =
+        Array.isArray(sel.items) && sel.items.length
+          ? sel.items
+          : sel.subjectId
+            ? [{ subjectId: sel.subjectId, topicId: sel.topicId ?? null }]
+            : [];
+
+      if (!items.length) {
+        return { questions: [], available: 0, mode, testName: "qbank" };
+      }
+
+      const seenHash = new Set();
+
+      for (const it of items) {
+        const qs = it.topicId
+          ? (await loadTopic(it.subjectId, it.topicId)) || []
+          : await loadSubject(it.subjectId);
+
+        const subjTitle = GLOBAL_QBANK[it.subjectId]?.title || it.subjectId;
+        const topicTitle = it.topicId
+          ? GLOBAL_QBANK[it.subjectId]?.topics?.[it.topicId]?.title ||
+            it.topicId
+          : "butun fan";
+        labels.push(`${subjTitle}/${topicTitle}`);
+
+        qs.forEach((q) => {
+          const h = qh(q);
+          if (seenHash.has(h)) return;
+          seenHash.add(h);
+          questions.push(q);
+        });
+      }
     }
 
-    const seenS = getSeenSet(),
-      misS = getMistakeSet(),
-      flgS = getFlaggedSet(),
-      skpS = getSkippedSet();
+    // mode filter (same as before)
+    const seenS = getSeenSet();
+    const misS = getMistakeSet();
+    const flgS = getFlaggedSet();
+    const skpS = getSkippedSet();
+
     const filters = {
       all: () => true,
       unused: (h) => !seenS.has(h),
@@ -618,19 +668,21 @@ window.QBank = (() => {
       correct: (h) => seenS.has(h) && !misS.has(h),
     };
     const keep = filters[mode] || filters.all;
-    let pool = questions.filter((q) => keep(qh(q)));
 
+    const pool = questions.filter((q) => keep(qh(q)));
     const available = pool.length;
+
     const n = Math.max(
       1,
       Math.min(
         Number(sel.count) || QBANK_CONFIG.MAX_QUESTIONS,
         QBANK_CONFIG.MAX_QUESTIONS,
-        available,
+        available || 1,
       ),
     );
+
     const picked = shuffle(pool)
-      .slice(0, n)
+      .slice(0, Math.min(n, pool.length))
       .map((q) => ({ ...q }));
 
     const testName = sel.name

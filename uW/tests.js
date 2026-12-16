@@ -4102,7 +4102,7 @@ if (window.QBank && window.TEST_QUESTIONS) {
   Object.keys(window.TEST_QUESTIONS).forEach((key) => {
     // subjectId must match GLOBAL_QBANK — adjust if needed
     if (Array.isArray(window.TEST_QUESTIONS[key])) {
-      QBank.register("anatomy", key, window.TEST_QUESTIONS[key]);
+      QBank.register("anatomya", key, window.TEST_QUESTIONS[key]);
     }
   });
 }
