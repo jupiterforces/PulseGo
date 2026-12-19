@@ -941,23 +941,32 @@
                     </div>
                 </div>
 
-                <!-- ========== VIEW: BY TOPICS (sources) ========== -->
+                <!-- ========== VIEW: BY TOPICS (sources → subjects → topics) ========== -->
                 <div class="view" id="view-topics">
                     <div class="h">Manba tanlang (bir nechtasini belgilash mumkin):</div>
                     <div class="card">
                         <div class="sources" id="sources"></div>
                     </div>
 
-                    <div class="panel" style="margin-top:1.25rem">
-                        <div class="panel-head">
-                            <b>Mavzular (manba bo‘yicha)</b>
-                            <label class="chk"><input type="checkbox" id="allSrcTopics"> Hammasini tanlash</label>
+                    <div class="panels" style="margin-top:1.25rem">
+                        <div class="panel">
+                            <div class="panel-head">
+                                <b>Fanlar (manba bo‘yicha)</b>
+                                <label class="chk"><input type="checkbox" id="allSrcSubjects"> Hammasini tanlash</label>
+                            </div>
+                            <div class="list" id="srcSubjectList"></div>
                         </div>
-                        <div class="search">
-                            <input class="field" id="srcTopicSearch" placeholder="🔍 Mavzu qidirish…"
-                                autocomplete="off">
+                        <div class="panel">
+                            <div class="panel-head">
+                                <b>Mavzular</b>
+                                <label class="chk"><input type="checkbox" id="allSrcTopics"> Hammasini tanlash</label>
+                            </div>
+                            <div class="search">
+                                <input class="field" id="srcTopicSearch" placeholder="🔍 Mavzu qidirish…"
+                                    autocomplete="off">
+                            </div>
+                            <div class="list" id="srcTopicList"></div>
                         </div>
-                        <div class="list" id="srcTopicList"></div>
                     </div>
                 </div>
 
@@ -1019,18 +1028,21 @@
         /* ---------- state ---------- */
         let currentView = "main"; // "main" | "topics"
 
-        // Main view state (unchanged logic)
+        // Main view state
         const state = { topics: new Set(), mode: "all", count: MAXQ, search: "" };
         const loaded = {};
         let modeCounts = {};
 
         // By Topics view state
+        // sourceTopics keys stay "sourceId::topicId" (global identity)
+        // subjects are "sourceId::subjectId" for UI selection only
         const srcState = {
             sources: new Set(),
-            sourceTopics: new Set(), // "brs::urea_cycle"
+            subjects: new Set(),      // "brs::biochemistry"
+            sourceTopics: new Set(),  // "brs::urea_cycle"
             search: "",
         };
-        let allQuestions = []; // flattened bank for source-topic counts
+        let allQuestions = []; // flattened bank for source-topic counts (shared with Main)
 
         const $ = (id) => document.getElementById(id);
         const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -1042,6 +1054,35 @@
             })),
         }));
         const ALL_KEYS = SUBJECTS.flatMap((s) => s.topics.map((t) => t.key));
+
+        /* ---------- helpers for catalog ---------- */
+        function getCatalogSubjects(srcId) {
+            const cat = (window.QBANK_TOPIC_CATALOG || {})[srcId] || {};
+            return Object.entries(cat).map(([subjId, subj]) => ({
+                key: `${srcId}::${subjId}`,
+                srcId,
+                subjId,
+                title: subj.title || subjId,
+                topics: Object.entries(subj.topics || {}).map(([tid, t]) => ({
+                    key: `${srcId}::${tid}`,
+                    srcId,
+                    tid,
+                    title: t.title || tid,
+                })),
+            }));
+        }
+
+        function allTopicKeysForSource(srcId) {
+            return getCatalogSubjects(srcId).flatMap((s) => s.topics.map((t) => t.key));
+        }
+
+        function allTopicKeysForSubject(subjKey) {
+            const [srcId, subjId] = subjKey.split("::");
+            const cat = (window.QBANK_TOPIC_CATALOG || {})[srcId] || {};
+            const subj = cat[subjId];
+            if (!subj || !subj.topics) return [];
+            return Object.keys(subj.topics).map((tid) => `${srcId}::${tid}`);
+        }
 
         /* ---------- view switch ---------- */
         function setView(view) {
@@ -1146,9 +1187,7 @@
             return allQuestions.filter((q) => q.topics?.[src] === tid).length;
         }
 
-        function getVisibleSrcTopics() {
-            const q = srcState.search.trim().toLowerCase();
-            const catalog = window.QBANK_TOPIC_CATALOG || {};
+        function getVisibleSrcSubjects() {
             const srcs = window.QBANK_SOURCES || {};
             const sourcesToShow = srcState.sources.size
                 ? [...srcState.sources]
@@ -1156,22 +1195,89 @@
 
             const groups = [];
             sourcesToShow.forEach((srcId) => {
-                const cat = catalog[srcId] || {};
                 const meta = srcs[srcId];
                 if (!meta) return;
-                const topics = Object.entries(cat)
-                    .filter(([tid, t]) =>
-                        !q || t.title.toLowerCase().includes(q) || meta.title.toLowerCase().includes(q)
-                    )
-                    .map(([tid, t]) => ({
-                        key: `${srcId}::${tid}`,
-                        srcId, tid,
-                        title: t.title,
-                        color: meta.color,
-                    }));
-                if (topics.length) {
-                    groups.push({ srcId, srcTitle: meta.title, color: meta.color, topics });
-                }
+                const subjects = getCatalogSubjects(srcId);
+                if (!subjects.length) return;
+                groups.push({
+                    srcId,
+                    srcTitle: meta.title,
+                    color: meta.color,
+                    subjects,
+                });
+            });
+            return groups;
+        }
+
+        function renderSrcSubjects() {
+            const groups = getVisibleSrcSubjects();
+            if (!groups.length) {
+                $("srcSubjectList").innerHTML = `<div class="empty">
+        ${srcState.sources.size ? "Bu manbalarda fan yo'q" : "Manba tanlang"}
+      </div>`;
+                return;
+            }
+            let html = "";
+            groups.forEach((g) => {
+                html += `<div class="group">
+        <span style="color:${g.color}">${esc(g.srcTitle)}</span>
+      </div>`;
+                html += g.subjects.map((s) => {
+                    const totalQ = s.topics.reduce((acc, t) => acc + countForKey(t.key), 0);
+                    return `
+        <div class="item">
+          <label class="chk">
+            <input type="checkbox" data-ssubj="${s.key}">
+            <span class="tx">${esc(s.title)}</span>
+          </label>
+          <span class="badge">${totalQ}</span>
+        </div>`;
+                }).join("");
+            });
+            $("srcSubjectList").innerHTML = html;
+            syncSrcSubjectChecks();
+        }
+
+        function getVisibleSrcTopics() {
+            const q = srcState.search.trim().toLowerCase();
+            const srcs = window.QBANK_SOURCES || {};
+            const sourcesToShow = srcState.sources.size
+                ? [...srcState.sources]
+                : Object.keys(srcs);
+
+            const groups = [];
+            sourcesToShow.forEach((srcId) => {
+                const meta = srcs[srcId];
+                if (!meta) return;
+                const subjects = getCatalogSubjects(srcId);
+
+                // If any subjects are selected for this source, only show those
+                const selectedSubjIds = [...srcState.subjects]
+                    .filter((k) => k.startsWith(srcId + "::"))
+                    .map((k) => k.split("::")[1]);
+
+                const subjectsToShow = selectedSubjIds.length
+                    ? subjects.filter((s) => selectedSubjIds.includes(s.subjId))
+                    : subjects;
+
+                subjectsToShow.forEach((subj) => {
+                    const topics = subj.topics.filter((t) =>
+                        !q ||
+                        t.title.toLowerCase().includes(q) ||
+                        subj.title.toLowerCase().includes(q) ||
+                        meta.title.toLowerCase().includes(q)
+                    );
+                    if (topics.length) {
+                        groups.push({
+                            srcId,
+                            srcTitle: meta.title,
+                            color: meta.color,
+                            subjKey: subj.key,
+                            subjTitle: subj.title,
+                            topics,
+                        });
+                    }
+                });
             });
             return groups;
         }
@@ -1180,15 +1286,17 @@
             const groups = getVisibleSrcTopics();
             if (!groups.length) {
                 $("srcTopicList").innerHTML = `<div class="empty">
-        ${srcState.sources.size ? "Bu manbalarda mavzu yo'q" : "Manba tanlang yoki qidiruvni tozalang"}
+        ${srcState.sources.size || srcState.subjects.size
+                        ? "Bu tanlovda mavzu yo'q"
+                        : "Manba yoki fan tanlang yoki qidiruvni tozalang"}
       </div>`;
                 return;
             }
             let html = "";
             groups.forEach((g) => {
                 html += `<div class="group">
-        <span style="color:${g.color}">${esc(g.srcTitle)}</span>
-        <label class="chk"><input type="checkbox" data-gsrc="${g.srcId}"> hammasi</label>
+        <span style="color:${g.color}">${esc(g.srcTitle)} · ${esc(g.subjTitle)}</span>
+        <label class="chk"><input type="checkbox" data-gsrcsubj="${g.subjKey}"> hammasi</label>
       </div>`;
                 html += g.topics.map((t) => `
         <div class="item">
@@ -1200,32 +1308,46 @@
         </div>`).join("");
             });
             $("srcTopicList").innerHTML = html;
-            syncSrcChecks();
+            syncSrcTopicChecks();
         }
 
-        function sourceTopicKeys(srcId) {
-            const cat = (window.QBANK_TOPIC_CATALOG || {})[srcId] || {};
-            return Object.keys(cat).map((tid) => `${srcId}::${tid}`);
-        }
         function setSrcKeys(keys, on) {
             keys.forEach((k) => on ? srcState.sourceTopics.add(k) : srcState.sourceTopics.delete(k));
         }
-        function triSrc(el, keys) {
+        function setSrcSubjects(keys, on) {
+            keys.forEach((k) => on ? srcState.subjects.add(k) : srcState.subjects.delete(k));
+        }
+
+        function triSrc(el, keys, set) {
             if (!el) return;
-            const n = keys.filter((k) => srcState.sourceTopics.has(k)).length;
+            const n = keys.filter((k) => set.has(k)).length;
             el.checked = keys.length > 0 && n === keys.length;
             el.indeterminate = n > 0 && n < keys.length;
         }
-        function syncSrcChecks() {
-            document.querySelectorAll("[data-gsrc]").forEach((el) => {
-                triSrc(el, sourceTopicKeys(el.dataset.gsrc));
+
+        function syncSrcSubjectChecks() {
+            document.querySelectorAll("[data-ssubj]").forEach((el) => {
+                el.checked = srcState.subjects.has(el.dataset.ssubj);
+            });
+            const allVisible = getVisibleSrcSubjects().flatMap((g) => g.subjects.map((s) => s.key));
+            triSrc($("allSrcSubjects"), allVisible, srcState.subjects);
+        }
+
+        function syncSrcTopicChecks() {
+            document.querySelectorAll("[data-gsrcsubj]").forEach((el) => {
+                triSrc(el, allTopicKeysForSubject(el.dataset.gsrcsubj), srcState.sourceTopics);
             });
             document.querySelectorAll("[data-skey]").forEach((el) => {
                 el.checked = srcState.sourceTopics.has(el.dataset.skey);
             });
             const allVisible = getVisibleSrcTopics().flatMap((g) => g.topics.map((t) => t.key));
-            triSrc($("allSrcTopics"), allVisible);
+            triSrc($("allSrcTopics"), allVisible, srcState.sourceTopics);
             if (currentView === "topics") updatePool();
+        }
+
+        function syncSrcChecks() {
+            syncSrcSubjectChecks();
+            syncSrcTopicChecks();
         }
 
         /* ---------- pool / counts (depends on current view) ---------- */
@@ -1288,7 +1410,7 @@
             $("sum1").textContent = label;
             $("sum2").textContent = n
                 ? `${pool()} ta savol mavjud · ${state.count} ta olinadi`
-                : (currentView === "topics" ? "Manba va mavzularni belgilang" : "Fan yoki mavzularni belgilang");
+                : (currentView === "topics" ? "Manba, fan va mavzularni belgilang" : "Fan yoki mavzularni belgilang");
             $("startLbl").textContent = ready ? `Boshlash (${state.count})` : "Boshlash";
             $("startBtn").disabled = !ready;
             $("clearBtn").style.visibility = n ? "visible" : "hidden";
@@ -1302,8 +1424,20 @@
             else if (el.dataset.gsid) setKeys(subjectKeys(el.dataset.gsid), el.checked);
             else if (el.dataset.key) setKeys([el.dataset.key], el.checked);
             else if (el.id === "allSubjects" || el.id === "allTopics") setKeys(ALL_KEYS, el.checked);
-            // by topics
-            else if (el.dataset.gsrc) setSrcKeys(sourceTopicKeys(el.dataset.gsrc), el.checked);
+            // by topics – subjects
+            else if (el.dataset.ssubj) {
+                setSrcSubjects([el.dataset.ssubj], el.checked);
+                // also toggle all topics under this subject
+                setSrcKeys(allTopicKeysForSubject(el.dataset.ssubj), el.checked);
+            }
+            else if (el.id === "allSrcSubjects") {
+                const allVisible = getVisibleSrcSubjects().flatMap((g) => g.subjects.map((s) => s.key));
+                setSrcSubjects(allVisible, el.checked);
+                // cascade topics
+                allVisible.forEach((sk) => setSrcKeys(allTopicKeysForSubject(sk), el.checked));
+            }
+            // by topics – topics
+            else if (el.dataset.gsrcsubj) setSrcKeys(allTopicKeysForSubject(el.dataset.gsrcsubj), el.checked);
             else if (el.dataset.skey) setSrcKeys([el.dataset.skey], el.checked);
             else if (el.id === "allSrcTopics") {
                 const allVisible = getVisibleSrcTopics().flatMap((g) => g.topics.map((t) => t.key));
@@ -1312,18 +1446,34 @@
             else if (el.name === "qmode") { state.mode = el.value; updatePool(); return; }
             else return;
 
-            if (currentView === "topics") syncSrcChecks();
-            else syncChecks();
+            if (currentView === "topics") {
+                renderSrcTopics(); // refresh topics list when subjects change
+                syncSrcChecks();
+            } else {
+                syncChecks();
+            }
         });
 
         document.addEventListener("click", (e) => {
             const chip = e.target.closest(".src-chip");
             if (!chip) return;
             const id = chip.dataset.src;
-            if (srcState.sources.has(id)) srcState.sources.delete(id);
-            else srcState.sources.add(id);
+            if (srcState.sources.has(id)) {
+                srcState.sources.delete(id);
+                // clean subjects & topics belonging to this source
+                [...srcState.subjects].forEach((k) => {
+                    if (k.startsWith(id + "::")) srcState.subjects.delete(k);
+                });
+                [...srcState.sourceTopics].forEach((k) => {
+                    if (k.startsWith(id + "::")) srcState.sourceTopics.delete(k);
+                });
+            } else {
+                srcState.sources.add(id);
+            }
             renderSources();
+            renderSrcSubjects();
             renderSrcTopics();
+            updatePool();
         });
 
         $("numInput").addEventListener("input", () => {
@@ -1344,9 +1494,12 @@
         $("clearBtn").addEventListener("click", () => {
             if (currentView === "topics") {
                 srcState.sourceTopics.clear();
+                srcState.subjects.clear();
                 srcState.sources.clear();
                 renderSources();
+                renderSrcSubjects();
                 renderSrcTopics();
+                updatePool();
             } else {
                 state.topics.clear();
                 syncChecks();
@@ -1375,7 +1528,8 @@
                     updatePool();
                 }
             }
-            // flatten for by-topics counts
+            // flatten for by-topics counts — same question set used by both views
+            // so used / unused / mistakes stay global
             const seen = new Set();
             allQuestions = [];
             Object.values(loaded).forEach((arr) => {
@@ -1386,7 +1540,9 @@
                     allQuestions.push(q);
                 });
             });
+            renderSrcSubjects();
             renderSrcTopics();
+            updatePool();
         }
         function updateSubjectBadge(s) {
             const b = $("sc-" + s.id);
@@ -1458,6 +1614,7 @@
         renderSubjects();
         renderTopics();
         renderSources();
+        renderSrcSubjects();
         renderSrcTopics();
         renderResume();
         updatePool();
