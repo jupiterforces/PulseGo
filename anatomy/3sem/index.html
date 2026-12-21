@@ -1481,7 +1481,7 @@
                         
 ${c.img ? `
 <div class="tc-img-wrap"
-     onclick="event.stopPropagation(); openImageModal('${c.img}')">
+     onclick="event.stopPropagation()">
     <img src="${c.img}" alt="${c.title}" loading="lazy">
 </div>` : ''}
 
@@ -1530,7 +1530,7 @@ ${c.img ? `
 
 ${c.img ? `
 <div class="trow-thumb"
-     onclick="event.preventDefault(); event.stopPropagation(); openImageModal('${c.img}')">
+     onclick="event.stopPropagation()">
     <img src="${c.img}" alt="${c.title}" loading="lazy">
 </div>` : ''}
 
