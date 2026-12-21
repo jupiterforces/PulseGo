@@ -1,5 +1,5 @@
 window.TEST_QUESTIONS = {
-  img6: [
+  img6rasm: [
     {
       q: "1?",
       photo: "./assets/image6.png",
@@ -111,7 +111,7 @@ window.TEST_QUESTIONS = {
       },
     },
   ],
-  img7: [
+  img7rasm: [
     {
       q: "1?",
       photo: "./assets/image7.png",
@@ -245,7 +245,7 @@ window.TEST_QUESTIONS = {
       },
     },
   ],
-  img8: [
+  img8rasm: [
     {
       q: "1?",
       photo: "./assets/image8.png",
@@ -335,7 +335,7 @@ window.TEST_QUESTIONS = {
       },
     },
   ],
-  img9: [
+  img9rasm: [
     {
       q: "1?",
       photo: "./assets/image9.png",

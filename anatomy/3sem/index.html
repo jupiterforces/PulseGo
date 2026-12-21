@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Embryology">
+    <meta name="description" content="Anatomy">
     <meta name="author" content="Pulse Medical">
-    <title>YN 2026</title>
+    <title>YN 1-semester</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
@@ -40,6 +40,7 @@
             --pg-red: #dc2626;
             --pg-radius: 14px;
             --pg-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.04);
+            --pg-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
         }
 
         * {
@@ -80,13 +81,6 @@
             letter-spacing: -0.02em;
             margin: 0 0 0.2rem;
             line-height: 1.25;
-        }
-
-        .pg-hero p {
-            margin: 0;
-            font-size: 0.82rem;
-            color: var(--pg-muted);
-            font-weight: 500;
         }
 
         .pg-chip {
@@ -163,6 +157,7 @@
             color: var(--ink-2);
             font-size: 17px;
             cursor: pointer;
+            transition: background 0.15s, color 0.15s, border-color 0.15s;
         }
 
         .view-btn:hover {
@@ -197,7 +192,7 @@
             font-weight: 600;
         }
 
-        /* ===== Cards (from first page) ===== */
+        /* ===== Cards ===== */
         .tests-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -216,23 +211,30 @@
             }
         }
 
-        .tcard,
-        .trow {
+        .tcard {
             --tone: var(--none);
             display: flex;
             text-decoration: none;
             color: inherit;
             background: var(--card);
             border: 1px solid var(--line);
-            transition: border-color .15s;
+            transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
             cursor: pointer;
             font-family: inherit;
+            position: relative;
+            overflow: hidden;
         }
 
-        .tcard:hover,
-        .trow:hover {
-            border-color: #94a3b8;
-            color: inherit;
+
+        .tcard:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .tcard:active,
+        .trow:active {
+            transform: translateY(0) scale(0.99);
         }
 
         .tone-good {
@@ -247,13 +249,129 @@
             --tone: var(--bad);
         }
 
+        .tone-none {
+            --tone: var(--pg-blue);
+        }
+
+        /* Locked state */
+        .tcard.is-locked,
+        .trow.is-locked {
+            --tone: #94a3b8;
+            opacity: 0.92;
+        }
+
+        .tcard.is-locked:hover,
+        .trow.is-locked:hover {
+            transform: none;
+            box-shadow: var(--pg-shadow);
+            border-color: var(--line);
+        }
+
+        /* Left accent bar */
+        .trow::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--tone);
+            opacity: 0.9;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .trow::before {
+            display: none !important;
+            content: none !important;
+        }
+
+        .tcard::before {
+            display: none;
+        }
+
         .tcard {
+            display: flex;
             flex-direction: column;
+            border: 1px solid #e8edf2;
             border-radius: 14px;
-            padding: 16px 16px 14px;
-            min-height: 152px;
+            padding: 12px;
+            min-height: 0;
             width: 100%;
             text-align: left;
+            background: #fff;
+            transition: border-color .2s ease,
+                box-shadow .2s ease,
+                transform .2s ease;
+        }
+
+        .tcard .tc-top {
+            margin-bottom: 7px;
+        }
+
+        .tcard .tc-sub {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .tcard .tc-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #172033;
+            margin-bottom: 8px;
+        }
+
+        .tcard .tc-meta {
+            font-size: 12px;
+            color: #64748b;
+            padding-bottom: 4px;
+        }
+
+        .tcard .tc-foot {
+            margin-top: 10px;
+            padding-top: 9px;
+            border-top: 1px solid #f1f5f9;
+            font-size: 11px;
+        }
+
+        .tc-img-wrap {
+            width: 100%;
+            height: 170px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f8fafc;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid #eef1f5;
+        }
+
+        .tc-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.25s ease;
+            padding: 5px;
+        }
+
+        .tcard:hover .tc-img-wrap img {
+            transform: scale(1.02);
+        }
+
+        @media (min-width: 576px) {
+            .tc-img-wrap {
+                max-height: 160px;
+                aspect-ratio: 16 / 10;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .tc-img-wrap {
+                max-height: 180px;
+            }
         }
 
         .tc-top {
@@ -291,6 +409,23 @@
             background: var(--tone);
         }
 
+        .lock-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .lock-badge i {
+            font-size: 12px;
+        }
+
         .tc-title {
             font-size: 16px;
             font-weight: 700;
@@ -307,7 +442,7 @@
             color: var(--ink-2);
             font-weight: 500;
             margin-bottom: auto;
-            padding-bottom: 14px;
+            padding-bottom: 12px;
         }
 
         .tc-meta b {
@@ -316,10 +451,14 @@
             font-variant-numeric: tabular-nums;
         }
 
+        /* Progress strip */
         .strip {
             display: flex;
             gap: 3px;
-            height: 4px;
+            height: 5px;
+            border-radius: 3px;
+            overflow: hidden;
+            background: #f1f5f9;
         }
 
         .strip span {
@@ -327,26 +466,45 @@
             min-width: 3px;
             border-radius: 2px;
             background: var(--none);
-            opacity: .5;
+            opacity: .35;
+            transform-origin: left center;
         }
 
         .strip span.s-good {
             background: var(--good);
             opacity: 1;
+            animation: stripFill 0.6s ease forwards;
         }
 
         .strip span.s-mid {
             background: var(--mid);
             opacity: 1;
+            animation: stripFill 0.6s ease forwards;
         }
 
         .strip span.s-bad {
             background: var(--bad);
             opacity: 1;
+            animation: stripFill 0.6s ease forwards;
+        }
+
+        .strip span.s-none {
+            background: var(--pg-blue);
+            opacity: 0.35;
         }
 
         .strip.unknown span {
             opacity: .25;
+        }
+
+        @keyframes stripFill {
+            from {
+                transform: scaleX(0);
+            }
+
+            to {
+                transform: scaleX(1);
+            }
         }
 
         .tc-foot {
@@ -354,16 +512,16 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-top: 9px;
+            margin-top: 10px;
             font-size: 12px;
             color: var(--ink-3);
             font-weight: 500;
             min-height: 18px;
         }
 
-        .resume {
+        .start-label {
             font-weight: 700;
-            color: #b45309;
+            color: var(--pg-blue);
         }
 
         /* ===== List view ===== */
@@ -375,9 +533,9 @@
 
         .trow {
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             border-radius: 12px;
-            padding: 13px 16px;
+            padding: 14px 16px 14px 18px;
             width: 100%;
             text-align: left;
         }
@@ -450,6 +608,133 @@
             margin: 0;
         }
 
+        /* Card entrance */
+        .tcard,
+        .trow {
+            animation: cardIn 0.35s ease both;
+        }
+
+        .tcard:nth-child(1),
+        .trow:nth-child(1) {
+            animation-delay: 0.03s;
+        }
+
+        .tcard:nth-child(2),
+        .trow:nth-child(2) {
+            animation-delay: 0.07s;
+        }
+
+        .tcard:nth-child(3),
+        .trow:nth-child(3) {
+            animation-delay: 0.11s;
+        }
+
+        .tcard:nth-child(4),
+        .trow:nth-child(4) {
+            animation-delay: 0.15s;
+        }
+
+        .tcard:nth-child(5),
+        .trow:nth-child(5) {
+            animation-delay: 0.19s;
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== Locked Modal ===== */
+        .lock-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        .lock-modal-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lock-modal {
+            background: #fff;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 340px;
+            padding: 28px 24px 22px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+            transform: translateY(12px) scale(0.97);
+            transition: transform 0.25s ease;
+        }
+
+        .lock-modal-backdrop.show .lock-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .lock-modal-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .lock-modal-icon i {
+            font-size: 24px;
+            color: #64748b;
+        }
+
+        .lock-modal h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin: 0 0 8px;
+            color: var(--ink);
+        }
+
+        .lock-modal p {
+            font-size: 0.9rem;
+            color: var(--pg-muted);
+            margin: 0 0 22px;
+            line-height: 1.45;
+        }
+
+        .lock-modal-btn {
+            width: 100%;
+            height: 44px;
+            border: none;
+            border-radius: 12px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .lock-modal-btn:hover {
+            background: #1e293b;
+        }
+
         @media (min-width: 768px) {
             .pg-page {
                 padding: 1.5rem 1.25rem 3rem;
@@ -464,6 +749,131 @@
             * {
                 transition: none !important;
                 animation: none !important;
+            }
+        }
+
+        .pg-toolbar {
+            position: sticky;
+            top: 60px;
+            z-index: 100;
+            background: var(--pg-bg);
+            padding: 10px 0;
+            margin-top: -2px;
+            margin-bottom: 0.85rem;
+        }
+
+        /* Optional subtle separation while scrolling */
+        .pg-toolbar {
+            border-bottom: 1px solid transparent;
+        }
+
+        /* Keep search and view buttons consistent */
+        .pg-search input,
+        .view-btn {
+            height: 44px;
+        }
+
+        /* Professional anatomy list row */
+        /* Professional list row */
+        .trow {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+
+            width: 100%;
+            /* Preserve your existing height */
+            padding: 12px 16px;
+
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border, #e5eaf0);
+            border-radius: 12px;
+
+            box-shadow: none;
+            transition: border-color .2s ease,
+                box-shadow .2s ease,
+                transform .2s ease;
+        }
+
+        .trow:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, .055);
+            transform: translateY(-1px);
+        }
+
+        /* Image: approximately 1/4 of row width */
+        .trow-thumb {
+            flex: 0 0 25%;
+            width: 25%;
+            height: 100%;
+            min-height: 64px;
+            max-height: 90px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+            border-radius: 9px;
+            background: #f7f9fc;
+            border: 1px solid #e8edf2;
+
+            cursor: zoom-in;
+        }
+
+        .trow-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            padding: 4px;
+            transition: transform .2s ease;
+        }
+
+        .trow-thumb:hover img {
+            transform: scale(1.04);
+        }
+
+        /* Content */
+        .trow .tr-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .trow .tr-title {
+            font-size: 14px;
+            font-weight: 650;
+            line-height: 1.4;
+        }
+
+        .trow .tr-sub {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--ink-3);
+        }
+
+        .trow .tc-meta {
+            font-size: 11px;
+            color: var(--ink-3);
+        }
+
+        /* Right-side percentage */
+        .trow>i {
+            flex: 0 0 auto;
+        }
+
+        @media (max-width: 600px) {
+            .trow {
+                gap: 10px;
+                padding: 10px;
+            }
+
+            .trow-thumb {
+                flex-basis: 26%;
+                width: 26%;
+                min-height: 58px;
+                max-height: 70px;
             }
         }
     </style>
@@ -537,7 +947,7 @@
             <header class="pg-hero">
                 <div class="pg-hero-top">
                     <div>
-                        <h1>YN 2026</h1>
+                        <h1>1-semester</h1>
                     </div>
                     <div class="pg-chip">Anatomy</div>
                 </div>
@@ -549,11 +959,11 @@
                     <input type="search" id="testSearch" placeholder="Test qidirish..." autocomplete="off">
                 </div>
                 <div class="view-toggle">
-                    <button type="button" class="view-btn active" id="btnCardView" title="Kartochkalar"
+                    <button type="button" class="view-btn" id="btnCardView" title="Kartochkalar"
                         aria-label="Kartochkalar">
                         <i class="bi bi-grid-3x3-gap-fill"></i>
                     </button>
-                    <button type="button" class="view-btn" id="btnListView" title="Ro‘yxat" aria-label="Ro‘yxat">
+                    <button type="button" class="view-btn active" id="btnListView" title="Ro‘yxat" aria-label="Ro‘yxat">
                         <i class="bi bi-list-ul"></i>
                     </button>
                 </div>
@@ -586,11 +996,24 @@
         </nav>
     </section>
 
+    <!-- Locked Modal -->
+    <div class="lock-modal-backdrop" id="lockModal" onclick="closeLockModal(event)">
+        <div class="lock-modal" onclick="event.stopPropagation()">
+            <div class="lock-modal-icon">
+                <i class="bi bi-lock-fill"></i>
+            </div>
+            <h3>Afsus</h3>
+            <p id="lockModalText">Bu test hozircha mavjud emas. Tez orada qo‘shiladi.</p>
+            <button type="button" class="lock-modal-btn" onclick="closeLockModal()">Tushunarli</button>
+        </div>
+    </div>
+
     <div id="common-modals"></div>
 
     <script src="/assets/js/test-utilsmultiple.js"></script>
     <script src="./tests.js"></script>
     <script src="./neck.js"></script>
+    <script src="./head.js"></script>
     <script type="module" src="/assets/js/testcases.js"></script>
 
     <script>
@@ -600,7 +1023,7 @@
         const LS_PROGRESS = "pulsego_test_progress_v1";
         const GOOD_AT = 80, MID_AT = 56;
 
-        let currentView = 'card'; // default = card style from your first page
+        let currentView = 'list';
 
         function openSidebar() {
             document.getElementById("sidebar")?.classList.add("open");
@@ -623,30 +1046,80 @@
             });
         }
 
+        // ====== SHU YERGA TESTLARNI YOZING ======
+        // Mavjud testlar → oddiy ochiladi
+        // Hali JS faylda yo‘q testlar → avtomatik Locked bo‘ladi
         const PAGE_CARDS = [
-            { testName: "img2", title: "2-rasm" },
-            { testName: "img3", title: "3-rasm" },
-            { testName: "img4", title: "4-rasm" },
-            { testName: "img5", title: "5-rasm" },
-            { testName: "img6", title: "6-rasm" },
-            { testName: "img7", title: "7-rasm" },
-            { testName: "img8", title: "8-rasm" },
-            { testName: "img9", title: "9-rasm" },
-            { testName: "img10", title: "10-rasm" },
-            { testName: "img12", title: "12-rasm" },
-            { testName: "img13", title: "13-rasm" },
-            { testName: "img14", title: "14-rasm" },
-            { testName: "img15", title: "15-rasm" },
-            { testName: "img16", title: "16-rasm" },
-            { testName: "img17", title: "17-rasm" },
-            { testName: "img18", title: "18-rasm" },
-            { testName: "img19", title: "19-rasm" },
-            { testName: "img21", title: "21-rasm" }
+            { testName: "img1rasm", title: "1-rasm", img: "./assets/image1.png" },
+            { testName: "img2rasm", title: "2-rasm", img: "./assets/image2.png" },
+            { testName: "img3rasm", title: "3-rasm", img: "./assets/image3.png" },
+            { testName: "img4rasm", title: "4-rasm", img: "./assets/image4.png" },
+            { testName: "img5rasm", title: "5-rasm", img: "./assets/image5.png" },
+            { testName: "img6rasm", title: "6-rasm", img: "./assets/image6.png" },
+            { testName: "img7rasm", title: "7-rasm", img: "./assets/image7.png" },
+            { testName: "img8rasm", title: "8-rasm", img: "./assets/image8.png" },
+            { testName: "img9rasm", title: "9-rasm", img: "./assets/image9.png" },
+            { testName: "img10", title: "10-rasm", img: "./assets/image10.png" },
+            { testName: "img12", title: "12-rasm", img: "./assets/image12.png" },
+            { testName: "img13", title: "13-rasm", img: "./assets/image13.png" },
+            { testName: "img14", title: "14-rasm", img: "./assets/image14.png" },
+            { testName: "img15", title: "15-rasm", img: "./assets/image15.png" },
+            { testName: "img16", title: "16-rasm", img: "./assets/image16.png" },
+            { testName: "img17", title: "17-rasm", img: "./assets/image17.png" },
+            { testName: "img18", title: "18-rasm", img: "./assets/image18.png" },
+            { testName: "img19", title: "19-rasm", img: "./assets/image19.png" },
+            { testName: "img21", title: "21-rasm", img: "./assets/image21.png" },
+            { testName: "img22", title: "22-rasm", img: "./assets/image22.png" },
+            { testName: "img23", title: "23-rasm", img: "./assets/image23.png" },
+            { testName: "img24", title: "24-rasm", img: "./assets/image24.png" },
+            { testName: "img25", title: "25-rasm", img: "./assets/image25.png" },
+            { testName: "img26", title: "26-rasm", img: "./assets/image26.png" },
+            { testName: "img27", title: "27-rasm", img: "./assets/image27.png" },
+            { testName: "img28", title: "28-rasm", img: "./assets/image28.png" },
+            { testName: "img29", title: "29-rasm", img: "./assets/image29.png" },
+            { testName: "img30", title: "30-rasm", img: "./assets/image30.png" },
+            { testName: "img31", title: "31-rasm", img: "./assets/image31.png" },
+            { testName: "img32", title: "32-rasm", img: "./assets/image32.png" },
+            { testName: "img33", title: "33-rasm", img: "./assets/image33.png" },
+            { testName: "img34", title: "34-rasm", img: "./assets/image34.png" },
+            { testName: "img35", title: "35-rasm", img: "./assets/image35.png" },
+            { testName: "img36", title: "36-rasm", img: "./assets/image36.png" },
+            { testName: "img37", title: "37-rasm", img: "./assets/image37.png" },
+            { testName: "img38", title: "38-rasm", img: "./assets/image38.png" },
+            { testName: "img39", title: "39-rasm", img: "./assets/image39.png" },
+            { testName: "img40", title: "40-rasm", img: "./assets/image40.png" },
+            { testName: "img41", title: "41-rasm", img: "./assets/image41.png" },
+            { testName: "img42", title: "42-rasm", img: "./assets/image42.png" },
+            { testName: "img43", title: "43-rasm", img: "./assets/image43.png" },
+            { testName: "img44", title: "44-rasm", img: "./assets/image44.png" },
+            { testName: "img45", title: "45-rasm", img: "./assets/image45.png" },
+            { testName: "img46", title: "46-rasm", img: "./assets/image46.png" },
+            { testName: "img47", title: "47-rasm", img: "./assets/image47.png" },
+            { testName: "img48", title: "48-rasm", img: "./assets/image48.png" },
+            { testName: "img49", title: "49-rasm", img: "./assets/image49.png" },
+            { testName: "img50", title: "50-rasm", img: "./assets/image50.png" },
+            { testName: "img51", title: "51-rasm", img: "./assets/image51.png" },
+            { testName: "img52", title: "52-rasm", img: "./assets/image52.png" },
+            { testName: "img53", title: "53-rasm", img: "./assets/image53.png" },
+            { testName: "img54", title: "54-rasm", img: "./assets/image54.png" },
+            { testName: "img55", title: "55-rasm", img: "./assets/image55.png" },
+            { testName: "img56", title: "56-rasm", img: "./assets/image56.png" },
+            { testName: "img57", title: "57-rasm", img: "./assets/image57.png" },
+            { testName: "img58", title: "58-rasm", img: "./assets/image58.png" },
+            { testName: "img59", title: "59-rasm", img: "./assets/image59.png" },
+            { testName: "img60", title: "60-rasm", img: "./assets/image60.png" },
+            { testName: "img61", title: "61-rasm", img: "./assets/image61.png" },
+            { testName: "img62", title: "62-rasm", img: "./assets/image62.png" },
         ];
+        function isTestAvailable(testName) {
+            bridgeTests();
+            const t = window.tests?.[testName] || window.TEST_QUESTIONS?.[testName];
+            return Array.isArray(t) && t.length > 0;
+        }
 
         function getPageCards() {
-            bridgeTests();
-            return PAGE_CARDS.filter((c) => Array.isArray(window.tests?.[c.testName]));
+            // Endi barcha yozilgan kartochkalar ko‘rinadi (mavjud + locked)
+            return PAGE_CARDS.slice();
         }
 
         window.testTitleMap = window.testTitleMap || {};
@@ -787,10 +1260,7 @@
             const pageIds = cards.map((c) => c.testName);
             const entries = getAllResultEntries();
             const byTest = {};
-            let runs = 0,
-                correctSum = 0,
-                wrongSum = 0,
-                solvedSum = 0;
+            let runs = 0, correctSum = 0, wrongSum = 0, solvedSum = 0;
 
             entries.forEach((e) => {
                 let key = e.testName;
@@ -832,13 +1302,14 @@
             });
 
             const takenTests = pageIds.filter((id) => byTest[id]?.last).length;
-            const accuracy =
-                solvedSum > 0 ? Math.round((correctSum / solvedSum) * 100) : 0;
+            const accuracy = solvedSum > 0 ? Math.round((correctSum / solvedSum) * 100) : 0;
 
             let catalogQuestions = 0;
             cards.forEach((c) => {
-                const t = window.tests?.[c.testName];
-                if (Array.isArray(t)) catalogQuestions += t.length;
+                if (isTestAvailable(c.testName)) {
+                    const t = window.tests?.[c.testName];
+                    if (Array.isArray(t)) catalogQuestions += t.length;
+                }
             });
 
             let weakest = null;
@@ -850,7 +1321,7 @@
                 }
             });
 
-            const nextTodo = cards.find((c) => !byTest[c.testName]?.last) || null;
+            const nextTodo = cards.find((c) => !byTest[c.testName]?.last && isTestAvailable(c.testName)) || null;
 
             return {
                 cards,
@@ -875,7 +1346,7 @@
         }
 
         function toneOf(p) {
-            if (p == null) return null;
+            if (p == null) return 'none';
             return p >= GOOD_AT ? 'good' : p >= MID_AT ? 'mid' : 'bad';
         }
 
@@ -889,6 +1360,10 @@
 
         function startTestSafe(name) {
             if (!name) return;
+            if (!isTestAvailable(name)) {
+                openLockModal(name);
+                return;
+            }
             if (typeof window.startTest === "function") {
                 bridgeTests();
                 window.startTest(name);
@@ -906,15 +1381,34 @@
                 }
                 if (tries > 50) {
                     clearInterval(t);
-                    console.error("startTest still not ready. Check testcases.js load/errors.");
+                    console.error("startTest still not ready.");
                     alert("Test engine yuklanmadi. Sahifani yangilang (refresh).");
                 }
             }, 100);
         }
 
-        function stripHtml(pct) {
-            if (pct == null) {
+        function openLockModal(testName) {
+            const title = window.testTitleMap?.[testName] || testName;
+            const textEl = document.getElementById("lockModalText");
+            if (textEl) {
+                textEl.textContent = `"${title}" testi hozircha qulflangan. Tez orada qo‘shiladi.`;
+            }
+            document.getElementById("lockModal")?.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLockModal(e) {
+            if (e && e.target !== e.currentTarget && !e.target.classList.contains("lock-modal-btn")) return;
+            document.getElementById("lockModal")?.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+
+        function stripHtml(pct, locked) {
+            if (locked) {
                 return `<div class="strip unknown"><span></span><span></span><span></span></div>`;
+            }
+            if (pct == null) {
+                return `<div class="strip unknown"><span class="s-none"></span><span></span><span></span></div>`;
             }
             const tone = toneOf(pct);
             return `<div class="strip"><span class="s-${tone}"></span></div>`;
@@ -944,48 +1438,59 @@
 
             empty.style.display = "none";
             container.style.display = "";
-
             document.getElementById("listCount").textContent = `${filtered.length} ta`;
 
             if (currentView === "card") {
                 container.className = "tests-grid";
                 container.innerHTML = filtered.map((c) => {
+                    const available = isTestAvailable(c.testName);
                     const st = s.byTest[c.testName];
-                    const n = qCount(c.testName);
-                    const last = st?.last;
+                    const n = available ? qCount(c.testName) : null;
+                    const last = available ? st?.last : null;
                     let pct = null;
                     if (last) {
                         pct = st.totalSolved
                             ? Math.round((st.totalCorrect / st.totalSolved) * 100)
                             : (last.percent || 0);
                     }
-                    const toneClass = pct != null ? "tone-" + toneOf(pct) : "";
-                    const pctHtml = pct != null
-                        ? `<span class="pct">${pct}%</span>`
-                        : "";
+
+                    const toneClass = available ? ("tone-" + toneOf(pct)) : "tone-none";
+                    const lockedClass = available ? "" : "is-locked";
+
+                    const rightTop = available
+                        ? (pct != null ? `<span class="pct">${pct}%</span>` : `<span class="pct">0%</span>`)
+                        : `<span class="lock-badge"><i class="bi bi-lock-fill"></i> Locked</span>`;
 
                     const metaParts = [];
-                    if (n != null) metaParts.push(`<span><b>${n}</b> ta savol</span>`);
-                    if (!last) metaParts.push(`<span>Hali ishlanmagan</span>`);
+                    if (available && n != null) metaParts.push(`<span><b>${n}</b> ta savol</span>`);
+                    if (available && !last) metaParts.push(`<span>Hali ishlanmagan</span>`);
+                    if (!available) metaParts.push(`<span>Tez orada</span>`);
 
-                    const leftFoot = last
-                        ? `${last.correct}/${last.solved || last.total}`
-                        : "";
-                    const rightFoot = last && last.date
-                        ? `Oxirgi: ${pct}% (${fmtDate(last.date)})`
-                        : (last ? "" : "Boshlash");
+                    const leftFoot = (available && last) ? `${last.correct}/${last.solved || last.total}` : "";
+                    const rightFoot = available
+                        ? (last && last.date
+                            ? `Oxirgi: ${pct}% (${fmtDate(last.date)})`
+                            : `<span class="start-label">Boshlash</span>`)
+                        : `<span style="color:#94a3b8;font-weight:600">Mavjud emas</span>`;
 
                     return `
-                    <button type="button" class="tcard ${toneClass}"
+                    <button type="button" class="tcard ${toneClass} ${lockedClass}"
                         data-test-name="${c.testName}"
-                        data-title="${String(c.title).replace(/"/g, "&quot;")}">
+                        data-title="${String(c.title).replace(/"/g, "&quot;")}"
+                        data-locked="${available ? "0" : "1"}">
+                        
+${c.img ? `
+<div class="tc-img-wrap"
+     onclick="event.stopPropagation(); openImageModal('${c.img}')">
+    <img src="${c.img}" alt="${c.title}" loading="lazy">
+</div>` : ''}
+
                         <div class="tc-top">
                             <span class="tc-sub">Anatomy · YN</span>
-                            ${pctHtml}
+                            ${rightTop}
                         </div>
                         <div class="tc-title">${c.title}</div>
                         <div class="tc-meta">${metaParts.join("")}</div>
-                        ${stripHtml(pct)}
                         <div class="tc-foot">
                             <span>${leftFoot}</span>
                             <span>${rightFoot}</span>
@@ -995,42 +1500,64 @@
             } else {
                 container.className = "tests-list";
                 container.innerHTML = filtered.map((c) => {
+                    const available = isTestAvailable(c.testName);
                     const st = s.byTest[c.testName];
-                    const n = qCount(c.testName);
-                    const last = st?.last;
+                    const n = available ? qCount(c.testName) : null;
+                    const last = available ? st?.last : null;
                     let pct = null;
                     if (last) {
                         pct = st.totalSolved
                             ? Math.round((st.totalCorrect / st.totalSolved) * 100)
                             : (last.percent || 0);
                     }
-                    const toneClass = pct != null ? "tone-" + toneOf(pct) : "";
-                    const pctHtml = pct != null
-                        ? `<span class="pct">${pct}%</span>`
-                        : `<span class="pct" style="color:var(--ink-3)">—</span>`;
+
+                    const toneClass = available ? ("tone-" + toneOf(pct)) : "tone-none";
+                    const lockedClass = available ? "" : "is-locked";
+
+                    const rightPct = available
+                        ? (pct != null ? `<span class="pct">${pct}%</span>` : `<span class="pct">0%</span>`)
+                        : `<span class="lock-badge"><i class="bi bi-lock-fill"></i></span>`;
 
                     const metaParts = [];
-                    if (n != null) metaParts.push(`<span><b>${n}</b> ta savol</span>`);
-                    if (!last) metaParts.push(`<span>Hali ishlanmagan</span>`);
-
+                    if (available && n != null) metaParts.push(`<span><b>${n}</b> ta savol</span>`);
+                    if (available && !last) metaParts.push(`<span>Hali ishlanmagan</span>`);
+                    if (!available) metaParts.push(`<span>Tez orada</span>`);
                     return `
-                    <button type="button" class="trow ${toneClass}"
-                        data-test-name="${c.testName}"
-                        data-title="${String(c.title).replace(/"/g, "&quot;")}">
-                        <div class="tr-body">
-                            <div class="tr-sub">Anatomy · YN</div>
-                            <div class="tr-title">${c.title}</div>
-                            <div class="tc-meta">${metaParts.join("")}</div>
-                        </div>
-                        <div class="tr-strip">${stripHtml(pct)}</div>
-                        ${pctHtml}
-                        <i class="bi bi-chevron-right" style="color:var(--ink-3)"></i>
-                    </button>`;
+    <button type="button" class="trow ${toneClass} ${lockedClass}"
+        data-test-name="${c.testName}"
+        data-title="${String(c.title).replace(/"/g, "&quot;")}"
+        data-locked="${available ? "0" : "1"}">
+
+${c.img ? `
+<div class="trow-thumb"
+     onclick="event.preventDefault(); event.stopPropagation(); openImageModal('${c.img}')">
+    <img src="${c.img}" alt="${c.title}" loading="lazy">
+</div>` : ''}
+
+        <div class="tr-body">
+            <div class="tr-sub">Anatomy · YN</div>
+            <div class="tr-title">${c.title}</div>
+            <div class="tc-meta">${metaParts.join("")}</div>
+        </div>
+
+        ${rightPct}
+
+        <i class="bi bi-chevron-right"
+           style="color:var(--ink-3);font-size:14px"></i>
+    </button>`;
                 }).join("");
             }
 
             container.querySelectorAll("[data-test-name]").forEach((btn) => {
-                btn.onclick = () => startTestSafe(btn.dataset.testName);
+                btn.onclick = () => {
+                    const name = btn.dataset.testName;
+                    const locked = btn.dataset.locked === "1";
+                    if (locked) {
+                        openLockModal(name);
+                    } else {
+                        startTestSafe(name);
+                    }
+                };
             });
         }
 
@@ -1057,7 +1584,6 @@
             document.getElementById("btnCardView")?.addEventListener("click", () => setView("card"));
             document.getElementById("btnListView")?.addEventListener("click", () => setView("list"));
 
-            // apply initial active state
             document.getElementById("btnCardView")?.classList.toggle("active", currentView === "card");
             document.getElementById("btnListView")?.classList.toggle("active", currentView === "list");
 
