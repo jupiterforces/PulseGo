@@ -907,11 +907,11 @@ function setExamSessionMode(mode, opts = {}) {
   ensureExamModeToggle();
   updateExamModeToggleUI();
   updateExamHeader();
-  // Study = no timer; Exam = timer runs
   syncTimerWithSessionMode();
-  // Refresh controls if mid-question (hide/show explanation)
+  // Study = explanations; Exam = hide explanations + collapse right pane content
   try {
     if (document.getElementById("case-controls")) renderCaseControls();
+    document.dispatchEvent(new CustomEvent("uw-split-refresh"));
   } catch (e) {}
 }
 
@@ -2405,9 +2405,9 @@ function ensureExamHeaderStyles() {
       max-width: 100% !important;
     }
     body.exam-mode-active {
-      padding-top: 52px !important;
-      padding-bottom: 58px !important;
-      background: #f4f6f8 !important;
+      padding-top: 56px !important;
+      padding-bottom: 62px !important;
+      background: #e8edf5 !important;
       margin: 0 !important;
     }
 
@@ -2681,15 +2681,35 @@ function ensureExamHeaderStyles() {
       flex-direction: column;
       align-items: stretch;
       width: 100%;
-      max-width: 780px;
-      margin: 0 auto;
+      max-width: 100%;
+      margin: 0;
       background: transparent;
+      padding-left: 0;
+      padding-right: 0;
+      box-sizing: border-box;
+    }
+    body.exam-mode-active #test-screen {
+      max-width: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    body.exam-mode-active.uw-sidebar-open #test-screen {
+      padding-left: 118px !important;
+    }
+    @media (max-width: 900px) {
+      body.exam-mode-active.uw-sidebar-open #test-screen {
+        padding-left: 0 !important;
+      }
     }
     #test-screen > #question-container {
       position: relative;
       z-index: 1;
-      width: 100%;
-      padding: 1.25rem 1rem 1.5rem;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
       box-sizing: border-box;
     }
 
@@ -2716,21 +2736,25 @@ function ensureExamHeaderStyles() {
       right: 0.55rem;
       top: 50%;
       transform: translateY(-50%);
-      width: 1.65rem;
-      height: 1.65rem;
+      width: 1.75rem;
+      height: 1.75rem;
       border: 1px solid #cbd5e1;
       border-radius: 50%;
       background: #fff;
       color: #64748b;
-      font-size: 0.75rem;
-      display: inline-flex;
+      font-size: 0.8rem;
+      display: inline-flex !important;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 2;
+      z-index: 6;
       padding: 0;
       line-height: 1;
+      pointer-events: auto !important;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    body.exam-mode-active .mcq-option .exam-option-x i {
+      pointer-events: none;
     }
     body.exam-mode-active .exam-option-x:hover {
       background: #fee2e2;
@@ -2761,10 +2785,31 @@ function ensureExamHeaderStyles() {
       user-select: text;
     }
     body.exam-mode-active mark.exam-hl {
-      background: #fde047;
-      color: inherit;
-      padding: 0 0.1em;
+      background: var(--uw-hl, #fde047) !important;
+      color: inherit !important;
+      padding: 0 0.12em;
       border-radius: 2px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    #uwMarkerPalette {
+      display:none; position:fixed; z-index:11000;
+      background:#fff; border-radius:10px; padding:8px 10px;
+      box-shadow:0 10px 28px rgba(15,23,42,.28);
+      gap:8px; align-items:center;
+      font-family:Inter,system-ui,sans-serif;
+    }
+    #uwMarkerPalette.open { display:flex; }
+    #uwMarkerPalette .uw-hl-swatch {
+      width:26px; height:26px; border-radius:50%; border:2px solid #fff;
+      box-shadow:0 0 0 1px #cbd5e1; cursor:pointer; padding:0;
+    }
+    #uwMarkerPalette .uw-hl-swatch.active {
+      box-shadow:0 0 0 2px #3b5aa6;
+    }
+    #uwMarkerPalette .uw-hl-off {
+      border:none; background:#f1f5f9; color:#334155; font-size:12px;
+      font-weight:700; border-radius:6px; padding:4px 8px; cursor:pointer;
     }
     body.exam-mode-active .exam-flag-badge {
       display: inline-flex;
@@ -3097,6 +3142,7 @@ function showExamBottomBar() {
   const bar = createExamBottomBar();
   bar.style.display = "flex";
   updateExamBottomBar();
+  if (window.UWorldView) UWorldView.onQuestionRendered();
 }
 
 function hideExamBottomBar() {
@@ -3175,24 +3221,35 @@ function toggleExamTimerPause() {
 }
 
 function applyExamFontScale() {
-  const scale = examFontScale || 1;
+  // Prefer UWorld settings scale when present
+  let scale = examFontScale || 1;
+  try {
+    if (typeof uwSet === "object" && uwSet && uwSet.fontScale) {
+      scale = uwSet.fontScale;
+      examFontScale = scale;
+    }
+  } catch (e) {}
   document.documentElement.style.setProperty(
     "--exam-font-scale",
     String(scale),
   );
   const container = document.getElementById("question-container");
   if (container) {
-    container.style.fontSize = `${scale}rem`;
+    // use CSS var via class, avoid hard-coding rem on every node
+    container.style.fontSize = "";
     container
       .querySelectorAll(
-        ".mcq-question, .mcq-option, .mcq-option-text, .mcq-option-letter",
+        ".mcq-question, .mcq-option, .mcq-option-text, .mcq-option-letter, .mcq-explanation-body",
       )
       .forEach((el) => {
-        el.style.fontSize = `${scale}rem`;
+        el.style.fontSize = "";
       });
   }
   const label = document.getElementById("examFontScaleLabel");
   if (label) label.textContent = `${Math.round(scale * 100)}%`;
+  if (typeof $ === "function" && $("uwFsVal")) {
+    $("uwFsVal").textContent = Math.round(scale * 100) + "%";
+  }
 }
 
 function cycleExamFontSize() {
@@ -3540,8 +3597,19 @@ function toggleOptionStrike(btn, e) {
   if (e) {
     e.preventDefault();
     e.stopPropagation();
+    e.stopImmediatePropagation?.();
   }
+  if (!btn) return;
+  // Allow exclude even after answer is checked (UWorld does this for review)
   btn.classList.toggle("exam-struck");
+  // Visual feedback on the X button itself
+  const x = btn.querySelector(".exam-option-x");
+  if (x) {
+    x.setAttribute(
+      "aria-pressed",
+      btn.classList.contains("exam-struck") ? "true" : "false",
+    );
+  }
 }
 
 /* ---------- Text selection toolbar (highlight / copy / unhighlight) ---------- */
@@ -3714,12 +3782,30 @@ function onExamTextSelection(e) {
   const tip = document.getElementById("exam-sel-toolbar");
   if (tip && e?.target && tip.contains(e.target)) return;
   // Mobile needs a longer settle time for selection handles
-  setTimeout(() => {
-    if (captureExamSelection()) positionExamSelectionToolbar();
-  }, 40);
-  setTimeout(() => {
-    if (captureExamSelection()) positionExamSelectionToolbar();
-  }, 120);
+  const run = () => {
+    if (!captureExamSelection()) return;
+    // Marker mode ON → auto-highlight selection (UWorld-style)
+    if (
+      examHighlightMode &&
+      examSelectionRange &&
+      !examSelectionRange.collapsed
+    ) {
+      try {
+        const range = examSelectionRange.cloneRange();
+        applyExamHighlight(range);
+        window.getSelection()?.removeAllRanges();
+        hideExamSelectionToolbar(true);
+        examSelectionRange = null;
+        examSelectionText = "";
+        return;
+      } catch (err) {
+        console.warn("auto-highlight failed", err);
+      }
+    }
+    positionExamSelectionToolbar();
+  };
+  setTimeout(run, 40);
+  setTimeout(run, 120);
 }
 
 function onExamTextSelectionQuiet() {
@@ -3730,6 +3816,8 @@ function onExamTextSelectionQuiet() {
   const container = document.getElementById("question-container");
   if (!container || !sel.anchorNode || !container.contains(sel.anchorNode))
     return;
+  // Auto-path is handled on mouseup/touchend; quiet only positions toolbar when marker OFF
+  if (examHighlightMode) return;
   captureExamSelection();
   positionExamSelectionToolbar();
 }
@@ -3738,10 +3826,54 @@ function onExamTextSelectionQuiet() {
 function applyExamHighlight(range) {
   if (!range || range.collapsed) return false;
 
-  // Try simple path first
+  const color =
+    (typeof uwSet !== "undefined" && uwSet.highlightColor) ||
+    getComputedStyle(document.documentElement)
+      .getPropertyValue("--uw-hl")
+      .trim() ||
+    "#fde047";
+
+  // Preferred: browser hiliteColor (works across nodes)
+  try {
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    let ok = false;
+    try {
+      ok = document.execCommand("hiliteColor", false, color);
+    } catch (e1) {
+      try {
+        ok = document.execCommand("backColor", false, color);
+      } catch (e2) {}
+    }
+    if (ok) {
+      // normalize any font/span produced into mark.exam-hl
+      const container = document.getElementById("question-container");
+      if (container) {
+        container
+          .querySelectorAll(
+            'span[style*="background"], font[style*="background"]',
+          )
+          .forEach((el) => {
+            if (el.closest("mark.exam-hl")) return;
+            const mark = document.createElement("mark");
+            mark.className = "exam-hl";
+            mark.style.background = color;
+            while (el.firstChild) mark.appendChild(el.firstChild);
+            el.parentNode?.replaceChild(mark, el);
+          });
+      }
+      return true;
+    }
+  } catch (e) {
+    /* fall through */
+  }
+
+  // Try simple path
   try {
     const mark = document.createElement("mark");
     mark.className = "exam-hl";
+    mark.style.background = color;
     range.surroundContents(mark);
     return true;
   } catch (e) {
@@ -3799,6 +3931,8 @@ function applyExamHighlight(range) {
 
       const mark = document.createElement("mark");
       mark.className = "exam-hl";
+      mark.style.background =
+        (typeof uwSet !== "undefined" && uwSet.highlightColor) || "#fde047";
       mark.textContent = mid;
 
       const parent = textNode.parentNode;
@@ -4047,23 +4181,42 @@ function showQuestion(isNavigatingBack = false) {
   const locked = !!examQuestionResults[currentIndex];
 
   lq.a.forEach((ans, index) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
+    const btn = document.createElement("div");
+    btn.setAttribute("role", "button");
+    btn.tabIndex = 0;
     btn.className = "mcq-option";
+    btn.dataset.optionIndex = String(index);
     btn.innerHTML = `
       <div class="mcq-radio"></div>
       <div class="mcq-option-letter">${letters[index] || ""}.</div>
       <div class="mcq-option-text">${ans}</div>
-      <span class="exam-option-x" title="Chizib tashlash" aria-label="Chizib tashlash"><i class="bi bi-x"></i></span>
+      <button type="button" class="exam-option-x" title="Exclude / Strike" aria-label="Exclude option"><i class="bi bi-x-lg"></i></button>
     `;
     const xBtn = btn.querySelector(".exam-option-x");
-    xBtn.addEventListener("click", (e) => toggleOptionStrike(btn, e));
+    if (xBtn) {
+      xBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleOptionStrike(btn, e);
+      });
+      xBtn.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+      });
+    }
 
-    btn.onclick = (e) => {
+    const pick = (e) => {
       if (e.target.closest(".exam-option-x")) return;
-      if (locked || answerChecked) return;
+      if (locked || answerChecked || btn.classList.contains("exam-locked"))
+        return;
       selectAnswer(index);
     };
+    btn.addEventListener("click", pick);
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        pick(e);
+      }
+    });
     answerButtons.appendChild(btn);
   });
 
@@ -4095,7 +4248,8 @@ function showQuestion(isNavigatingBack = false) {
     const result = examQuestionResults[currentIndex];
     const buttons = document.querySelectorAll("#answer-buttons .mcq-option");
     buttons.forEach((btn) => {
-      btn.disabled = true;
+      btn.classList.add("exam-locked");
+      btn.setAttribute("aria-disabled", "true");
     });
     const correctIndex = q.correct;
     const selectedIndex = result?.selected ?? selectedAnswerIndex;
@@ -4123,7 +4277,8 @@ function showQuestion(isNavigatingBack = false) {
     const result = examQuestionResults[currentIndex];
     const buttons = document.querySelectorAll("#answer-buttons .mcq-option");
     buttons.forEach((btn) => {
-      btn.disabled = true;
+      btn.classList.add("exam-locked");
+      btn.setAttribute("aria-disabled", "true");
     });
     const correctIndex = q.correct;
     const selectedIndex = result?.selected ?? selectedAnswerIndex;
@@ -4152,6 +4307,7 @@ function showQuestion(isNavigatingBack = false) {
   updateExamNoteDisplay();
   applyExamFontScale();
 }
+
 function selectAnswer(selectedIndex) {
   if (answerChecked || examQuestionResults[currentIndex]) return;
 
@@ -4232,7 +4388,8 @@ function checkCurrentAnswer() {
   const selectedIndex = selectedAnswerIndex;
 
   buttons.forEach((btn) => {
-    btn.disabled = true;
+    btn.classList.add("exam-locked");
+    btn.setAttribute("aria-disabled", "true");
     btn.classList.remove("active");
   });
   if (buttons[correctIndex]) buttons[correctIndex].classList.add("correct");
@@ -4247,7 +4404,28 @@ function checkCurrentAnswer() {
   updateExamHeader();
 }
 function renderCaseControls() {
-  const controls = document.getElementById("case-controls");
+  // Always target the live controls node (may live inside split left)
+  let controls = document.getElementById("case-controls");
+  if (!controls) return;
+
+  // Remove orphaned check/next buttons left outside controls (mode-switch bug)
+  document
+    .querySelectorAll(
+      "#question-container .mcq-check-btn, #question-container .mcq-next-btn",
+    )
+    .forEach((btn) => {
+      if (!controls.contains(btn)) btn.remove();
+    });
+  document
+    .querySelectorAll("#question-container .exam-feedback")
+    .forEach((el) => {
+      if (!controls.contains(el)) el.remove();
+    });
+  // Extra case-controls nodes (should never happen)
+  document.querySelectorAll("#case-controls").forEach((el, i) => {
+    if (i > 0) el.remove();
+  });
+  controls = document.getElementById("case-controls");
   if (!controls) return;
 
   const q = currentTest[currentIndex];
@@ -4257,7 +4435,7 @@ function renderCaseControls() {
   const imgField = q?.img || pickExplanationImg(q);
   const hasImgs = explImgList(imgField).length > 0;
   const showExplanationBlock =
-    !isExamStrictMode() && (!!explanationText || hasImgs);
+    !isExamStrictMode() && answerChecked && (!!explanationText || hasImgs);
 
   if (!answerChecked) {
     controls.innerHTML = `
@@ -4266,6 +4444,9 @@ function renderCaseControls() {
       </button>`;
     const checkBtn = document.getElementById("check-answer-btn");
     if (checkBtn) checkBtn.onclick = checkCurrentAnswer;
+    try {
+      document.dispatchEvent(new CustomEvent("uw-split-refresh"));
+    } catch (e) {}
     return;
   }
 
@@ -4298,6 +4479,9 @@ function renderCaseControls() {
 
   const nextBtn = document.getElementById("next-question-btn");
   if (nextBtn) nextBtn.onclick = nextQuestion;
+  try {
+    document.dispatchEvent(new CustomEvent("uw-split-refresh"));
+  } catch (e) {}
 }
 
 function finishCaseByTime() {
@@ -6911,3 +7095,1781 @@ Object.defineProperty(window, "answerChecked", {
   },
   configurable: true,
 });
+
+/* ============================================================================
+   UWORLD-STYLE UI — PASTE THIS AT THE VERY END OF YOUR TEST SCRIPT FILE
+   (must stay in the same file/module so it can reuse your existing logic)
+============================================================================ */
+(function UWorldUI() {
+  "use strict";
+
+  /* ---------------- lazy singletons ---------------- */
+  let __uwBuilt = false;
+  let __uwStylesDone = false;
+  let __splitObs = null;
+  let __splitApplying = false;
+
+  const UW_SET_KEY = "pulsego_uw_settings_v2";
+  const uwSet = Object.assign(
+    {
+      fontScale: 1,
+      fontWeight: 500,
+      theme: "light",
+      split: true,
+      showUnsubmitted: true,
+      showTimer: true,
+      stopOnBlur: false,
+      lineWidth: 100,
+      textAlign: "left",
+      imgAlign: "center",
+      sidebarSpace: true,
+      sidebarAuto: true,
+      sidebarHover: false,
+      highlightColor: "#fde047",
+    },
+    (() => {
+      try {
+        return JSON.parse(localStorage.getItem(UW_SET_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    })(),
+  );
+  const saveUwSet = () => {
+    try {
+      localStorage.setItem(UW_SET_KEY, JSON.stringify(uwSet));
+    } catch (e) {}
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function uwToast(msg) {
+    let t = $("uwToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "uwToast";
+      t.style.cssText =
+        "position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:20000;" +
+        "background:#1f2937;color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;" +
+        "font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:opacity .2s;pointer-events:none;";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = "1";
+    clearTimeout(t.__h);
+    t.__h = setTimeout(() => (t.style.opacity = "0"), 1800);
+  }
+
+  /* ---------------- CSS ---------------- */
+  function injectUWStyles() {
+    // v3: always replace stylesheet so layout fixes apply after deploy
+    const old =
+      document.getElementById("uw-ui-style") ||
+      document.getElementById("uw-ui-style-v4");
+    if (old) old.remove();
+    __uwStylesDone = true;
+    const st = document.createElement("style");
+    st.id = "uw-ui-style-v4";
+    st.textContent = `
+/* ===== page background ===== */
+body.exam-mode-active { background:#e8edf5 !important; padding-top:48px !important; padding-bottom:52px !important; }
+body.exam-mode-active #test-screen { max-width:100% !important; width:100% !important; margin:0 !important; }
+body.exam-mode-active #question-container {
+  max-width:100% !important; margin:0 !important; width:100% !important;
+  box-sizing:border-box; padding:0 !important;
+}
+body.exam-mode-active #test-screen {
+  padding-left:0 !important; padding-right:0 !important;
+}
+
+/* hide the old casesmodal bar completely */
+#exam-bar, .tg-test-header { display:none !important; }
+
+/* ===== TOP BAR (taller, UWorld-like) ===== */
+#uw-topbar {
+  position:fixed; top:0; left:0; right:0; height:48px; z-index:1060;
+  display:flex; align-items:center; gap:4px; padding:0 8px 0 6px;
+  background:#3d5cbf;
+  color:#fff; box-shadow:0 1px 4px rgba(20,35,80,.25);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+}
+#uw-topbar button { background:transparent; border:none; color:#fff; cursor:pointer; font-family:inherit; }
+.uw-tb-left { display:flex; align-items:center; gap:8px; min-width:0; flex:1; }
+#uwMenuBtn { font-size:22px; line-height:1; padding:4px 8px; border-radius:6px; }
+#uwMenuBtn:hover { background:rgba(255,255,255,.14); }
+.uw-item-info { line-height:1.15; white-space:nowrap; }
+.uw-item-top { font-size:14px; font-weight:700; }
+.uw-item-sub { font-size:11px; opacity:.85; }
+#uwMarkBtn {
+  display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:600;
+  padding:5px 10px; border-radius:6px; margin-left:2px;
+}
+#uwMarkBtn:hover { background:rgba(255,255,255,.14); }
+#uwMarkBtn.flagged { color:#ffd54f; }
+#uwMarkBtn.flagged i { color:#ffd54f; }
+.uw-tb-center {
+  display:flex; align-items:center; gap:2px;
+  position:absolute; left:50%; transform:translateX(-50%);
+}
+.uw-nav {
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:3px 10px; border-radius:6px; min-width:52px;
+}
+.uw-nav i { font-size:18px; line-height:1; }
+.uw-nav span { font-size:10px; opacity:.9; font-weight:600; }
+.uw-nav:hover:not(:disabled) { background:rgba(255,255,255,.14); }
+.uw-nav:disabled { opacity:.35; cursor:default; }
+.uw-tb-right { display:flex; align-items:center; gap:0; margin-left:auto; flex:1; justify-content:flex-end; }
+.uw-tb-right .uw-tool {
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:3px 8px; border-radius:6px; min-width:48px;
+}
+.uw-tb-right .uw-tool i { font-size:18px; line-height:1; }
+.uw-tb-right .uw-tool span { font-size:9.5px; opacity:.9; white-space:nowrap; font-weight:600; }
+.uw-tb-right .uw-tool:hover { background:rgba(255,255,255,.14); }
+.uw-tb-right .uw-tool.active { background:rgba(255,255,255,.2); }
+.uw-tb-right .uw-tool.active i { color:#c8f57a; }
+/* More menu (mobile) */
+#uwMoreBtn { display:none; }
+#uwMoreMenu {
+  display:none; position:absolute; top:48px; right:8px; z-index:1070;
+  background:#fff; color:#1e293b; border-radius:10px; min-width:200px;
+  box-shadow:0 12px 32px rgba(15,23,42,.25); padding:6px 0;
+  font-family:Inter,system-ui,sans-serif;
+}
+#uwMoreMenu.open { display:block; }
+#uwMoreMenu button {
+  display:flex; align-items:center; gap:10px; width:100%;
+  padding:10px 14px; border:none; background:transparent; color:#1e293b;
+  font-size:14px; font-weight:600; cursor:pointer; text-align:left;
+}
+#uwMoreMenu button:hover { background:#eef2ff; }
+#uwMoreMenu button i { font-size:18px; width:22px; text-align:center; color:#3b5aa6; }
+@media(max-width:900px){
+  .uw-tb-right .uw-tool span, .uw-nav span { display:none; }
+  .uw-item-sub { display:none; }
+  .uw-tb-right .uw-tool { min-width:40px; padding:6px 8px; }
+}
+@media(max-width:700px){
+  /* phone: only essential icons on bar; rest in More menu */
+  .uw-tool-desktop { display:none !important; }
+  #uwMoreBtn { display:flex !important; }
+  .uw-nav { min-width:40px; padding:6px 8px; }
+  #uwMarkBtn span { display:none; }
+  .uw-item-top { font-size:14px; }
+}
+
+/* ===== LEFT SIDEBAR ===== */
+#uwSidebar {
+  position:fixed; top:48px; bottom:52px; left:0; width:118px; z-index:1055;
+  background:#f7f9fd; border-right:1px solid #dbe2ef; overflow-y:auto;
+  padding:6px 0; transition:transform .18s ease; font-family:Inter,system-ui,sans-serif;
+}
+body:not(.uw-sidebar-open) #uwSidebar { transform:translateX(-118px); }
+#uwSidebar .uw-sb-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:7px 12px; font-size:14px; color:#33415c; cursor:pointer; position:relative;
+}
+#uwSidebar .uw-sb-item:hover { background:#e8eefb; }
+#uwSidebar .uw-sb-item.current { background:#3b5aa6; color:#fff; font-weight:700; }
+#uwSidebar .uw-sb-item.current .uw-dot { border-color:#fff; }
+.uw-status { display:flex; align-items:center; gap:5px; }
+.uw-dot { width:9px; height:9px; border-radius:50%; border:2px solid #b6c2d9; display:inline-block; }
+.uw-dot.seen { background:#4a90e2; border-color:#4a90e2; }
+.uw-dot.unsubmitted { background:#f5a623; border-color:#f5a623; }
+.uw-x { color:#e03131; font-weight:800; font-size:13px; line-height:1; }
+.uw-flagdot { position:absolute; right:4px; top:50%; transform:translateY(-50%);
+  width:8px; height:8px; border-radius:50%; background:#e03131; }
+
+/* ===== BOTTOM BAR (exact UWorld layout) ===== */
+#uw-bottombar {
+  position:fixed; bottom:0; left:0; right:0; height:52px; z-index:1060;
+  display:flex; align-items:center; justify-content:space-between;
+  background:#2c4aa0;
+  box-shadow:0 -1px 6px rgba(20,35,80,.35);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  padding:0 10px env(safe-area-inset-bottom,0);
+  color:#fff;
+}
+#uw-bottombar .uw-bb-left {
+  display:flex; align-items:center; gap:10px; flex-shrink:0;
+  font-size:13px; font-weight:600; padding-left:4px; min-width:0;
+}
+#uw-bottombar .uw-bb-left .uw-elapsed-label { opacity:.9; white-space:nowrap; }
+#uw-bottombar .uw-bb-left #uwElapsedTime {
+  font-variant-numeric:tabular-nums; letter-spacing:.02em; font-weight:700;
+}
+#uw-bottombar .uw-bb-left .uw-lock {
+  display:inline-flex; align-items:center; gap:6px; opacity:.85; margin-left:6px;
+}
+#uw-bottombar .uw-bb-left .uw-lock i { font-size:14px; }
+#uw-bottombar .uw-bb-right {
+  display:flex; align-items:stretch; height:100%; margin-left:auto;
+}
+#uw-bottombar .uw-bbtn {
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:2px; background:transparent; border:none; color:#fff;
+  font-size:10.5px; font-weight:600; cursor:pointer; font-family:inherit;
+  padding:0 12px; min-width:72px; height:100%;
+}
+#uw-bottombar .uw-bbtn i { font-size:18px; line-height:1; }
+#uw-bottombar .uw-bbtn:hover { background:rgba(255,255,255,.12); }
+#uwEndBlock i { color:#ff4d4d; }
+#uwEndBlock:hover { background:rgba(220,38,38,.28) !important; }
+@media(max-width:900px){
+  #uw-bottombar .uw-bbtn span { display:none; }
+  #uw-bottombar .uw-bbtn { min-width:44px; padding:0 8px; }
+  #uw-bottombar .uw-bbtn i { font-size:20px; }
+  #uw-bottombar .uw-bb-left .uw-elapsed-label { font-size:12px; }
+}
+@media(max-width:560px){
+  #uw-bottombar .uw-bb-left .uw-elapsed-label { display:none; }
+  #uw-bottombar .uw-bb-left #uwElapsedTime { font-size:13px; }
+}
+#uw-bottombar .uw-bb-left {
+  cursor:pointer; border-radius:6px; padding:4px 8px;
+  transition:background .15s;
+}
+#uw-bottombar .uw-bb-left:hover { background:rgba(255,255,255,.1); }
+#uw-bottombar .uw-bb-signal { font-size:16px; opacity:.95; margin-right:2px; }
+.uw-mode-pop {
+  display:none; position:fixed; left:10px; bottom:58px; z-index:12050;
+  background:#fff; color:#1e293b; border-radius:12px; min-width:240px;
+  box-shadow:0 14px 40px rgba(15,23,42,.28); padding:10px 0;
+  font-family:Inter,system-ui,sans-serif;
+}
+.uw-mode-pop.open { display:block; }
+.uw-mode-pop .uw-mode-title {
+  font-size:12px; font-weight:700; color:#64748b; text-transform:uppercase;
+  letter-spacing:.04em; padding:4px 14px 8px;
+}
+.uw-mode-pop .uw-mode-opt {
+  display:flex; flex-direction:column; gap:2px; padding:10px 14px;
+  cursor:pointer; margin:0;
+}
+.uw-mode-pop .uw-mode-opt:hover { background:#eef2ff; }
+.uw-mode-pop .uw-mode-opt span { font-weight:700; font-size:14px; color:#1e293b; }
+.uw-mode-pop .uw-mode-opt small { color:#64748b; font-size:12px; }
+.uw-mode-pop .uw-mode-opt input { margin-right:8px; accent-color:#3b5bdb; }
+.uw-mode-pop .uw-mode-opt { flex-direction:row; flex-wrap:wrap; align-items:flex-start; gap:6px 8px; }
+.uw-mode-pop .uw-mode-opt span, .uw-mode-pop .uw-mode-opt small { flex:1 1 100%; margin-left:22px; margin-top:-20px; }
+.uw-mode-pop .uw-mode-opt span { margin-top:-2px; }
+
+
+/* ===== QUESTION CARD (UWorld look) ===== */
+body.exam-mode-active #question-container {
+  background:#eef2f8; border-radius:0; padding:0 !important;
+  box-shadow:none; margin:0 !important; min-height:calc(100vh - 100px);
+  width:100% !important; max-width:100% !important;
+}
+body.exam-mode-active #question-container:not(.uw-splitting) {
+  background:#fff; padding:20px 24px 28px !important;
+}
+body.exam-mode-active .mcq-question {
+  font-weight:var(--uw-fw,500); text-align:var(--uw-ta,left);
+  font-size:calc(15.5px * var(--exam-font-scale,1));
+  line-height:1.55; color:#1e293b; margin:0 0 16px;
+}
+body.exam-mode-active .uw-split-left .mcq-question {
+  font-size:calc(15.5px * var(--exam-font-scale,1));
+}
+body.exam-mode-active .uw-split-right .mcq-explanation-body {
+  font-size:calc(14.5px * var(--exam-font-scale,1));
+  line-height:1.6; color:#1e293b;
+}
+body.exam-mode-active .mcq-options { margin-top:8px; }
+body.exam-mode-active .mcq-photo, body.exam-mode-active .mcq-explanation-img { text-align:var(--uw-ia,center); }
+body.exam-mode-active .mcq-option {
+  display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left;
+  background:#fff; border:1px solid #d5dce8; border-radius:8px;
+  padding:12px 14px; margin-bottom:8px; cursor:pointer;
+  transition:border-color .12s ease, background .12s ease; position:relative;
+  font-size:calc(14.5px * var(--exam-font-scale,1));
+  line-height:1.45; color:#1e293b;
+}
+body.exam-mode-active .mcq-option-letter { font-weight:700; color:#334155; min-width:1.4em; }
+body.exam-mode-active .mcq-option-text { flex:1; min-width:0; }
+body.exam-mode-active .mcq-option:hover:not(:disabled) { border-color:#7a99d9; background:#f5f8ff; }
+body.exam-mode-active .mcq-radio {
+  width:19px; height:19px; border-radius:50%; border:2px solid #9aa7bd;
+  flex-shrink:0; margin-top:1px; transition:.12s;
+}
+body.exam-mode-active .mcq-option.active { border-color:#2f6fed; background:#eef4ff; }
+body.exam-mode-active .mcq-option.active .mcq-radio { border-color:#2f6fed;
+  background:radial-gradient(circle,#2f6fed 42%,transparent 46%); }
+body.exam-mode-active .mcq-option.correct { border-color:#2e9e5b; background:#eafaf0; }
+body.exam-mode-active .mcq-option.correct .mcq-radio { border-color:#2e9e5b;
+  background:radial-gradient(circle,#2e9e5b 42%,transparent 46%); }
+body.exam-mode-active .mcq-option.wrong { border-color:#d64545; background:#fdeeee; }
+body.exam-mode-active .mcq-option.wrong .mcq-radio { border-color:#d64545;
+  background:radial-gradient(circle,#d64545 42%,transparent 46%); }
+body.exam-mode-active .mcq-option:disabled { cursor:default; }
+body.exam-mode-active .mcq-option:disabled .exam-option-x,
+body.exam-mode-active .mcq-option .exam-option-x {
+  pointer-events:auto !important; cursor:pointer !important; opacity:1 !important;
+}
+body.exam-mode-active .exam-option-x {
+  position:absolute !important;
+  right:0.5rem !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  width:1.7rem !important;
+  height:1.7rem !important;
+  border:1px solid #cbd5e1 !important;
+  border-radius:50% !important;
+  background:#fff !important;
+  color:#64748b !important;
+  font-size:0.85rem !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  z-index:20 !important;
+  padding:0 !important;
+  line-height:1 !important;
+  pointer-events:auto !important;
+  flex-shrink:0 !important;
+}
+body.exam-mode-active .exam-option-x:hover {
+  background:#fee2e2 !important; border-color:#f87171 !important; color:#b91c1c !important;
+}
+body.exam-mode-active .mcq-option.exam-struck {
+  opacity:0.55 !important;
+}
+body.exam-mode-active .mcq-option.exam-struck .mcq-option-text,
+body.exam-mode-active .mcq-option.exam-struck .mcq-option-letter {
+  text-decoration:line-through !important;
+  color:#94a3b8 !important;
+}
+body.exam-mode-active .mcq-option.exam-struck .exam-option-x {
+  background:#fee2e2 !important; border-color:#f87171 !important; color:#b91c1c !important;
+}
+body.exam-mode-active .mcq-option { padding-right:2.6rem !important; }
+body.exam-mode-active .mcq-check-btn, body.exam-mode-active .mcq-next-btn {
+  background:#3b5aa6; border-radius:6px; font-weight:700; letter-spacing:.02em;
+  box-shadow:0 2px 6px rgba(59,90,166,.35);
+}
+body.exam-mode-active .mcq-check-btn.ready { background:#2f6fed; }
+body.exam-mode-active .mcq-feedback, body.exam-mode-active .exam-feedback { border-radius:8px; }
+
+/* themes */
+body.uw-theme-dark #question-container,
+body.uw-theme-dark .uw-split-left,
+body.uw-theme-dark .uw-split-right,
+body.uw-theme-dark .mcq-option {
+  background:#1e2430 !important; color:#e2e8f0 !important; border-color:#374151 !important;
+}
+body.uw-theme-dark #question-container .mcq-question,
+body.uw-theme-dark .mcq-option-text,
+body.uw-theme-dark .mcq-explanation-body { color:#e2e8f0 !important; }
+body.uw-theme-dark #question-container.uw-splitting { background:#0f1420 !important; }
+body.uw-theme-sepia #question-container,
+body.uw-theme-sepia .uw-split-left,
+body.uw-theme-sepia .uw-split-right,
+body.uw-theme-sepia .mcq-option {
+  background:#f4ecd8 !important; color:#4b3a1e !important; border-color:#d9c9a3 !important;
+}
+body.uw-theme-sepia .mcq-explanation-body { color:#4b3a1e !important; }
+
+/* split view — left question, right explanation (desktop) */
+#question-container.uw-splitting {
+  background:#eef2f8 !important; box-shadow:none !important; padding:0 !important;
+  height:calc(100vh - 100px); min-height:calc(100vh - 100px);
+  max-height:calc(100vh - 100px); overflow:hidden !important;
+}
+.uw-split-wrap {
+  display:flex; gap:0; align-items:stretch; width:100%;
+  height:100%; min-height:0; max-height:100%;
+  overflow:hidden;
+}
+.uw-split-left {
+  flex:1.05; background:#fff; border-radius:0; padding:18px 22px 24px;
+  box-shadow:none; min-width:0; border-right:1px solid #cfd8ea;
+  overflow-x:hidden; overflow-y:auto;
+  height:100%; max-height:100%;
+  -webkit-overflow-scrolling:touch;
+}
+.uw-split-right {
+  flex:1; background:#fff; border-radius:0; padding:14px 18px 24px;
+  box-shadow:none; min-width:0;
+  overflow-x:hidden; overflow-y:auto;
+  height:100%; max-height:100%;
+  -webkit-overflow-scrolling:touch;
+}
+/* explanation: plain white, no green tint */
+body.exam-mode-active .mcq-explanation,
+body.exam-mode-active .uw-split-right .mcq-explanation {
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+body.exam-mode-active .mcq-explanation-title { display:none !important; }
+body.exam-mode-active .mcq-explanation-body {
+  background:transparent !important;
+  color:#1e293b !important;
+  padding:4px 0 12px !important;
+}
+.uw-expl-head {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; margin-bottom:12px; padding-bottom:10px;
+  border-bottom:1px solid #dbe2ef;
+}
+.uw-expl-head > span {
+  font-weight:700; font-size:15px; color:#1e293b;
+  border:1px solid #cbd5e1; border-radius:6px; padding:6px 12px; background:#fff;
+}
+.uw-ai-tutor {
+  border:none; background:#3b5bdb; color:#fff; font-weight:700;
+  font-size:13px; border-radius:8px; padding:8px 14px; cursor:pointer;
+  white-space:nowrap;
+}
+.uw-ai-tutor:hover { background:#2f4ab8; }
+.uw-expl-placeholder { color:#94a3b8; font-size:14px; padding:24px 8px; }
+@media(max-width:900px){
+  .uw-split-wrap{ flex-direction:column; min-height:0; }
+  .uw-split-left { border-right:none; border-bottom:1px solid #cfd8ea; }
+}
+
+/* marker color palette — always on top */
+#uwMarkerPalette {
+  display:none !important; position:fixed !important; z-index:30000 !important;
+  background:#fff !important; border-radius:12px !important; padding:10px 12px !important;
+  box-shadow:0 12px 32px rgba(15,23,42,.35) !important;
+  gap:8px !important; align-items:center !important;
+  font-family:Inter,system-ui,sans-serif !important;
+  border:1px solid #e2e8f0 !important;
+}
+#uwMarkerPalette.open { display:flex !important; }
+#uwMarkerPalette .uw-hl-swatch {
+  width:28px !important; height:28px !important; border-radius:50% !important;
+  border:2px solid #fff !important; box-shadow:0 0 0 1px #cbd5e1 !important;
+  cursor:pointer !important; padding:0 !important;
+}
+#uwMarkerPalette .uw-hl-swatch.active { box-shadow:0 0 0 2px #3b5bdb !important; }
+#uwMarkerPalette .uw-hl-off {
+  border:none !important; background:#f1f5f9 !important; color:#334155 !important;
+  font-size:12px !important; font-weight:700 !important; border-radius:6px !important;
+  padding:5px 10px !important; cursor:pointer !important;
+}
+
+/* ===== NOTES MODAL ===== */
+#uwNotesModal .modal-content { border-radius:12px; overflow:hidden; border:none; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+#uwNotesModal .uw-notes-head {
+  background:linear-gradient(180deg,#4160a8,#35549c); color:#fff;
+  display:flex; align-items:center; gap:10px; padding:10px 14px; cursor:move; user-select:none;
+}
+#uwNotesModal .uw-notes-head .t { flex:1; text-align:center; font-weight:700; font-size:15px; }
+#uwNotesModal .uw-notes-head button { background:transparent; border:none; color:#fff; font-size:16px; padding:2px 6px; }
+#uwNotesModal .uw-notes-head .uw-x-btn { background:#e03131; border-radius:5px; width:26px; height:26px; line-height:1; font-weight:800; }
+#uwNotesModal .uw-notes-tools { display:flex; gap:2px; padding:8px 10px; border-bottom:1px solid #e5e9f2; flex-wrap:wrap; }
+#uwNotesModal .uw-notes-tools button {
+  border:1px solid #dbe2ef; background:#fff; border-radius:5px; width:32px; height:30px; color:#475569;
+}
+#uwNotesModal .uw-notes-tools button:hover { background:#eef4ff; color:#2f6fed; }
+#uwNotesModal .uw-notes-body { min-height:170px; max-height:44vh; overflow-y:auto; padding:14px 16px; outline:none; font-size:14.5px; color:#1f2937; }
+#uwNotesModal .uw-notes-body:empty:before { content:attr(data-ph); color:#9aa4b8; }
+#uwNotesModal .uw-notes-foot { display:flex; gap:10px; padding:12px 14px; background:#f3f6fc; }
+#uwNotesModal .uw-notes-foot .btn { flex:1; font-weight:700; border-radius:6px; }
+#uwNotesModal .uw-notes-foot .btn-primary { background:#3b5aa6; border-color:#3b5aa6; }
+
+/* ===== SETTINGS PANEL ===== */
+#uwSettingsPanel {
+  position:fixed; top:48px; right:0; bottom:52px; width:330px; max-width:92vw; z-index:12000;
+  background:#fff; box-shadow:-6px 0 24px rgba(16,24,40,.18); overflow-y:auto;
+  font-family:Inter,system-ui,sans-serif; transform:translateX(105%); transition:transform .2s ease;
+  border-left:1px solid #e5e9f2;
+}
+#uwSettingsPanel.open { transform:none; }
+#uwSettingsPanel .uw-sp-head {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 16px; border-bottom:1px solid #e5e9f2; font-weight:800; font-size:16px;
+}
+#uwSettingsPanel .uw-sp-head button { background:#3b5aa6; color:#fff; border:none; border-radius:50%; width:26px; height:26px; }
+#uwSettingsPanel .uw-row { padding:12px 16px; border-bottom:1px solid #eef1f7; }
+#uwSettingsPanel .uw-row label { font-size:13px; font-weight:600; color:#33415c; display:block; margin-bottom:6px; }
+#uwSettingsPanel .uw-row .uw-ctl { display:flex; align-items:center; gap:8px; }
+#uwSettingsPanel .uw-row .uw-ctl input[type=range] { flex:1; accent-color:#3b5aa6; }
+#uwSettingsPanel .uw-pill {
+  border:1px solid #d5dce8; background:#fff; border-radius:999px; padding:5px 12px;
+  font-size:12px; font-weight:700; color:#475569; cursor:pointer;
+}
+#uwSettingsPanel .uw-pill.active { background:#3b5aa6; border-color:#3b5aa6; color:#fff; }
+#uwSettingsPanel .uw-theme-dot { width:26px; height:26px; border-radius:50%; border:2px solid #cbd5e1; cursor:pointer; }
+#uwSettingsPanel .uw-theme-dot.active { border-color:#3b5aa6; box-shadow:0 0 0 3px rgba(59,90,166,.25); }
+.uw-switch { position:relative; width:40px; height:22px; flex-shrink:0; }
+.uw-switch input { opacity:0; width:0; height:0; }
+.uw-switch .sl { position:absolute; inset:0; background:#cbd5e1; border-radius:999px; transition:.15s; cursor:pointer; }
+.uw-switch .sl:before { content:""; position:absolute; width:16px; height:16px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.15s; }
+.uw-switch input:checked + .sl { background:#3b5aa6; }
+.uw-switch input:checked + .sl:before { transform:translateX(18px); }
+.uw-align-btn { border:1px solid #dbe2ef; background:#fff; border-radius:6px; width:34px; height:30px; color:#475569; }
+.uw-align-btn.active { background:#3b5aa6; color:#fff; border-color:#3b5aa6; }
+
+/* generic center modal */
+.uw-modal-mask { position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:11900; display:flex; align-items:center; justify-content:center; padding:16px; }
+.uw-modal-box { background:#fff; border-radius:12px; width:100%; max-width:420px; max-height:80vh; overflow-y:auto; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+.uw-modal-box.wide { max-width:680px; }
+.uw-modal-head { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid #e5e9f2; font-weight:800; }
+.uw-modal-head .uw-x2 { background:#e03131; color:#fff; border:none; border-radius:5px; width:24px; height:24px; font-weight:800; line-height:1; }
+.uw-modal-body { padding:14px 16px; }
+.uw-kbd { display:inline-block; border:1px solid #cbd5e1; border-bottom-width:2px; background:#f8fafc; border-radius:5px; padding:1px 7px; font-size:12px; font-weight:700; color:#334155; }
+
+/* calculator */
+#uwCalcDisplay { width:100%; border:1px solid #dbe2ef; border-radius:8px; padding:12px; font-size:22px; text-align:right; font-weight:700; margin-bottom:10px; background:#f8fafc; }
+.uw-calc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.uw-calc-grid button { padding:12px 0; border-radius:8px; border:1px solid #dbe2ef; background:#fff; font-weight:700; font-size:16px; }
+.uw-calc-grid button:hover { background:#eef4ff; }
+.uw-calc-grid .op { background:#f3f6fc; }
+.uw-calc-grid .eq { background:#3b5aa6; color:#fff; border-color:#3b5aa6; }
+`;
+    document.head.appendChild(st);
+  }
+
+  /* ---------------- build DOM ---------------- */
+  function buildUW() {
+    if (__uwBuilt) return;
+    __uwBuilt = true;
+
+    /* top bar */
+    const top = document.createElement("div");
+    top.id = "uw-topbar";
+    top.innerHTML = `
+      <div class="uw-tb-left">
+        <button id="uwMenuBtn" title="Savollar ro'yxati"><i class="bi bi-list"></i></button>
+        <div class="uw-item-info">
+          <div class="uw-item-top">Item <span id="uwItemNum">1</span> of <span id="uwItemTotal">1</span></div>
+          <div class="uw-item-sub">Question Id: <span id="uwQid">—</span></div>
+        </div>
+        <button id="uwMarkBtn" title="Belgilash (F)"><i class="bi bi-flag"></i><span>Mark</span></button>
+      </div>
+      <div class="uw-tb-center">
+        <button class="uw-nav" id="uwPrevBtn"><i class="bi bi-skip-start-fill"></i><span>Previous</span></button>
+        <button class="uw-nav" id="uwNextBtn"><i class="bi bi-skip-end-fill"></i><span>Next</span></button>
+      </div>
+      <div class="uw-tb-right">
+        <button class="uw-tool uw-tool-desktop" id="uwShortcutsBtn" title="Klaviatura buyruqlari"><i class="bi bi-keyboard"></i><span>Shortcuts</span></button>
+        <button class="uw-tool uw-tool-desktop" id="uwFsBtn" title="Full Screen"><i class="bi bi-arrows-fullscreen"></i><span>Full Screen</span></button>
+        <button class="uw-tool" id="uwMarkerBtn" title="Marker (H)"><i class="bi bi-highlighter"></i><span>Marker</span></button>
+        <button class="uw-tool uw-tool-desktop" id="uwLabsBtn" title="Lab Values"><i class="bi bi-flask"></i><span>Lab Values</span></button>
+        <button class="uw-tool" id="uwNotesBtn" title="Notes (N)"><i class="bi bi-clipboard2"></i><span>Notes</span></button>
+        <button class="uw-tool uw-tool-desktop" id="uwCalcBtn" title="Calculator"><i class="bi bi-calculator"></i><span>Calculator</span></button>
+        <button class="uw-tool uw-tool-desktop" id="uwSettingsBtn" title="Settings"><i class="bi bi-gear"></i><span>Settings</span></button>
+        <button class="uw-tool" id="uwMoreBtn" title="More"><i class="bi bi-three-dots-vertical"></i><span>More</span></button>
+      </div>
+      <div id="uwMoreMenu" role="menu">
+        <button type="button" data-more="shortcuts"><i class="bi bi-keyboard"></i> Shortcuts</button>
+        <button type="button" data-more="fs"><i class="bi bi-arrows-fullscreen"></i> Full Screen</button>
+        <button type="button" data-more="labs"><i class="bi bi-flask"></i> Lab Values</button>
+        <button type="button" data-more="calc"><i class="bi bi-calculator"></i> Calculator</button>
+        <button type="button" data-more="settings"><i class="bi bi-gear"></i> Settings</button>
+      </div>`;
+    document.body.appendChild(top);
+
+    /* sidebar */
+    const sb = document.createElement("aside");
+    sb.id = "uwSidebar";
+    document.body.appendChild(sb);
+
+    /* bottom bar */
+    const bb = document.createElement("div");
+    bb.id = "uw-bottombar";
+    bb.innerHTML = `
+      <div class="uw-bb-left" id="uwElapsedBtn" title="Change mode (Study / Exam)" role="button" tabindex="0">
+        <i class="bi bi-broadcast-pin uw-bb-signal"></i>
+        <span class="uw-elapsed-label">Block Time Elapsed:</span>
+        <span id="uwElapsedTime">00:00:00</span>
+        <span class="uw-lock" title="Session locks"><i class="bi bi-lock-fill"></i><i class="bi bi-lock-fill"></i></span>
+      </div>
+      <div id="uwModePopover" class="uw-mode-pop" role="dialog" aria-label="Session mode">
+        <div class="uw-mode-title">Session mode</div>
+        <label class="uw-mode-opt"><input type="radio" name="uwMode" value="study"><span>Study</span><small>Show explanations, no countdown</small></label>
+        <label class="uw-mode-opt"><input type="radio" name="uwMode" value="exam"><span>Exam</span><small>Timed, exam-style</small></label>
+      </div>
+      <div class="uw-bb-right">
+        <button class="uw-bbtn" id="uwLibrary"><i class="bi bi-journal-bookmark-fill"></i><span>Medical Library</span></button>
+        <button class="uw-bbtn" id="uwNotebook"><i class="bi bi-journal-text"></i><span>Notebook</span></button>
+        <button class="uw-bbtn" id="uwFlash"><i class="bi bi-lightning-charge-fill"></i><span>Flashcards</span></button>
+        <button class="uw-bbtn" id="uwFeedback"><i class="bi bi-chat-left-text-fill"></i><span>Feedback</span></button>
+        <button class="uw-bbtn" id="uwSupport"><i class="bi bi-headset"></i><span>Support</span></button>
+        <button class="uw-bbtn" id="uwSuspend"><i class="bi bi-pause-circle-fill"></i><span>Suspend</span></button>
+        <button class="uw-bbtn" id="uwEndBlock"><i class="bi bi-power"></i><span>End Block</span></button>
+      </div>`;
+    document.body.appendChild(bb);
+
+    /* mode popover on Block Time Elapsed click */
+    const elapsedBtn = $("uwElapsedBtn");
+    const modePop = $("uwModePopover");
+    const syncModeRadios = () => {
+      const cur = getExamSessionMode();
+      modePop?.querySelectorAll('input[name="uwMode"]').forEach((inp) => {
+        inp.checked = inp.value === cur;
+      });
+    };
+    elapsedBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      syncModeRadios();
+      modePop?.classList.toggle("open");
+    });
+    modePop?.querySelectorAll('input[name="uwMode"]').forEach((inp) => {
+      inp.addEventListener("change", () => {
+        setExamSessionMode(inp.value);
+        modePop.classList.remove("open");
+        uwToast(inp.value === "exam" ? "Exam mode" : "Study mode");
+      });
+    });
+    document.addEventListener("click", (e) => {
+      if (
+        modePop &&
+        !modePop.contains(e.target) &&
+        e.target !== elapsedBtn &&
+        !elapsedBtn?.contains(e.target)
+      ) {
+        modePop.classList.remove("open");
+      }
+    });
+
+    /* wire top bar */
+    $("uwMenuBtn").onclick = () =>
+      document.body.classList.toggle("uw-sidebar-open");
+    $("uwMarkBtn").onclick = () => {
+      toggleExamFlag();
+      renderUWSidebar();
+      refreshUWHeader();
+    };
+    $("uwPrevBtn").onclick = uwPrev;
+    $("uwNextBtn").onclick = uwNext;
+    $("uwShortcutsBtn").onclick = openUWShortcuts;
+    $("uwFsBtn").onclick = toggleUWFullscreen;
+    $("uwMarkerBtn").onclick = (e) => toggleUWMarker(e);
+    $("uwLabsBtn").onclick = openUWLabs;
+    $("uwNotesBtn").onclick = () => openExamNotes();
+    $("uwCalcBtn").onclick = openUWCalculator;
+    $("uwSettingsBtn").onclick = toggleUWSettings;
+
+    /* More menu (phone) */
+    const moreBtn = $("uwMoreBtn");
+    const moreMenu = $("uwMoreMenu");
+    if (moreBtn && moreMenu) {
+      moreBtn.onclick = (e) => {
+        e.stopPropagation();
+        moreMenu.classList.toggle("open");
+      };
+      moreMenu.querySelectorAll("[data-more]").forEach((b) => {
+        b.onclick = () => {
+          moreMenu.classList.remove("open");
+          const k = b.getAttribute("data-more");
+          if (k === "shortcuts") openUWShortcuts();
+          else if (k === "fs") toggleUWFullscreen();
+          else if (k === "labs") openUWLabs();
+          else if (k === "calc") openUWCalculator();
+          else if (k === "settings") toggleUWSettings();
+        };
+      });
+      document.addEventListener("click", (e) => {
+        if (
+          !moreMenu.contains(e.target) &&
+          e.target !== moreBtn &&
+          !moreBtn.contains(e.target)
+        ) {
+          moreMenu.classList.remove("open");
+        }
+      });
+    }
+
+    /* wire bottom bar */
+    $("uwLibrary").onclick = openUWLabs;
+    $("uwNotebook").onclick = () => openExamNotes();
+    $("uwFlash").onclick = openUWFlashcards;
+    $("uwFeedback").onclick = () => {
+      const m = $("feedbackModal");
+      if (m) bootstrap.Modal.getOrCreateInstance(m).show();
+      else uwToast("Feedback formasi topilmadi");
+    };
+    $("uwSupport").onclick = () =>
+      window.open("https://t.me/pulseimi", "_blank");
+    $("uwSuspend").onclick = () => pauseTest();
+    $("uwEndBlock").onclick = () => stopTest();
+
+    /* sidebar default state */
+    document.body.classList.toggle("uw-sidebar-open", uwSet.sidebarAuto);
+    if (uwSet.sidebarHover) document.body.classList.add("uw-sidebar-hover");
+
+    /* keyboard shortcuts */
+    document.addEventListener("keydown", uwKeyHandler);
+
+    /* stop-timer-on-blur */
+    document.addEventListener("visibilitychange", () => {
+      if (!uwSet.stopOnBlur || !isExamStrictMode() || examSessionEnded) return;
+      if (document.visibilityState === "hidden") clearInterval(timer);
+      else if (!examTimerPaused) startCaseTimer();
+    });
+
+    buildUWSettingsPanel();
+    initSplitObserver();
+    applyUWSettings();
+    // Always tick Block Time Elapsed (study + exam)
+    if (!window.__uwElapsedTimer) {
+      window.__uwElapsedTimer = setInterval(() => {
+        try {
+          refreshUWElapsed();
+        } catch (e) {}
+      }, 1000);
+    }
+    refreshUWElapsed();
+    document.addEventListener("uw-split-refresh", () => {
+      try {
+        applySplitNow();
+      } catch (e) {}
+    });
+    window.applyUWSplit = applySplitNow;
+  }
+
+  /* ---------------- header refresh ---------------- */
+  function refreshUWHeader() {
+    if (!$("uwItemNum")) return;
+    $("uwItemNum").textContent = Math.min(
+      currentIndex + 1,
+      currentTest.length || 1,
+    );
+    $("uwItemTotal").textContent = currentTest.length || 1;
+    const q = currentTest[currentIndex];
+    $("uwQid").textContent = q
+      ? pulseQHash(q.q).slice(1, 8).toUpperCase()
+      : "—";
+    const flagged = examFlaggedQuestions.has(currentIndex);
+    const mb = $("uwMarkBtn");
+    mb.classList.toggle("flagged", flagged);
+    mb.innerHTML = flagged
+      ? `<i class="bi bi-flag-fill"></i><span>Mark</span>`
+      : `<i class="bi bi-flag"></i><span>Mark</span>`;
+    $("uwPrevBtn").disabled = currentIndex <= 0;
+  }
+
+  /* ---------------- sidebar ---------------- */
+  function renderUWSidebar() {
+    const sb = $("uwSidebar");
+    if (!sb) return;
+    let html = "";
+    for (let i = 0; i < currentTest.length; i++) {
+      const r = examQuestionResults[i];
+      const flagged = examFlaggedQuestions.has(i);
+      const draft = typeof examDraftSelections[i] === "number";
+      let status;
+      if (r?.status === "wrong") status = `<span class="uw-x">✕</span>`;
+      else if (r) status = `<span class="uw-dot seen"></span>`;
+      else if (draft && uwSet.showUnsubmitted)
+        status = `<span class="uw-dot unsubmitted"></span>`;
+      else status = `<span class="uw-dot"></span>`;
+      html += `<div class="uw-sb-item ${i === currentIndex ? "current" : ""}" data-i="${i}">
+        <span>${i + 1}</span><span class="uw-status">${status}</span>
+        ${flagged ? '<span class="uw-flagdot"></span>' : ""}
+      </div>`;
+    }
+    sb.innerHTML = html;
+    sb.querySelectorAll(".uw-sb-item").forEach((el) => {
+      el.onclick = () => {
+        jumpToExamQuestion(Number(el.dataset.i));
+        renderUWSidebar();
+        refreshUWHeader();
+        if (uwSet.sidebarAutoHide)
+          document.body.classList.remove("uw-sidebar-open");
+      };
+    });
+  }
+
+  /* ---------------- navigation ---------------- */
+  function uwNext() {
+    if (currentIndex >= currentTest.length - 1) return;
+    saveTestProgress();
+    if (answerChecked) {
+      nextQuestion();
+    } else {
+      currentIndex++;
+      showQuestion(false);
+    }
+    renderUWSidebar();
+    refreshUWHeader();
+  }
+  function uwPrev() {
+    if (currentIndex <= 0) return;
+    saveTestProgress();
+    currentIndex--;
+    const r = examQuestionResults[currentIndex];
+    if (r) {
+      answerChecked = true;
+      selectedAnswerIndex = r.selected ?? null;
+      showQuestion(true);
+    } else {
+      answerChecked = false;
+      selectedAnswerIndex = null;
+      showQuestion(true);
+    }
+    renderUWSidebar();
+    refreshUWHeader();
+  }
+
+  /* ---------------- marker ---------------- */
+  const UW_HL_COLORS = [
+    { c: "#fde047", n: "Yellow" },
+    { c: "#86efac", n: "Green" },
+    { c: "#93c5fd", n: "Blue" },
+    { c: "#f9a8d4", n: "Pink" },
+    { c: "#fdba74", n: "Orange" },
+  ];
+
+  function ensureMarkerPalette() {
+    let pal = $("uwMarkerPalette");
+    if (pal) return pal;
+    pal = document.createElement("div");
+    pal.id = "uwMarkerPalette";
+    pal.innerHTML =
+      UW_HL_COLORS.map(
+        ({ c, n }) =>
+          `<button type="button" class="uw-hl-swatch" data-c="${c}" title="${n}" style="background:${c}"></button>`,
+      ).join("") +
+      `<button type="button" class="uw-hl-off" data-off="1">Off</button>`;
+    document.body.appendChild(pal);
+
+    pal.querySelectorAll(".uw-hl-swatch").forEach((b) => {
+      b.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        uwSet.highlightColor = b.getAttribute("data-c");
+        saveUwSet();
+        document.documentElement.style.setProperty(
+          "--uw-hl",
+          uwSet.highlightColor,
+        );
+        examHighlightMode = true;
+        document.body.classList.add("exam-highlight-mode");
+        $("uwMarkerBtn")?.classList.add("active");
+        pal
+          .querySelectorAll(".uw-hl-swatch")
+          .forEach((x) => x.classList.toggle("active", x === b));
+        ensureExamSelectionToolbar();
+        // keep palette open briefly then close
+        setTimeout(() => pal.classList.remove("open"), 180);
+      });
+    });
+    pal.querySelector("[data-off]")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      examHighlightMode = false;
+      document.body.classList.remove("exam-highlight-mode");
+      $("uwMarkerBtn")?.classList.remove("active");
+      pal.classList.remove("open");
+    });
+    // close only on outside clicks; ignore the same-tick open click
+    document.addEventListener("click", (e) => {
+      if (pal.dataset.ignoreClick === "1") return;
+      if (
+        !pal.contains(e.target) &&
+        e.target !== $("uwMarkerBtn") &&
+        !$("uwMarkerBtn")?.contains?.(e.target)
+      ) {
+        pal.classList.remove("open");
+      }
+    });
+    return pal;
+  }
+
+  function positionMarkerPalette() {
+    const pal = ensureMarkerPalette();
+    const btn = $("uwMarkerBtn");
+    const r = btn?.getBoundingClientRect();
+    if (!r) return;
+    const w = 220;
+    let left = r.left + r.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    pal.style.position = "fixed";
+    pal.style.top = r.bottom + 8 + "px";
+    pal.style.left = left + "px";
+    pal.style.zIndex = "30000";
+  }
+
+  function toggleUWMarker(ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    if (ev && ev.preventDefault) ev.preventDefault();
+    const pal = ensureMarkerPalette();
+    document.documentElement.style.setProperty(
+      "--uw-hl",
+      uwSet.highlightColor || "#fde047",
+    );
+    // Always position under the Marker button
+    positionMarkerPalette();
+    if (!examHighlightMode) {
+      examHighlightMode = true;
+      document.body.classList.add("exam-highlight-mode");
+      $("uwMarkerBtn")?.classList.add("active");
+      ensureExamSelectionToolbar();
+      pal
+        .querySelectorAll(".uw-hl-swatch")
+        .forEach((x) =>
+          x.classList.toggle(
+            "active",
+            x.getAttribute("data-c") === (uwSet.highlightColor || "#fde047"),
+          ),
+        );
+      // open after current click so document click handler does not close it
+      pal.dataset.ignoreClick = "1";
+      setTimeout(() => {
+        positionMarkerPalette();
+        pal.classList.add("open");
+        setTimeout(() => {
+          pal.dataset.ignoreClick = "0";
+        }, 50);
+      }, 0);
+      uwToast("Marker on — pick a color, then select text");
+    } else if (!pal.classList.contains("open")) {
+      pal.dataset.ignoreClick = "1";
+      setTimeout(() => {
+        positionMarkerPalette();
+        pal.classList.add("open");
+        setTimeout(() => {
+          pal.dataset.ignoreClick = "0";
+        }, 50);
+      }, 0);
+    } else {
+      examHighlightMode = false;
+      document.body.classList.remove("exam-highlight-mode");
+      $("uwMarkerBtn")?.classList.remove("active");
+      pal.classList.remove("open");
+      uwToast("Marker off");
+    }
+  }
+
+  function toggleUWFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  }
+
+  /* ---------------- generic modal helper ---------------- */
+  function uwModal(html, wide = false) {
+    document.querySelectorAll(".uw-modal-mask").forEach((m) => m.remove());
+    const mask = document.createElement("div");
+    mask.className = "uw-modal-mask";
+    mask.innerHTML = `<div class="uw-modal-box${wide ? " wide" : ""}">${html}</div>`;
+    mask.addEventListener("click", (e) => {
+      if (e.target === mask) mask.remove();
+    });
+    mask
+      .querySelectorAll("[data-close]")
+      .forEach((b) => (b.onclick = () => mask.remove()));
+    document.body.appendChild(mask);
+    return mask;
+  }
+
+  /* ---------------- shortcuts ---------------- */
+  function openUWShortcuts() {
+    uwModal(`
+      <div class="uw-modal-head">Shortcuts <button class="uw-x2" data-close>✕</button></div>
+      <div class="uw-modal-body" style="font-size:13.5px;line-height:2.1;color:#334155">
+        <div><span class="uw-kbd">A</span>–<span class="uw-kbd">E</span> Javobni tanlash</div>
+        <div><span class="uw-kbd">1</span>–<span class="uw-kbd">5</span> Javobni tanlash</div>
+        <div><span class="uw-kbd">Enter</span> Tekshirish / Keyingi</div>
+        <div><span class="uw-kbd">←</span> <span class="uw-kbd">→</span> Previous / Next</div>
+        <div><span class="uw-kbd">F</span> Flag (belgilash)</div>
+        <div><span class="uw-kbd">N</span> Notes</div>
+        <div><span class="uw-kbd">H</span> Marker</div>
+        <div><span class="uw-kbd">Esc</span> Yopish</div>
+      </div>`);
+  }
+
+  /* ---------------- lab values ---------------- */
+  function openUWLabs() {
+    uwModal(
+      `
+      <div class="uw-modal-head">Lab Values <button class="uw-x2" data-close>✕</button></div>
+      <div class="uw-modal-body">
+        <div class="row g-2" style="font-size:13px;color:#334155">
+          <div class="col-6">
+            <div class="p-2 rounded" style="background:#f3f6fc"><strong>Na⁺</strong> 135–145<br><strong>K⁺</strong> 3.5–5.0<br><strong>Cl⁻</strong> 98–106<br><strong>HCO₃⁻</strong> 22–28</div>
+          </div>
+          <div class="col-6">
+            <div class="p-2 rounded" style="background:#f3f6fc"><strong>BUN</strong> 7–20<br><strong>Cr</strong> 0.6–1.2<br><strong>Glucose</strong> 70–100<br><strong>HbA1c</strong> &lt;5.7%</div>
+          </div>
+          <div class="col-6">
+            <div class="p-2 rounded" style="background:#f3f6fc"><strong>Hb ♂</strong> 13.5–17.5<br><strong>Hb ♀</strong> 12–16<br><strong>WBC</strong> 4.5–11<br><strong>Plt</strong> 150–450</div>
+          </div>
+          <div class="col-6">
+            <div class="p-2 rounded" style="background:#f3f6fc"><strong>pH</strong> 7.35–7.45<br><strong>PaCO₂</strong> 35–45<br><strong>PaO₂</strong> 80–100<br><strong>HCO₃</strong> 22–26</div>
+          </div>
+        </div>
+      </div>`,
+      true,
+    );
+  }
+
+  /* ---------------- calculator ---------------- */
+  function openUWCalculator() {
+    const m = uwModal(`
+      <div class="uw-modal-head">Calculator <button class="uw-x2" data-close>✕</button></div>
+      <div class="uw-modal-body">
+        <input id="uwCalcDisplay" readonly value="0">
+        <div class="uw-calc-grid">
+          ${[
+            "C",
+            "⌫",
+            "%",
+            "÷",
+            "7",
+            "8",
+            "9",
+            "×",
+            "4",
+            "5",
+            "6",
+            "−",
+            "1",
+            "2",
+            "3",
+            "+",
+            "±",
+            "0",
+            ".",
+            "=",
+          ]
+            .map(
+              (k) =>
+                `<button class="${"÷×−+".includes(k) ? "op" : k === "=" ? "eq" : ""}" data-k="${k}">${k}</button>`,
+            )
+            .join("")}
+        </div>
+      </div>`);
+    let expr = "";
+    const disp = m.querySelector("#uwCalcDisplay");
+    m.querySelectorAll("[data-k]").forEach((b) => {
+      b.onclick = () => {
+        const k = b.dataset.k;
+        if (k === "C") expr = "";
+        else if (k === "⌫") expr = expr.slice(0, -1);
+        else if (k === "±")
+          expr = expr.startsWith("-") ? expr.slice(1) : "-" + expr;
+        else if (k === "=") {
+          try {
+            const clean = expr
+              .replace(/×/g, "*")
+              .replace(/÷/g, "/")
+              .replace(/%/g, "/100");
+            if (!/^[0-9+\-*/.() ]+$/.test(clean)) throw 0;
+            expr = String(Math.round(eval(clean) * 1e6) / 1e6);
+          } catch (e) {
+            expr = "";
+            disp.value = "Xato";
+            return;
+          }
+        } else expr += k;
+        disp.value = expr || "0";
+      };
+    });
+  }
+
+  /* ---------------- flashcards ---------------- */
+  const UW_FLASH_KEY = "pulsego_flashcards_v1";
+  const readFlash = () => {
+    try {
+      return JSON.parse(localStorage.getItem(UW_FLASH_KEY) || "[]");
+    } catch (e) {
+      return [];
+    }
+  };
+  function openUWFlashcards() {
+    const cards = readFlash();
+    const m = uwModal(`
+      <div class="uw-modal-head">Flashcards <button class="uw-x2" data-close>✕</button></div>
+      <div class="uw-modal-body">
+        <button class="btn btn-sm btn-primary mb-3" id="uwFlashAdd">+ Joriy savolni qo'shish</button>
+        <div id="uwFlashList" style="max-height:45vh;overflow-y:auto"></div>
+      </div>`);
+    const list = m.querySelector("#uwFlashList");
+    const draw = () => {
+      const cs = readFlash();
+      list.innerHTML = cs.length
+        ? cs
+            .map(
+              (c, i) => `
+          <div class="d-flex justify-content-between align-items-start gap-2 p-2 mb-2 rounded" style="background:#f3f6fc">
+            <div style="font-size:13px"><strong>${i + 1}.</strong> ${String(c.q).slice(0, 140)}${String(c.q).length > 140 ? "…" : ""}
+              <div class="text-muted mt-1" style="font-size:12px">✅ ${c.answer}</div></div>
+            <button class="btn btn-sm btn-outline-danger" data-del="${i}">✕</button>
+          </div>`,
+            )
+            .join("")
+        : `<div class="text-muted small">Hozircha flashcard yo'q</div>`;
+      list.querySelectorAll("[data-del]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            const cs2 = readFlash();
+            cs2.splice(Number(b.dataset.del), 1);
+            localStorage.setItem(UW_FLASH_KEY, JSON.stringify(cs2));
+            draw();
+          }),
+      );
+    };
+    draw();
+    m.querySelector("#uwFlashAdd").onclick = () => {
+      const q = currentTest[currentIndex];
+      if (!q) return;
+      const cs2 = readFlash();
+      cs2.push({
+        q: q.q,
+        answer: q.a[q.correct],
+        testName: currentTestName,
+        date: Date.now(),
+      });
+      localStorage.setItem(UW_FLASH_KEY, JSON.stringify(cs2));
+      uwToast("Flashcard qo'shildi");
+      draw();
+    };
+  }
+
+  /* ================= NOTES MODAL (UWorld style) ================= */
+  function openUWNotesImpl() {
+    let modal = $("uwNotesModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.className = "modal fade";
+      modal.id = "uwNotesModal";
+      modal.tabIndex = -1;
+      modal.innerHTML = `
+      <div class="modal-dialog modal-dialog-centered" id="uwNotesDialog" style="max-width:480px">
+        <div class="modal-content">
+          <div class="uw-notes-head" id="uwNotesDrag">
+            <i class="bi bi-arrows-move" style="cursor:move"></i>
+            <i class="bi bi-arrows-angle-expand" id="uwNotesFs" style="cursor:pointer" title="Kattalashtirish"></i>
+            <div class="t">Question Notes</div>
+            <button class="uw-x-btn" data-bs-dismiss="modal" title="Yopish">✕</button>
+          </div>
+          <div class="uw-notes-tools">
+            <button data-cmd="bold" title="Bold"><i class="bi bi-type-bold"></i></button>
+            <button data-cmd="italic" title="Italic"><i class="bi bi-type-italic"></i></button>
+            <button data-cmd="underline" title="Underline"><i class="bi bi-type-underline"></i></button>
+            <button data-cmd="insertUnorderedList" title="Bullet list"><i class="bi bi-list-ul"></i></button>
+            <button data-cmd="insertOrderedList" title="Numbered list"><i class="bi bi-list-ol"></i></button>
+            <button id="uwNotesImg" title="Rasm qo'shish"><i class="bi bi-image"></i></button>
+            <span style="flex:1"></span>
+            <button data-cmd="undo"><i class="bi bi-arrow-counterclockwise"></i></button>
+            <button data-cmd="redo"><i class="bi bi-arrow-clockwise"></i></button>
+          </div>
+          <div class="uw-notes-body" id="uwNotesBody" contenteditable="true" data-ph="Type your note, or paste, drop or add an image."></div>
+          <div class="uw-notes-foot">
+            <button class="btn btn-primary" id="uwNotesSave">Save</button>
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button class="btn btn-outline-danger" id="uwNotesDel">Delete Note</button>
+          </div>
+        </div>
+      </div>`;
+      document.body.appendChild(modal);
+
+      modal.querySelectorAll("[data-cmd]").forEach((b) => {
+        b.addEventListener("mousedown", (e) => e.preventDefault());
+        b.onclick = () => {
+          $("uwNotesBody").focus();
+          document.execCommand(b.dataset.cmd, false, null);
+        };
+      });
+      $("uwNotesImg").onclick = () => {
+        const inp = document.createElement("input");
+        inp.type = "file";
+        inp.accept = "image/*";
+        inp.onchange = () => {
+          const f = inp.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => document.execCommand("insertImage", false, r.result);
+          r.readAsDataURL(f);
+        };
+        inp.click();
+      };
+      $("uwNotesSave").onclick = () => {
+        const html = $("uwNotesBody").innerHTML;
+        const text = $("uwNotesBody").innerText.trim();
+        examNotes[currentIndex] = text ? html : "";
+        const cq = currentTest[currentIndex];
+        if (cq)
+          setGlobalNote(
+            currentTestName,
+            pulseQHash(cq.q),
+            examNotes[currentIndex],
+          );
+        bootstrap.Modal.getInstance(modal)?.hide();
+        updateExamNoteDisplay();
+        saveTestProgress();
+        uwToast(text ? "Izoh saqlandi" : "Izoh o'chirildi");
+      };
+      $("uwNotesDel").onclick = () => {
+        $("uwNotesBody").innerHTML = "";
+        examNotes[currentIndex] = "";
+        const cq = currentTest[currentIndex];
+        if (cq) setGlobalNote(currentTestName, pulseQHash(cq.q), "");
+        bootstrap.Modal.getInstance(modal)?.hide();
+        updateExamNoteDisplay();
+        saveTestProgress();
+        uwToast("Izoh o'chirildi");
+      };
+
+      /* drag + expand */
+      let dragOff = null;
+      const head = $("uwNotesDrag");
+      head.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button") || e.target.id === "uwNotesFs") return;
+        const dlg = $("uwNotesDialog");
+        const r = dlg.getBoundingClientRect();
+        dragOff = { x: e.clientX - r.left, y: e.clientY - r.top };
+        dlg.style.position = "fixed";
+        dlg.style.left = r.left + "px";
+        dlg.style.top = r.top + "px";
+        dlg.style.margin = "0";
+        dlg.style.maxWidth = "92vw";
+        const move = (ev) => {
+          if (!dragOff) return;
+          dlg.style.left = ev.clientX - dragOff.x + "px";
+          dlg.style.top = Math.max(60, ev.clientY - dragOff.y) + "px";
+        };
+        const up = () => {
+          dragOff = null;
+          document.removeEventListener("pointermove", move);
+          document.removeEventListener("pointerup", up);
+        };
+        document.addEventListener("pointermove", move);
+        document.addEventListener("pointerup", up);
+      });
+      $("uwNotesFs").onclick = () => {
+        const dlg = $("uwNotesDialog");
+        const big = dlg.style.maxWidth === "92vw" && dlg.dataset.big === "1";
+        if (big) {
+          dlg.style.maxWidth = "480px";
+          dlg.style.inset = "";
+          dlg.dataset.big = "";
+        } else {
+          dlg.style.maxWidth = "92vw";
+          dlg.style.inset = "60px 3vw 70px 3vw";
+          dlg.style.width = "auto";
+          dlg.dataset.big = "1";
+        }
+      };
+    }
+    $("uwNotesBody").innerHTML = examNotes[currentIndex] || "";
+    bootstrap.Modal.getOrCreateInstance(modal).show();
+  }
+
+  /* ================= SETTINGS PANEL ================= */
+  function swRow(id, label, on) {
+    return `<div class="uw-row"><div class="d-flex justify-content-between align-items-center">
+      <label style="margin:0">${label}</label>
+      <span class="uw-switch"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><span class="sl"></span></span>
+    </div></div>`;
+  }
+
+  function buildUWSettingsPanel() {
+    const p = document.createElement("div");
+    p.id = "uwSettingsPanel";
+    p.innerHTML = `
+      <div class="uw-sp-head">Settings <button id="uwSpClose">✕</button></div>
+      <div class="uw-row"><label>Font Size</label>
+        <div class="uw-ctl">
+          <button class="uw-pill" id="uwFsMinus">A−</button>
+          <span id="uwFsVal" style="flex:1;text-align:center;font-weight:700;color:#33415c">100%</span>
+          <button class="uw-pill" id="uwFsPlus">A+</button>
+        </div></div>
+      <div class="uw-row"><label>Font weight</label>
+        <div class="uw-ctl"><span style="font-size:11px;color:#94a3b8">A</span>
+          <input type="range" id="uwFw" min="300" max="800" step="50">
+          <button class="uw-pill" id="uwFwReset">Reset</button><span style="font-weight:800">A</span>
+        </div></div>
+      <div class="uw-row"><label>Color Theme</label>
+        <div class="uw-ctl">
+          <span class="uw-theme-dot" data-th="light" style="background:#fff"></span>
+          <span class="uw-theme-dot" data-th="dark" style="background:#1e2430"></span>
+          <span class="uw-theme-dot" data-th="sepia" style="background:#f4ecd8"></span>
+        </div></div>
+      ${swRow("uwSwSplit", "Split view")}
+      ${swRow("uwSwUnsub", "Show unsubmitted question indicator", true)}
+      ${swRow("uwSwTimer", "Show Timer", true)}
+      ${swRow("uwSwBlur", "Stop time when browser is not in focus")}
+      <div class="uw-row"><label>Line Width</label>
+        <div class="uw-ctl"><input type="range" id="uwLw" min="50" max="100" value="100">
+          <button class="uw-pill" id="uwLwReset">Reset</button><span id="uwLwVal" style="font-size:12px;font-weight:700;color:#33415c;width:38px">100%</span></div></div>
+      <div class="uw-row"><label>Text Alignment</label>
+        <div class="uw-ctl" id="uwTaWrap">
+          ${["left", "center", "right", "justify"].map((a) => `<button class="uw-align-btn" data-ta="${a}" title="${a}"><i class="bi bi-align-${a === "justify" ? "justify" : a}"></i></button>`).join("")}
+        </div></div>
+      <div class="uw-row"><label>Image Alignment</label>
+        <div class="uw-ctl" id="uwIaWrap">
+          ${["left", "center", "right"].map((a) => `<button class="uw-align-btn" data-ia="${a}" title="${a}"><i class="bi bi-align-${a === "center" ? "center" : a}"></i></button>`).join("")}
+        </div></div>
+      ${swRow("uwSwSbSpace", "Save Space for Sidebar", true)}
+      ${swRow("uwSwSbAuto", "Show Sidebar Automatically", true)}
+      ${swRow("uwSwSbHover", "Show Sidebar by hovering over screen edge")}
+    `;
+    document.body.appendChild(p);
+    $("uwSpClose").onclick = () => p.classList.remove("open");
+
+    const steps = [0.9, 1, 1.12, 1.25];
+    $("uwFsMinus").onclick = () => {
+      let i = steps.indexOf(uwSet.fontScale);
+      if (i < 0) i = 1;
+      uwSet.fontScale = steps[Math.max(0, i - 1)];
+      applyUWSettings();
+    };
+    $("uwFsPlus").onclick = () => {
+      let i = steps.indexOf(uwSet.fontScale);
+      if (i < 0) i = 1;
+      uwSet.fontScale = steps[Math.min(steps.length - 1, i + 1)];
+      applyUWSettings();
+    };
+    $("uwFw").oninput = (e) => {
+      uwSet.fontWeight = Number(e.target.value);
+      applyUWSettings();
+    };
+    $("uwFwReset").onclick = () => {
+      uwSet.fontWeight = 500;
+      applyUWSettings();
+    };
+    p.querySelectorAll("[data-th]").forEach(
+      (d) =>
+        (d.onclick = () => {
+          uwSet.theme = d.dataset.th;
+          applyUWSettings();
+        }),
+    );
+    $("uwSwSplit").onchange = (e) => {
+      uwSet.split = e.target.checked;
+      applyUWSettings();
+    };
+    $("uwSwUnsub").onchange = (e) => {
+      uwSet.showUnsubmitted = e.target.checked;
+      saveUwSet();
+      renderUWSidebar();
+    };
+    $("uwSwTimer").onchange = (e) => {
+      uwSet.showTimer = e.target.checked;
+      applyUWSettings();
+    };
+    $("uwSwBlur").onchange = (e) => {
+      uwSet.stopOnBlur = e.target.checked;
+      saveUwSet();
+    };
+    $("uwLw").oninput = (e) => {
+      uwSet.lineWidth = Number(e.target.value);
+      applyUWSettings();
+    };
+    $("uwLwReset").onclick = () => {
+      uwSet.lineWidth = 100;
+      applyUWSettings();
+    };
+    $("uwTaWrap")
+      .querySelectorAll("[data-ta]")
+      .forEach(
+        (b) =>
+          (b.onclick = () => {
+            uwSet.textAlign = b.dataset.ta;
+            applyUWSettings();
+          }),
+      );
+    $("uwIaWrap")
+      .querySelectorAll("[data-ia]")
+      .forEach(
+        (b) =>
+          (b.onclick = () => {
+            uwSet.imgAlign = b.dataset.ia;
+            applyUWSettings();
+          }),
+      );
+    $("uwSwSbSpace").onchange = (e) => {
+      uwSet.sidebarSpace = e.target.checked;
+      applyUWSettings();
+    };
+    $("uwSwSbAuto").onchange = (e) => {
+      uwSet.sidebarAuto = e.target.checked;
+      saveUwSet();
+      document.body.classList.toggle("uw-sidebar-open", uwSet.sidebarAuto);
+    };
+    $("uwSwSbHover").onchange = (e) => {
+      uwSet.sidebarHover = e.target.checked;
+      saveUwSet();
+      document.body.classList.toggle("uw-sidebar-hover", uwSet.sidebarHover);
+    };
+
+    /* edge hover */
+    const edge = document.createElement("div");
+    edge.style.cssText =
+      "position:fixed;left:0;top:52px;bottom:58px;width:8px;z-index:1054;";
+    document.body.appendChild(edge);
+    edge.addEventListener("mouseenter", () => {
+      if (uwSet.sidebarHover) document.body.classList.add("uw-sidebar-open");
+    });
+    $("uwSidebar").addEventListener("mouseleave", () => {
+      if (uwSet.sidebarHover && !uwSet.sidebarAuto)
+        document.body.classList.remove("uw-sidebar-open");
+    });
+  }
+
+  function applyUWSettings() {
+    saveUwSet();
+    examFontScale = uwSet.fontScale || 1;
+    document.documentElement.style.setProperty(
+      "--uw-hl",
+      uwSet.highlightColor || "#fde047",
+    );
+    document.documentElement.style.setProperty(
+      "--exam-font-scale",
+      String(uwSet.fontScale || 1),
+    );
+    document.documentElement.style.setProperty(
+      "--uw-fw",
+      String(uwSet.fontWeight || 500),
+    );
+    document.documentElement.style.setProperty(
+      "--uw-line",
+      (uwSet.lineWidth || 100) + "%",
+    );
+    document.documentElement.style.setProperty(
+      "--uw-ta",
+      uwSet.textAlign || "left",
+    );
+    document.documentElement.style.setProperty(
+      "--uw-ia",
+      uwSet.imgAlign || "center",
+    );
+
+    document.body.classList.remove(
+      "uw-theme-dark",
+      "uw-theme-sepia",
+      "uw-theme-light",
+    );
+    if (uwSet.theme === "dark") document.body.classList.add("uw-theme-dark");
+    else if (uwSet.theme === "sepia")
+      document.body.classList.add("uw-theme-sepia");
+    else document.body.classList.add("uw-theme-light");
+
+    document.body.classList.toggle("uw-split", !!uwSet.split);
+
+    // Apply theme to split panes + question container
+    const themeBg =
+      uwSet.theme === "dark"
+        ? "#1e2430"
+        : uwSet.theme === "sepia"
+          ? "#f4ecd8"
+          : "#ffffff";
+    const themeFg =
+      uwSet.theme === "dark"
+        ? "#e2e8f0"
+        : uwSet.theme === "sepia"
+          ? "#4b3a1e"
+          : "#1e293b";
+    document
+      .querySelectorAll(
+        "#question-container, .uw-split-left, .uw-split-right, body.exam-mode-active .mcq-option",
+      )
+      .forEach((el) => {
+        if (!el) return;
+        if (el.classList.contains("mcq-option")) {
+          el.style.background = themeBg;
+          el.style.color = themeFg;
+        } else if (
+          el.id === "question-container" &&
+          el.classList.contains("uw-splitting")
+        ) {
+          el.style.background = uwSet.theme === "dark" ? "#0f1420" : "#eef2f8";
+        } else {
+          el.style.background = themeBg;
+          el.style.color = themeFg;
+        }
+      });
+
+    const t = $("timer");
+    if (t) t.style.visibility = uwSet.showTimer ? "" : "hidden";
+
+    if ($("uwFsVal"))
+      $("uwFsVal").textContent = Math.round((uwSet.fontScale || 1) * 100) + "%";
+    if ($("uwFw")) $("uwFw").value = uwSet.fontWeight || 500;
+    if ($("uwLw")) {
+      $("uwLw").value = uwSet.lineWidth || 100;
+      $("uwLwVal").textContent = (uwSet.lineWidth || 100) + "%";
+    }
+    document
+      .querySelectorAll(".uw-theme-dot")
+      .forEach((d) =>
+        d.classList.toggle("active", d.dataset.th === uwSet.theme),
+      );
+    document
+      .querySelectorAll("#uwTaWrap [data-ta]")
+      .forEach((b) =>
+        b.classList.toggle("active", b.dataset.ta === uwSet.textAlign),
+      );
+    document
+      .querySelectorAll("#uwIaWrap [data-ia]")
+      .forEach((b) =>
+        b.classList.toggle("active", b.dataset.ia === uwSet.imgAlign),
+      );
+    if ($("uwSwSplit")) $("uwSwSplit").checked = !!uwSet.split;
+    if ($("uwSwTimer")) $("uwSwTimer").checked = !!uwSet.showTimer;
+    if ($("uwSwUnsub")) $("uwSwUnsub").checked = !!uwSet.showUnsubmitted;
+    if ($("uwSwBlur")) $("uwSwBlur").checked = !!uwSet.stopOnBlur;
+    if ($("uwSwSbSpace")) $("uwSwSbSpace").checked = !!uwSet.sidebarSpace;
+    if ($("uwSwSbAuto")) $("uwSwSbAuto").checked = !!uwSet.sidebarAuto;
+    if ($("uwSwSbHover")) $("uwSwSbHover").checked = !!uwSet.sidebarHover;
+
+    try {
+      applyExamFontScale();
+    } catch (e) {}
+    applySplitNow();
+  }
+
+  function toggleUWSettings() {
+    $("uwSettingsPanel")?.classList.toggle("open");
+  }
+
+  /* ---------------- split view ---------------- */
+  function initSplitObserver() {
+    const container = $("question-container");
+    if (!container || __splitObs) return;
+    __splitObs = new MutationObserver(() => {
+      if (!__splitApplying) applySplitNow();
+    });
+    __splitObs.observe(container, { childList: true, subtree: true });
+  }
+
+  function applySplitNow() {
+    const container = $("question-container");
+    if (!container) return;
+    __splitApplying = true;
+    try {
+      const expl = container.querySelector(".mcq-explanation");
+      // Auto-enable split in Study mode when an explanation exists
+      const wantSplit =
+        !!uwSet.split ||
+        (!isExamStrictMode() && !!expl) ||
+        (!isExamStrictMode() && answerChecked);
+
+      if (!wantSplit) {
+        // tear down if present
+        const wrap0 = container.querySelector(".uw-split-wrap");
+        if (wrap0) {
+          const left0 = wrap0.querySelector(".uw-split-left");
+          const right0 = wrap0.querySelector(".uw-split-right");
+          while (left0 && left0.firstChild)
+            container.appendChild(left0.firstChild);
+          if (right0) {
+            right0
+              .querySelectorAll(".mcq-explanation")
+              .forEach((n) => container.appendChild(n));
+          }
+          wrap0.remove();
+          container.classList.remove("uw-splitting");
+        }
+        return;
+      }
+
+      let wrap = container.querySelector(".uw-split-wrap");
+      if (!wrap) {
+        container.classList.add("uw-splitting");
+        wrap = document.createElement("div");
+        wrap.className = "uw-split-wrap";
+        const left = document.createElement("div");
+        left.className = "uw-split-left";
+        const right = document.createElement("div");
+        right.className = "uw-split-right";
+        const head = document.createElement("div");
+        head.className = "uw-expl-head";
+        head.innerHTML =
+          '<span>Explanation:</span><button type="button" class="uw-ai-tutor" id="uwAiTutorBtn">Consult AI Tutor</button>';
+        right.appendChild(head);
+        const ph = document.createElement("div");
+        ph.className = "uw-expl-placeholder";
+        ph.textContent = isExamStrictMode()
+          ? "Explanations are hidden in Exam mode."
+          : "Answer the question to see the explanation.";
+        right.appendChild(ph);
+        wrap.appendChild(left);
+        wrap.appendChild(right);
+        while (container.firstChild) left.appendChild(container.firstChild);
+        container.appendChild(wrap);
+        head.querySelector("#uwAiTutorBtn")?.addEventListener("click", () => {
+          uwToast("AI Tutor — tez orada");
+        });
+      }
+
+      const right = wrap.querySelector(".uw-split-right");
+      const left = wrap.querySelector(".uw-split-left");
+      const explNow = container.querySelector(".mcq-explanation");
+      if (right && explNow && !right.contains(explNow)) {
+        right.querySelector(".uw-expl-placeholder")?.remove();
+        // hide the "Izoh" title inside explanation — right pane already has header
+        const t = explNow.querySelector(".mcq-explanation-title");
+        if (t) t.style.display = "none";
+        right.appendChild(explNow);
+      }
+      // keep controls on left
+      if (left) {
+        left
+          .querySelectorAll(
+            ".exam-feedback, .mcq-next-btn, .mcq-check-btn, #case-controls",
+          )
+          .forEach((n) => {
+            if (n.parentNode !== left) left.appendChild(n);
+          });
+      }
+      // exam mode: never keep explanation visible on the right
+      if (isExamStrictMode() && right) {
+        right.querySelectorAll(".mcq-explanation").forEach((n) => n.remove());
+        if (!right.querySelector(".uw-expl-placeholder")) {
+          const ph = document.createElement("div");
+          ph.className = "uw-expl-placeholder";
+          ph.textContent = "Explanations are hidden in Exam mode.";
+          right.appendChild(ph);
+        }
+      }
+    } finally {
+      setTimeout(() => (__splitApplying = false), 0);
+    }
+  }
+
+  /* ---------------- keyboard ---------------- */
+  function uwKeyHandler(e) {
+    if (!document.body.classList.contains("exam-mode-active")) return;
+    if (e.target.matches("input, textarea, [contenteditable]")) return;
+    if ($("uwNotesModal")?.classList.contains("show")) return;
+    const k = e.key.toLowerCase();
+    const letters = ["a", "b", "c", "d", "e", "f"];
+    const q = currentTest[currentIndex];
+    if (letters.includes(k) || ["1", "2", "3", "4", "5", "6"].includes(k)) {
+      if (q && !answerChecked && !examQuestionResults[currentIndex]) {
+        const idx = letters.includes(k) ? letters.indexOf(k) : Number(k) - 1;
+        if (idx < q.a.length) selectAnswer(idx);
+        e.preventDefault();
+      }
+      return;
+    }
+    switch (k) {
+      case "enter":
+        if (!answerChecked && selectedAnswerIndex !== null)
+          checkCurrentAnswer();
+        else if (answerChecked) uwNext();
+        e.preventDefault();
+        break;
+      case "arrowright":
+        uwNext();
+        e.preventDefault();
+        break;
+      case "arrowleft":
+        uwPrev();
+        e.preventDefault();
+        break;
+      case "f":
+        toggleExamFlag();
+        renderUWSidebar();
+        refreshUWHeader();
+        break;
+      case "n":
+        openUWNotesImpl();
+        break;
+      case "h":
+        toggleUWMarker();
+        break;
+      case "escape":
+        document.body.classList.remove("uw-sidebar-open");
+        $("uwSettingsPanel")?.classList.remove("open");
+        break;
+    }
+  }
+
+  /* ============================================================================
+     OVERRIDES — replace your old header/bottom-bar/notes/settings functions
+  ============================================================================ */
+  showExamHeader = function () {
+    injectUWStyles();
+    buildUW();
+    document.documentElement.classList.add("exam-mode-active");
+    document.body.classList.add("exam-mode-active");
+    document.body.style.overflowX = "hidden";
+    setSiteChromeVisible(false);
+    const old =
+      $("exam-bar") || document.querySelector("#test-screen .tg-test-header");
+    if (old) old.style.display = "none";
+    $("uw-topbar").style.display = "flex";
+    $("uw-bottombar").style.display = "flex";
+    $("uwSidebar").style.display = "block";
+    ensureExamSelectionToolbar();
+    refreshUWHeader();
+    renderUWSidebar();
+    ensureExamModeToggle();
+    ensureLangToggle();
+  };
+
+  hideExamHeader = function () {
+    document.documentElement.classList.remove("exam-mode-active");
+    document.body.classList.remove("exam-mode-active", "exam-highlight-mode");
+    document.body.style.overflowX = "";
+    setSiteChromeVisible(true);
+    ["uw-topbar", "uw-bottombar", "uwSidebar"].forEach((id) => {
+      const el = $(id);
+      if (el) el.style.display = "none";
+    });
+    $("uwSettingsPanel")?.classList.remove("open");
+    hideExamSelectionToolbar(true);
+  };
+
+  function refreshUWElapsed() {
+    const el = $("uwElapsedTime");
+    if (!el) return;
+    let elapsed = 0;
+    if (sessionStartTime) {
+      elapsed = Math.max(
+        0,
+        Math.floor((Date.now() - sessionStartTime.getTime()) / 1000),
+      );
+    } else if (
+      typeof totalTestTime === "number" &&
+      typeof timeLeft === "number"
+    ) {
+      elapsed = Math.max(0, totalTestTime - timeLeft);
+    }
+    const h = Math.floor(elapsed / 3600);
+    const m = Math.floor((elapsed % 3600) / 60);
+    const s = elapsed % 60;
+    el.textContent =
+      String(h).padStart(2, "0") +
+      ":" +
+      String(m).padStart(2, "0") +
+      ":" +
+      String(s).padStart(2, "0");
+  }
+
+  updateExamHeader = function () {
+    refreshUWHeader();
+    refreshUWElapsed();
+    const timerEl = $("timer");
+    if (timerEl) {
+      // UWorld puts elapsed on the bottom bar; hide the old top timer chip
+      timerEl.style.display = "none";
+    }
+    ensureExamModeToggle();
+    ensureLangToggle();
+    updateExamModeToggleUI();
+    renderUWSidebar();
+  };
+
+  updateExamBottomBar = function () {
+    /* replaced by refreshUWHeader */ refreshUWHeader();
+  };
+
+  openExamNotes = function () {
+    openUWNotesImpl();
+  };
+
+  openExamSettings = function () {
+    buildUWOnceAndOpen();
+    function buildUWOnceAndOpen() {
+      buildUW();
+      toggleUWSettings();
+    }
+  };
+
+  openExamNavigator = function () {
+    buildUW();
+    document.body.classList.toggle("uw-sidebar-open");
+  };
+})();
